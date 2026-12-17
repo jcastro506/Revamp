@@ -12,47 +12,11 @@ export type ShowcaseEntry = {
   result?: string
 }
 
+/**
+ * Public work cards only. The five pilot homepages are private:
+ * /preview/[slug] is noindex and is not linked from the site.
+ */
 export const showcaseEntries: ShowcaseEntry[] = [
-  {
-    id: "ace-plumbing-toledo-oh",
-    slug: "ace-plumbing-toledo-oh",
-    name: "Ace Plumbing",
-    trade: "Plumbing",
-    location: "Toledo, OH",
-    kind: "concept",
-  },
-  {
-    id: "ty-electric-rochester-ny",
-    slug: "ty-electric-rochester-ny",
-    name: "TY Electric Corp.",
-    trade: "Electrical",
-    location: "Rochester, NY",
-    kind: "concept",
-  },
-  {
-    id: "great-lakes-electrical-toledo-oh",
-    slug: "great-lakes-electrical-toledo-oh",
-    name: "Great Lakes Electrical Contracting, Inc.",
-    trade: "Electrical",
-    location: "Toledo, OH",
-    kind: "concept",
-  },
-  {
-    id: "dbr-plumbing-syracuse-ny",
-    slug: "dbr-plumbing-syracuse-ny",
-    name: "DBR Plumbing & Mechanical",
-    trade: "Plumbing",
-    location: "Syracuse, NY",
-    kind: "concept",
-  },
-  {
-    id: "drain-brain-ithaca-ny",
-    slug: "drain-brain-ithaca-ny",
-    name: "The Drain Brain",
-    trade: "Plumbing, Drain & Septic",
-    location: "Ithaca, NY",
-    kind: "concept",
-  },
   {
     id: "sample-plumbing",
     slug: "sample-plumbing",

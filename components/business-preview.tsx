@@ -2,6 +2,11 @@ import Link from "next/link"
 import { Reveal } from "@/components/home/reveal"
 import { ServiceIcon } from "@/components/preview/service-icon"
 import { TradeArt } from "@/components/preview/trade-art"
+import { AcePreview } from "@/components/previews/ace-plumbing"
+import { DbrPreview } from "@/components/previews/dbr-plumbing"
+import { DrainBrainPreview } from "@/components/previews/drain-brain"
+import { GreatLakesPreview } from "@/components/previews/great-lakes"
+import { TyElectricPreview } from "@/components/previews/ty-electric"
 import { monogram, previewTheme, shortName } from "@/lib/preview-theme"
 import { toTelHref, type BusinessPreview } from "@/lib/previews"
 import { SITE_NAME } from "@/lib/site"
@@ -20,7 +25,7 @@ function PhoneIcon({ className = "h-4 w-4" }: { className?: string }) {
   )
 }
 
-export function BusinessPreviewSite({ preview }: { preview: BusinessPreview }) {
+function SamplePreview({ preview }: { preview: BusinessPreview }) {
   const theme = previewTheme(preview)
   const name = shortName(preview.businessName)
   const phoneHref = toTelHref(preview.phone)
@@ -306,4 +311,21 @@ export function BusinessPreviewSite({ preview }: { preview: BusinessPreview }) {
       </div>
     </div>
   )
+}
+
+export function BusinessPreviewSite({ preview }: { preview: BusinessPreview }) {
+  switch (preview.design) {
+    case "ace":
+      return <AcePreview preview={preview} />
+    case "ty-electric":
+      return <TyElectricPreview preview={preview} />
+    case "great-lakes":
+      return <GreatLakesPreview preview={preview} />
+    case "dbr":
+      return <DbrPreview preview={preview} />
+    case "drain-brain":
+      return <DrainBrainPreview preview={preview} />
+    default:
+      return <SamplePreview preview={preview} />
+  }
 }

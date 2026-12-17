@@ -1,20 +1,51 @@
+export type PreviewPhone = {
+  label: string
+  phone: string
+}
+
+export type PreviewLicense = {
+  jurisdiction: string
+  number: string
+}
+
+/**
+ * Bespoke homepage designs. "sample" keeps the shared concept template.
+ * The five pilot leads each have their own layout.
+ */
+export type PreviewDesign = "sample" | "ace" | "ty-electric" | "great-lakes" | "dbr" | "drain-brain"
+
 export type BusinessPreview = {
   slug: string
+  design: PreviewDesign
   businessName: string
+  /** Legal name when it differs from the public name. */
+  legalName?: string
   trade: string
   location: string
   tagline: string
   phone: string
+  /** Set when the source names the primary line, e.g. "Ithaca". */
+  phoneLabel?: string
   emergencyPhone?: string
+  extraPhones?: PreviewPhone[]
   email: string
   address?: string
   services: string[]
   serviceArea: string[]
-  /** Verified points only. The preview template renders these and nothing else as trust copy. */
+  /**
+   * Verified points only, in the source's wording.
+   * Pages render these and do not add reviews, ratings, awards, or stats.
+   */
   differentiators: string[]
   primaryCta: string
-  /** Dark hex for buttons. White text sits on it. */
+  /** Used by the shared sample template. Bespoke pages carry their own palette. */
   accent: string
+  /** Calendar year only when the source states one. */
+  foundedYear?: number
+  /** Established fact that is not already the tagline or a differentiator. */
+  establishedNote?: string
+  /** License numbers only when the source states them. */
+  licenses?: PreviewLicense[]
   /** Fictional demonstration. Real pilot previews omit this. */
   sample?: boolean
 }
@@ -22,6 +53,7 @@ export type BusinessPreview = {
 const previews: BusinessPreview[] = [
   {
     slug: "sample-plumbing",
+    design: "sample",
     businessName: "Harbor & Main Plumbing",
     trade: "Plumbing",
     location: "Port Jefferson, NY",
@@ -37,12 +69,16 @@ const previews: BusinessPreview[] = [
   },
   {
     slug: "ace-plumbing-toledo-oh",
+    design: "ace",
     businessName: "Ace Plumbing",
     trade: "Plumbing",
     location: "Toledo, OH",
     tagline: "Your plumber of choice in Northwest Ohio & Southeast Michigan",
     phone: "419.461.1944",
+    extraPhones: [{ label: "Also listed", phone: "419.476.1223" }],
     email: "sales@aceplumbingusa.com",
+    establishedNote:
+      "Josh Barfield, Master Plumber, has been taking care of families' plumbing needs for over 13 years.",
     services: [
       "Drain & sewer cleaning",
       "Water heaters",
@@ -65,16 +101,17 @@ const previews: BusinessPreview[] = [
     ],
     differentiators: [
       "Master plumber-led",
-      "Free estimates before any work",
+      "FREE estimates before any work",
       "Residential and commercial",
-      "BBB accredited",
-      "100% satisfaction commitment",
+      "BBB accreditation seal displayed",
+      "Stands 100% behind its work",
     ],
     primaryCta: "Call for a free, no-hassle quote",
-    accent: "#0E3A4C",
+    accent: "#1C2433",
   },
   {
     slug: "ty-electric-rochester-ny",
+    design: "ty-electric",
     businessName: "TY Electric Corp.",
     trade: "Electrical",
     location: "Rochester, NY",
@@ -83,6 +120,7 @@ const previews: BusinessPreview[] = [
     emergencyPhone: "(585) 277-5259",
     email: "vickid@tyelectric.com",
     address: "1465 Mt. Read Blvd., Rochester, NY 14606",
+    foundedYear: 1970,
     services: [
       "Electrical repairs (wiring, outlets, switches, panels)",
       "Residential, commercial & industrial electrical",
@@ -102,17 +140,23 @@ const previews: BusinessPreview[] = [
       "All work guaranteed",
     ],
     primaryCta: "Call for a free estimate",
-    accent: "#1C2744",
+    accent: "#161616",
   },
   {
     slug: "great-lakes-electrical-toledo-oh",
+    design: "great-lakes",
     businessName: "Great Lakes Electrical Contracting, Inc.",
     trade: "Electrical",
     location: "Toledo, OH",
-    tagline: "Quality residential, commercial & generator electrical services since 1987",
+    tagline: "Providing quality electrical services for over a quarter century",
     phone: "419-480-1235",
     email: "greg@glecinc.com",
     address: "440 Arco Dr, Toledo, OH 43607",
+    foundedYear: 1987,
+    licenses: [
+      { jurisdiction: "Ohio", number: "16434" },
+      { jurisdiction: "Michigan", number: "6107835" },
+    ],
     services: [
       "Residential electrical services",
       "Commercial electrical services",
@@ -122,21 +166,23 @@ const previews: BusinessPreview[] = [
     ],
     serviceArea: ["Northwestern Ohio", "Southeastern Michigan"],
     differentiators: [
-      "Family owned since 1987",
-      "Licensed & insured in Ohio (#16434) and Michigan (#6107835)",
-      "Authorized Generac PowerPro dealer",
+      "Family owned, established 1987",
+      "Licensed and insured in Ohio and Michigan",
       "Free estimates",
       "24/7 emergency service",
+      "No job too big or too small",
     ],
-    primaryCta: "Call 24/7 for an estimate",
-    accent: "#16324F",
+    primaryCta: "Contact us / Call 24/7",
+    accent: "#083544",
   },
   {
     slug: "dbr-plumbing-syracuse-ny",
+    design: "dbr",
     businessName: "DBR Plumbing & Mechanical",
+    legalName: "DBR Plumbing Inc.",
     trade: "Plumbing",
     location: "Syracuse, NY",
-    tagline: "Locally owned plumbing & mechanical experts for over 35 years",
+    tagline: "Solutions looking for a place to happen",
     phone: "(315) 474-8554",
     email: "info@dbrplumbing.com",
     address: "1516 Erie Blvd E, Syracuse, NY 13210",
@@ -150,22 +196,30 @@ const previews: BusinessPreview[] = [
     ],
     serviceArea: ["Syracuse, NY", "Onondaga and surrounding counties"],
     differentiators: [
-      "Locally owned for over 35 years",
+      "Locally owned, over 35 years",
       "Same day service",
-      "Emergency service 7 days a week (call by 10:00 PM)",
+      "Emergency service if called in by 10:00 PM, 7 days a week",
       "Master Plumber's License #403",
     ],
-    primaryCta: "Call (315) 474-8554 today",
-    accent: "#1A3330",
+    primaryCta: "Contact us today / Call (315) 474-8554",
+    accent: "#143F36",
   },
   {
     slug: "drain-brain-ithaca-ny",
+    design: "drain-brain",
     businessName: "The Drain Brain",
-    trade: "Plumbing, Drain & Septic",
+    legalName: "The Drain Brain Co.",
+    trade: "Plumbing, drain & septic services",
     location: "Ithaca, NY",
     tagline: "Locally owned & operated, serving Ithaca and Tompkins County since 1991",
     phone: "(607) 273-8311",
+    phoneLabel: "Ithaca",
+    extraPhones: [
+      { label: "Cortland", phone: "(607) 753-1533" },
+      { label: "Elmira", phone: "(607) 739-8311" },
+    ],
     email: "info@thedrainbrain.com",
+    foundedYear: 1991,
     services: [
       "Sewer & drain cleaning",
       "Plumbing",
@@ -189,14 +243,14 @@ const previews: BusinessPreview[] = [
       "Watkins Glen",
     ],
     differentiators: [
-      "Serving the Finger Lakes since 1991",
-      "24/7 emergency service",
+      "Since 1991",
+      "24 hour emergency service, 7 days a week",
       "Free estimates",
       "Senior discounts",
       "Written warranty on drain and plumbing work",
     ],
-    primaryCta: "Call (607) 273-8311 for a free estimate",
-    accent: "#243044",
+    primaryCta: "Request a quote / Call (607) 273-8311",
+    accent: "#1A3328",
   },
 ]
 
@@ -215,6 +269,15 @@ export function toTelHref(phone: string): string {
   if (digits.length === 10) return `tel:+1${digits}`
   if (digits.length === 11 && digits.startsWith("1")) return `tel:+${digits}`
   return `tel:+${digits}`
+}
+
+/** Primary line, then emergency and any other listed numbers. */
+export function previewPhones(preview: BusinessPreview): PreviewPhone[] {
+  return [
+    { label: preview.phoneLabel ?? "Phone", phone: preview.phone },
+    ...(preview.emergencyPhone ? [{ label: "Emergency line", phone: preview.emergencyPhone }] : []),
+    ...(preview.extraPhones ?? []),
+  ]
 }
 
 /** Keep preview attribution to a plain slug before it lands in a lead email. */
