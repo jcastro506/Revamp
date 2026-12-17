@@ -18,11 +18,11 @@ export default function PrivacyPage() {
     <div className="min-h-screen bg-black text-white">
       <SiteHeader />
       <main className="mx-auto max-w-3xl px-5 pt-32 pb-16 sm:px-6 md:pt-40 md:pb-24">
-        <p className="text-[11px] font-medium tracking-[0.18em] text-white/40 uppercase">Legal</p>
+        <p className="text-[11px] font-medium tracking-[0.18em] text-white/62 uppercase">Legal</p>
         <h1 className="text-shine mt-4 font-display text-6xl font-normal tracking-[-0.03em]">Privacy</h1>
-        <p className="mt-3 text-sm text-white/40">Last updated December 2026</p>
+        <p className="mt-3 text-sm text-white/62">Last updated December 2026</p>
 
-        <div className="mt-12 space-y-10 text-sm leading-relaxed text-white/70">
+        <div className="mt-12 space-y-10 text-sm leading-relaxed text-white/80">
           <section>
             <h2 className="font-sans text-lg font-medium tracking-[-0.02em] text-white">What we collect</h2>
             <p className="mt-3">

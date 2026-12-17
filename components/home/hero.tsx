@@ -3,8 +3,10 @@
 import dynamic from "next/dynamic"
 import Link from "next/link"
 import { useRef, useState, useSyncExternalStore } from "react"
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion"
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
 import { ConceptCompare } from "@/components/concept-compare"
+import type { HeroStatus } from "@/components/three/rebuild-scene"
+import { SITE_PAIRS } from "@/lib/site-textures"
 
 const RebuildScene = dynamic(() => import("@/components/three/rebuild-scene"), { ssr: false })
 
@@ -23,27 +25,16 @@ function hasWebGL() {
 
 const noSubscribe = () => () => {}
 
-const START_YEAR = 2009
-const END_YEAR = 2026
-
 export function Hero() {
   const reduce = useReducedMotion()
-  // null on the server: render the tall 3D layout, then decide in the browser.
+  // null on the server: render the 3D layout, then decide in the browser.
   const webgl = useSyncExternalStore(noSubscribe, hasWebGL, () => null)
   const mode = webgl === null ? "pending" : reduce || !webgl ? "static" : "3d"
   const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] })
-  const [year, setYear] = useState(START_YEAR)
-
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    const t = Math.min(1, Math.max(0, (p - 0.04) / 0.72))
-    setYear(Math.round(START_YEAR + t * (END_YEAR - START_YEAR)))
-  })
-
-  const cueOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0])
-  const beforeOpacity = useTransform(scrollYProgress, [0, 0.12, 0.2], [1, 1, 0])
-  const afterOpacity = useTransform(scrollYProgress, [0.62, 0.78], [0, 1])
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, -40])
+  const { scrollYProgress: leave } = useScroll({ target: ref, offset: ["start start", "end start"] })
+  const [status, setStatus] = useState<HeroStatus>({ index: 0, phase: "old", year: SITE_PAIRS[0].year })
+  const copyY = useTransform(leave, [0, 1], [0, -120])
+  const copyOpacity = useTransform(leave, [0, 0.7], [1, 0])
 
   if (mode === "static") {
     return (
@@ -57,46 +48,61 @@ export function Hero() {
     )
   }
 
+  const pair = SITE_PAIRS[status.index]
+
   return (
-    <section ref={ref} className="relative h-[300vh] md:h-[320vh]" aria-label="Ryvia rebuilds a dated website">
-      <div className="sticky top-0 h-[100svh] overflow-hidden">
-        <div className="beam beam-live" aria-hidden />
-        <div
-          className="pointer-events-none absolute inset-0"
-          aria-hidden
-          style={{ background: "radial-gradient(60% 55% at 70% 55%, rgba(255,255,255,0.07), transparent 70%)" }}
-        />
-        <div className="absolute inset-0">{mode === "3d" ? <RebuildScene progress={scrollYProgress} /> : null}</div>
+    <section ref={ref} className="relative h-[100svh] min-h-[640px] overflow-hidden" aria-label="Ryvia rebuilds dated websites">
+      <div className="beam beam-live" aria-hidden />
+      <div
+        className="pointer-events-none absolute inset-0"
+        aria-hidden
+        style={{ background: "radial-gradient(60% 55% at 70% 55%, rgba(255,255,255,0.07), transparent 70%)" }}
+      />
+      <div className="absolute inset-0">{mode === "3d" ? <RebuildScene leave={leave} onStatus={setStatus} /> : null}</div>
 
-        <motion.div style={{ y: copyY }} className="relative mx-auto flex h-full max-w-6xl flex-col px-5 pt-24 sm:px-6 [@media(min-aspect-ratio:5/4)]:justify-center [@media(min-aspect-ratio:5/4)]:pt-0">
-          <div className="max-w-xl md:max-w-[31rem]">
-            <HeroCopy />
-          </div>
-        </motion.div>
-
-        {/* The year ticks forward as the site rebuilds. */}
-        <div className="pointer-events-none absolute right-5 bottom-6 left-5 flex items-end justify-between sm:right-8 sm:left-8 md:bottom-10">
-          <div className="font-mono text-[11px] tracking-[0.2em] text-white/45 uppercase">
-            <motion.span style={{ opacity: beforeOpacity }} className="block">
-              A real kind of small-business site
-            </motion.span>
-            <motion.span style={{ opacity: afterOpacity }} className="-mt-4 block text-white/70">
-              Same business. Rebuilt by Ryvia.
-            </motion.span>
-          </div>
-          <div className="text-right">
-            <div className="font-mono text-[10px] tracking-[0.2em] text-white/40 uppercase">Year</div>
-            <div className="font-display text-5xl leading-none text-white tabular-nums md:text-6xl">{year}</div>
-          </div>
+      <motion.div
+        style={{ y: copyY, opacity: copyOpacity }}
+        className="relative mx-auto flex h-full max-w-6xl flex-col px-5 pt-24 sm:px-6 [@media(min-aspect-ratio:5/4)]:justify-center [@media(min-aspect-ratio:5/4)]:pt-0"
+      >
+        <div className="max-w-xl md:max-w-[31rem]">
+          <HeroCopy />
         </div>
+      </motion.div>
 
-        <motion.div
-          style={{ opacity: cueOpacity }}
-          className="pointer-events-none absolute bottom-24 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex"
-        >
-          <span className="font-mono text-[10px] tracking-[0.25em] text-white/50 uppercase">Scroll to rebuild</span>
-          <span className="h-10 w-px animate-pulse bg-gradient-to-b from-white/60 to-transparent" />
-        </motion.div>
+      {/* What is on screen right now, and the year it is from. */}
+      <div className="pointer-events-none absolute right-5 bottom-6 left-5 flex items-end justify-between sm:right-8 sm:left-8 md:bottom-10">
+        <div>
+          <div className="flex gap-1.5" aria-hidden>
+            {SITE_PAIRS.map((p, i) => (
+              <span
+                key={p.label}
+                className={`h-1 rounded-full transition-all duration-500 ${i === status.index ? "w-8 bg-white" : "w-3 bg-white/35"}`}
+              />
+            ))}
+          </div>
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={`${status.index}-${status.phase === "new"}`}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.35 }}
+              className="mt-3 text-sm text-white/80"
+            >
+              {status.phase === "new" ? (
+                <>
+                  {pair.label}, <span className="text-white">rebuilt by Ryvia</span>
+                </>
+              ) : (
+                <>{pair.label} site, as it looked in {pair.year}</>
+              )}
+            </motion.p>
+          </AnimatePresence>
+        </div>
+        <div className="text-right">
+          <div className="text-xs text-white/62">Year</div>
+          <div className="font-display text-5xl leading-none text-white tabular-nums md:text-6xl">{status.year}</div>
+        </div>
       </div>
     </section>
   )
@@ -109,7 +115,7 @@ function HeroCopy() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-white/70 backdrop-blur"
+        className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-white/80 backdrop-blur"
       >
         <span className="h-1.5 w-1.5 rounded-full bg-white" />
         Website studio for local businesses
@@ -126,7 +132,7 @@ function HeroCopy() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-6 max-w-md text-base leading-relaxed text-white/60 sm:text-lg"
+        className="mt-6 max-w-md text-base leading-relaxed text-white/76 sm:text-lg"
       >
         Ryvia redesigns websites for local businesses. You see your new homepage before you pay, and the price stops at $500.
       </motion.p>

@@ -51,10 +51,10 @@ function Step({ step }: { step: (typeof STEPS)[number] }) {
       className="relative"
     >
       <span className="absolute top-3 -left-10 h-[11px] w-[11px] rounded-full border border-white/40 bg-black md:-left-16 md:h-[15px] md:w-[15px]" />
-      <div className="font-mono text-xs tracking-[0.2em] text-white/40">STEP {step.n}</div>
+      <div className="font-mono text-sm text-white/62">{step.n}</div>
       <h3 className="text-shine mt-3 text-4xl leading-tight sm:text-5xl">{step.title}</h3>
-      <p className="mt-4 max-w-md text-base leading-relaxed text-white/55">{step.body}</p>
-      <p className="mt-5 inline-flex rounded-full border border-white/10 px-3 py-1 font-mono text-[11px] tracking-[0.14em] text-white/60 uppercase">
+      <p className="mt-4 max-w-md text-base leading-relaxed text-white/74">{step.body}</p>
+      <p className="mt-5 inline-flex rounded-full border border-white/10 px-3 py-1 font-mono text-[11px] tracking-[0.14em] text-white/76 uppercase">
         {step.time}
       </p>
     </motion.li>

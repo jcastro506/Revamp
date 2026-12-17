@@ -44,7 +44,7 @@ export function SiteHeader({ showCta = true }: { showCta?: boolean }) {
           <BrandMark />
           <span className="text-[15px] font-semibold tracking-[-0.03em]">{SITE_NAME}</span>
         </Link>
-        <nav className="hidden items-center gap-8 text-sm text-white/60 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-8 text-sm text-white/76 md:flex" aria-label="Primary">
           {NAV.map((item) => (
             <a key={item.href} href={item.href} className="transition-colors hover:text-white">
               {item.label}
@@ -60,7 +60,7 @@ export function SiteHeader({ showCta = true }: { showCta?: boolean }) {
               Free preview
             </Link>
           ) : (
-            <Link href="/" className="text-sm text-white/60 hover:text-white">
+            <Link href="/" className="text-sm text-white/76 hover:text-white">
               Back home
             </Link>
           )}

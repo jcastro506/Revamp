@@ -1,174 +1,309 @@
 import Link from "next/link"
+import { Reveal } from "@/components/home/reveal"
+import { ServiceIcon } from "@/components/preview/service-icon"
+import { TradeArt } from "@/components/preview/trade-art"
+import { monogram, previewTheme, shortName } from "@/lib/preview-theme"
 import { toTelHref, type BusinessPreview } from "@/lib/previews"
 import { SITE_NAME } from "@/lib/site"
 
-function monogram(name: string) {
-  const words = name.split(/\s+/).filter((word) => !/^(and|&|the|of|inc\.?|corp\.?)$/i.test(word))
-  const letters = words.slice(0, 2).map((word) => word[0] ?? "")
-  return letters.join("").toUpperCase() || "R"
+function PhoneIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden>
+      <path
+        d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
 }
 
 export function BusinessPreviewSite({ preview }: { preview: BusinessPreview }) {
+  const theme = previewTheme(preview)
+  const name = shortName(preview.businessName)
   const phoneHref = toTelHref(preview.phone)
   const emergencyHref = preview.emergencyPhone ? toTelHref(preview.emergencyPhone) : undefined
   const auditHref = `/audit?ref=${encodeURIComponent(preview.slug)}`
+  const electrical = theme.kind === "electrical"
+  // Electricians get a tight, bold sans; plumbers and drain crews a warm serif.
+  const display = electrical
+    ? "font-sans font-semibold tracking-[-0.045em]"
+    : "[font-family:var(--font-preview),serif] font-normal tracking-[-0.03em]"
 
   return (
-    <div className="min-h-screen bg-[#F6F5F2] text-[#141413]">
-      <div className="sticky top-0 z-50 border-b border-white/10 bg-[#0A0A0B] text-white">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p className="text-[13px] leading-snug text-white/80 sm:text-sm">
-            {preview.sample ? "Sample redesign concept by" : "Private homepage preview built by"}{" "}
-            <span className="font-medium text-white">{SITE_NAME}</span>
-          </p>
-          <Link
-            href={auditHref}
-            className="inline-flex w-fit items-center rounded-full bg-white px-3.5 py-2 text-xs font-medium text-[#0A0A0B] transition-colors hover:bg-[#E7E5E4] sm:text-sm"
-          >
-            Get this for my business
-          </Link>
-        </div>
-      </div>
-
-      <header className="border-b border-[#E4E2DC] bg-[#F6F5F2]">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+    <div className="min-h-screen pb-20 md:pb-0" style={{ background: theme.paper, color: "#121315" }}>
+      {/* Nav */}
+      <header className="sticky top-0 z-40 border-b border-black/[0.06] backdrop-blur-xl" style={{ background: `${theme.paper}D9` }}>
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
           <a href="#top" className="flex min-w-0 items-center gap-3">
             <span
-              className="flex h-10 w-10 shrink-0 items-center justify-center text-xs font-semibold tracking-wide text-white"
-              style={{ backgroundColor: preview.accent }}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[13px] font-semibold tracking-wide text-white shadow-lg"
+              style={{ background: theme.ink, boxShadow: `0 8px 24px -8px ${theme.ink}` }}
             >
               {monogram(preview.businessName)}
             </span>
-            <span className="truncate font-sans text-sm font-semibold tracking-[-0.03em] sm:text-base">
-              {preview.businessName}
-            </span>
+            <span className="truncate text-[15px] font-semibold tracking-[-0.02em]">{name}</span>
           </a>
+          <nav className="hidden items-center gap-8 text-sm text-black/65 md:flex">
+            <a href="#services" className="hover:text-black">Services</a>
+            <a href="#why" className="hover:text-black">Why us</a>
+            <a href="#areas" className="hover:text-black">Service area</a>
+            <a href="#contact" className="hover:text-black">Contact</a>
+          </nav>
           <a
             href={phoneHref}
-            className="inline-flex shrink-0 items-center rounded-full px-4 py-2.5 text-sm font-medium text-white"
-            style={{ backgroundColor: preview.accent }}
+            className="inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-white transition hover:opacity-90"
+            style={{ background: theme.ink }}
           >
-            <span className="sm:hidden">Call</span>
+            <PhoneIcon />
             <span className="hidden sm:inline">{preview.phone}</span>
+            <span className="sm:hidden">Call</span>
           </a>
         </div>
       </header>
 
       <main id="top">
-        <section className="mx-auto max-w-6xl px-4 pt-14 pb-12 sm:px-6 sm:pt-20 sm:pb-16">
-          <p className="text-sm font-medium" style={{ color: preview.accent }}>
-            {preview.location}
-            <span className="text-[#8A8780]"> · {preview.trade}</span>
-          </p>
-          <h1 className="mt-4 max-w-4xl font-display text-4xl leading-[1.08] font-normal tracking-[-0.03em] text-balance sm:text-5xl lg:text-6xl">
-            {preview.tagline}
-          </h1>
-          <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-            <a
-              href={phoneHref}
-              className="inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-medium text-white sm:text-base"
-              style={{ backgroundColor: preview.accent }}
-            >
-              {preview.primaryCta}
-            </a>
-            <a href={phoneHref} className="text-lg font-medium tracking-[-0.03em] underline-offset-4 hover:underline">
-              {preview.phone}
-            </a>
+        {/* Hero */}
+        <section className="px-3 pt-3 sm:px-4 sm:pt-4">
+          <div
+            className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[28px] text-white sm:rounded-[36px]"
+            style={{ background: `radial-gradient(120% 90% at 85% 40%, ${theme.glow}2E, transparent 55%), ${theme.ink}` }}
+          >
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 opacity-[0.07]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(rgba(255,255,255,.7) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.7) 1px, transparent 1px)",
+                backgroundSize: "56px 56px",
+                maskImage: "radial-gradient(70% 70% at 70% 40%, #000, transparent)",
+              }}
+            />
+            <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-6 pt-14 pb-10 sm:px-10 md:grid-cols-[1.15fr_0.85fr] md:gap-10 md:pt-24 md:pb-24">
+              <div>
+                <Reveal y={14}>
+                  <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[13px] text-white/85 backdrop-blur">
+                    <span className="h-1.5 w-1.5 rounded-full" style={{ background: theme.glow, boxShadow: `0 0 10px ${theme.glow}` }} />
+                    {preview.trade} · {preview.location}
+                  </p>
+                </Reveal>
+                <Reveal delay={0.08}>
+                  <h1 className={`mt-6 text-[2.6rem] leading-[1.02] text-balance sm:text-6xl lg:text-[4.4rem] ${display}`}>
+                    {preview.tagline}
+                  </h1>
+                </Reveal>
+                <Reveal delay={0.16}>
+                  <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <a
+                      href={phoneHref}
+                      className="inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-4 text-[15px] font-semibold text-black transition hover:brightness-110"
+                      style={{ background: theme.glow, boxShadow: `0 12px 40px -10px ${theme.glow}` }}
+                    >
+                      <PhoneIcon />
+                      {preview.primaryCta}
+                    </a>
+                    <a
+                      href="#services"
+                      className="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-4 text-[15px] font-medium text-white/90 transition hover:border-white/50"
+                    >
+                      See services
+                    </a>
+                  </div>
+                </Reveal>
+                <Reveal delay={0.24}>
+                  <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/80">
+                    {preview.differentiators.slice(0, 3).map((point) => (
+                      <li key={point} className="flex items-center gap-2">
+                        <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0" style={{ color: theme.glow }} aria-hidden>
+                          <path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                        </svg>
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              </div>
+              <Reveal delay={0.1} className="relative mx-auto w-full max-w-[300px] md:max-w-[460px]">
+                <TradeArt kind={theme.kind} glow={theme.glow} className="w-full" />
+              </Reveal>
+            </div>
           </div>
-          {preview.emergencyPhone && emergencyHref ? (
-            <p className="mt-4 text-sm text-[#5C5954]">
-              Emergency{" "}
-              <a href={emergencyHref} className="font-medium text-[#141413] underline-offset-4 hover:underline">
-                {preview.emergencyPhone}
-              </a>
-            </p>
-          ) : null}
         </section>
 
-        <section aria-label="What sets them apart" className="border-y border-[#E4E2DC] bg-white">
-          <ul className="mx-auto grid max-w-6xl sm:grid-cols-2 lg:grid-cols-3">
-            {preview.differentiators.map((point) => (
-              <li
-                key={point}
-                className="border-b border-[#E4E2DC] px-4 py-5 text-sm leading-relaxed text-[#3F3E3A] sm:px-6 lg:[&:nth-last-child(-n+3)]:border-b-0"
-              >
-                {point}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="services" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-          <p className="text-[11px] font-medium tracking-[0.16em] text-[#8A8780] uppercase">Services</p>
-          <h2 className="mt-3 font-display text-3xl font-normal tracking-[-0.03em] sm:text-4xl">What they do</h2>
-          <ul className="mt-10 border-t border-[#E4E2DC]">
-            {preview.services.map((service, index) => (
-              <li
-                key={service}
-                className="grid grid-cols-[2.5rem_1fr] items-baseline gap-4 border-b border-[#E4E2DC] py-5 sm:grid-cols-[4rem_1fr]"
-              >
-                <span className="font-display text-lg text-[#8A8780]">{String(index + 1).padStart(2, "0")}</span>
-                <span className="text-lg tracking-[-0.02em] sm:text-xl">{service}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="border-t border-[#E4E2DC] bg-white">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-            <p className="text-[11px] font-medium tracking-[0.16em] text-[#8A8780] uppercase">Service area</p>
-            <h2 className="mt-3 font-display text-3xl font-normal tracking-[-0.03em] sm:text-4xl">Where they work</h2>
-            <ul className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3">
-              {preview.serviceArea.map((place) => (
-                <li key={place} className="border-t border-[#E4E2DC] py-4 text-sm text-[#3F3E3A]">
+        {/* Service area marquee */}
+        {preview.serviceArea.length > 2 ? (
+          <div className="overflow-hidden py-8 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]" aria-hidden>
+            <div className="marquee flex w-max gap-10 whitespace-nowrap">
+              {[...preview.serviceArea, ...preview.serviceArea].map((place, i) => (
+                <span key={i} className={`flex items-center gap-10 text-2xl text-black/45 ${display}`}>
                   {place}
-                </li>
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: theme.ink, opacity: 0.4 }} />
+                </span>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="h-10" />
+        )}
+
+        {/* Services */}
+        <section id="services" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 md:py-24">
+          <Reveal>
+            <h2 className={`max-w-2xl text-4xl leading-[1.05] text-balance sm:text-5xl ${display}`}>
+              What we can fix, install and take care of.
+            </h2>
+          </Reveal>
+          <ul className="mt-10 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+            {preview.services.map((service, i) => (
+              <Reveal as="li" key={service} delay={(i % 3) * 0.06} y={18} className="h-full">
+                <div className="group relative flex h-full items-center gap-4 overflow-hidden rounded-3xl border border-black/[0.06] bg-white p-5 transition duration-500 sm:block sm:p-7 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]">
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full opacity-0 blur-2xl transition duration-500 group-hover:opacity-100"
+                    style={{ background: `${theme.glow}55` }}
+                  />
+                  <span
+                    className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white"
+                    style={{ background: theme.ink }}
+                  >
+                    <ServiceIcon name={service} />
+                  </span>
+                  <div className="relative">
+                    <p className="hidden text-[11px] font-semibold tracking-[0.18em] text-black/50 sm:mt-8 sm:block">
+                      {String(i + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="font-sans text-[17px] leading-snug font-semibold tracking-[-0.02em] sm:mt-2 sm:text-xl">{service}</h3>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+        </section>
+
+        {/* Why us */}
+        <section id="why" className="scroll-mt-24 px-3 sm:px-4">
+          <div className="mx-auto grid max-w-[1400px] gap-12 overflow-hidden rounded-[28px] bg-white px-6 py-16 sm:rounded-[36px] sm:px-10 md:grid-cols-2 md:px-16 md:py-24">
+            <Reveal>
+              <h2 className={`text-4xl leading-[1.05] text-balance sm:text-5xl ${display}`}>
+                Why people call <span style={{ color: theme.ink }}>{name}</span> first.
+              </h2>
+              <a
+                href={phoneHref}
+                className="mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white"
+                style={{ background: theme.ink }}
+              >
+                <PhoneIcon />
+                {preview.phone}
+              </a>
+            </Reveal>
+            <ul className="divide-y divide-black/[0.07] border-y border-black/[0.07]">
+              {preview.differentiators.map((point, i) => (
+                <Reveal as="li" key={point} delay={i * 0.05} y={12} className="flex items-start gap-4 py-5">
+                    <span
+                      className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full"
+                      style={{ background: `${theme.glow}40`, color: theme.ink }}
+                    >
+                      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden>
+                        <path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" strokeWidth="2" />
+                      </svg>
+                    </span>
+                    <span className="text-lg leading-snug tracking-[-0.01em] text-black/80">{point}</span>
+                </Reveal>
               ))}
             </ul>
           </div>
         </section>
+
+        {/* Service area */}
+        <section id="areas" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 md:py-24">
+          <Reveal>
+            <h2 className={`text-4xl leading-[1.05] sm:text-5xl ${display}`}>Where we work</h2>
+          </Reveal>
+          <ul className="mt-10 flex flex-wrap gap-3">
+            {preview.serviceArea.map((place, i) => (
+              <Reveal as="li" key={place} delay={i * 0.03} y={10} className="rounded-full border border-black/10 bg-white px-5 py-3 text-[15px] text-black/80">
+                {place}
+              </Reveal>
+            ))}
+          </ul>
+        </section>
+
+        {/* Call band */}
+        <section id="contact" className="scroll-mt-24 px-3 pb-3 sm:px-4 sm:pb-4">
+          <div
+            className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[28px] px-6 py-16 text-white sm:rounded-[36px] sm:px-10 md:py-24"
+            style={{ background: `radial-gradient(90% 120% at 10% 100%, ${theme.glow}33, transparent 60%), ${theme.ink}` }}
+          >
+            <div className="mx-auto max-w-6xl">
+              <Reveal>
+                <h2 className={`max-w-2xl text-4xl leading-[1.05] text-balance sm:text-6xl ${display}`}>{/\d/.test(preview.primaryCta) ? "Ready when you are." : `${preview.primaryCta}.`}</h2>
+                <a
+                  href={phoneHref}
+                  className={`mt-8 inline-block text-5xl leading-none tracking-[-0.03em] sm:text-7xl ${display}`}
+                  style={{ color: theme.glow }}
+                >
+                  {preview.phone}
+                </a>
+              </Reveal>
+              <dl className="mt-14 grid gap-8 border-t border-white/15 pt-8 text-[15px] sm:grid-cols-3">
+                {preview.emergencyPhone && emergencyHref ? (
+                  <div>
+                    <dt className="text-xs font-medium tracking-[0.16em] text-white/65 uppercase">Emergency line</dt>
+                    <dd className="mt-2">
+                      <a href={emergencyHref} className="hover:underline">{preview.emergencyPhone}</a>
+                    </dd>
+                  </div>
+                ) : null}
+                <div>
+                  <dt className="text-xs font-medium tracking-[0.16em] text-white/65 uppercase">Email</dt>
+                  <dd className="mt-2 break-all">
+                    <a href={`mailto:${preview.email}`} className="hover:underline">{preview.email}</a>
+                  </dd>
+                </div>
+                {preview.address ? (
+                  <div>
+                    <dt className="text-xs font-medium tracking-[0.16em] text-white/65 uppercase">Visit</dt>
+                    <dd className="mt-2 leading-relaxed">{preview.address}</dd>
+                  </div>
+                ) : null}
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <footer className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 text-sm text-black/55 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <span>© {new Date().getFullYear()} {preview.businessName}</span>
+          <span>
+            {preview.sample ? `${preview.businessName} is a fictional example. ` : ""}Homepage concept by{" "}
+            <Link href="/" className="font-medium text-black/80 underline-offset-4 hover:underline">
+              {SITE_NAME}
+            </Link>
+          </span>
+        </footer>
       </main>
 
-      <footer style={{ backgroundColor: preview.accent }} className="text-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-          <p className="text-[11px] font-medium tracking-[0.16em] text-white/70 uppercase">Contact</p>
-          <h2 className="mt-3 max-w-xl font-display text-4xl font-normal tracking-[-0.03em] text-balance sm:text-5xl">
-            {preview.primaryCta}
-          </h2>
-          <a href={phoneHref} className="mt-8 inline-block text-3xl font-medium tracking-[-0.03em] sm:text-4xl">
-            {preview.phone}
-          </a>
-          {preview.emergencyPhone && emergencyHref ? (
-            <p className="mt-3 text-sm text-white/80">
-              Emergency{" "}
-              <a href={emergencyHref} className="text-white underline-offset-4 hover:underline">
-                {preview.emergencyPhone}
-              </a>
-            </p>
-          ) : null}
-          <dl className="mt-10 grid gap-6 border-t border-white/20 pt-8 sm:grid-cols-2">
-            <div>
-              <dt className="text-[11px] tracking-[0.16em] text-white/60 uppercase">Email</dt>
-              <dd className="mt-2 break-all">
-                <a href={`mailto:${preview.email}`} className="underline-offset-4 hover:underline">
-                  {preview.email}
-                </a>
-              </dd>
-            </div>
-            {preview.address ? (
-              <div>
-                <dt className="text-[11px] tracking-[0.16em] text-white/60 uppercase">Address</dt>
-                <dd className="mt-2 leading-relaxed">{preview.address}</dd>
-              </div>
-            ) : null}
-          </dl>
-          <p className="mt-12 max-w-md text-sm leading-relaxed text-white/70">
-            {preview.sample
-              ? `Sample redesign concept prepared by ${SITE_NAME}. ${preview.businessName} is not a real company.`
-              : `Homepage concept prepared by ${SITE_NAME}.`}
-          </p>
-        </div>
-      </footer>
+      {/* Concept tag: small, so the page reads as their site, but never mistaken for it. */}
+      <Link
+        href={auditHref}
+        className="fixed right-4 bottom-[88px] z-50 inline-flex items-center gap-2 rounded-full bg-black/85 py-2 pr-4 pl-2 text-[12px] text-white shadow-2xl backdrop-blur transition hover:bg-black md:right-auto md:bottom-5 md:left-5"
+      >
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[10px] font-bold text-black">R</span>
+        Concept by {SITE_NAME} · Get one
+      </Link>
+
+      {/* Phones: the call button stays under the thumb. */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-white/90 p-3 backdrop-blur-xl md:hidden">
+        <a
+          href={phoneHref}
+          className="flex w-full items-center justify-center gap-2.5 rounded-full py-4 text-[15px] font-semibold text-white"
+          style={{ background: theme.ink }}
+        >
+          <PhoneIcon />
+          Call {preview.phone}
+        </a>
+      </div>
     </div>
   )
 }

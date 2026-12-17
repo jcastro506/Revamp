@@ -27,10 +27,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display), serif;
-  font-weight: 400;
-  letter-spacing: -0.025em;
+/* In the base layer so a utility class on a heading can still change its font. */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display), serif;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+  }
 }
 
 /* Headline ink: white fading to half white, the way light falls on paper. */
@@ -101,3 +104,22 @@ h1, h2, h3, h4, h5, h6 {
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: #000; }
 ::-webkit-scrollbar-thumb { background: #2a2a2d; border-radius: 8px; }
+
+/* Sample-site hero art */
+@keyframes art-flow { to { stroke-dashoffset: -260; } }
+.art-flow { stroke-dasharray: 34 96; animation: art-flow 3.2s linear infinite; }
+@keyframes art-current { to { stroke-dashoffset: -400; } }
+.art-current { stroke-dasharray: 26 180; animation: art-current 2.4s cubic-bezier(.6,0,.4,1) infinite; }
+@keyframes art-breathe { 0%,100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
+.art-breathe { transform-origin: center; transform-box: fill-box; animation: art-breathe 5s ease-in-out infinite; }
+@keyframes art-bolt { 0%,100% { opacity: 1; } 45% { opacity: .55; } 50% { opacity: 1; } 53% { opacity: .7; } 56% { opacity: 1; } }
+.art-bolt { animation: art-bolt 3.6s ease-in-out infinite; }
+@keyframes art-ripple { from { r: 40; opacity: .9; } to { r: 210; opacity: 0; } }
+.art-ripple { animation: art-ripple 6s ease-out infinite; }
+@keyframes art-spin { to { transform: rotate(360deg); } }
+.art-spin { transform-origin: center; transform-box: fill-box; animation: art-spin 14s linear infinite; }
+@keyframes art-drip { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(150px); opacity: 0; } }
+.art-drip { animation: art-drip 2.8s ease-in infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .art-flow, .art-current, .art-breathe, .art-bolt, .art-ripple, .art-spin, .art-drip { animation: none; }
+}

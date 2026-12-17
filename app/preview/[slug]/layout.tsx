@@ -1,4 +1,12 @@
 import type { Metadata } from "next"
+import { Fraunces } from "next/font/google"
+
+const fraunces = Fraunces({
+  variable: "--font-preview",
+  subsets: ["latin"],
+  axes: ["SOFT", "opsz"],
+  style: ["normal", "italic"],
+})
 
 export const metadata: Metadata = {
   robots: {
@@ -8,5 +16,5 @@ export const metadata: Metadata = {
 }
 
 export default function PreviewLayout({ children }: { children: React.ReactNode }) {
-  return children
+  return <div className={fraunces.variable}>{children}</div>
 }

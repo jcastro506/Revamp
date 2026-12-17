@@ -11,29 +11,29 @@ export function SiteFooter() {
             <BrandMark />
             <span className="text-[15px] font-semibold tracking-[-0.03em]">{SITE_NAME}</span>
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-white/45">
+          <p className="mt-4 text-sm leading-relaxed text-white/66">
             Website redesigns for local businesses. Your new homepage before you pay, and a price that stops at $500.
           </p>
         </div>
         <div className="flex gap-16 text-sm">
           <div>
-            <div className="font-mono text-[10px] tracking-[0.2em] text-white/35 uppercase">Contact</div>
+            <div className="font-mono text-[10px] tracking-[0.2em] text-white/60 uppercase">Contact</div>
             <a href={`mailto:${CONTACT_EMAIL}`} className="mt-3 block text-white/80 hover:text-white">
               {CONTACT_EMAIL}
             </a>
-            <a href={CONTACT_PHONE_HREF} className="mt-2 block text-white/50 hover:text-white">
+            <a href={CONTACT_PHONE_HREF} className="mt-2 block text-white/70 hover:text-white">
               {CONTACT_PHONE_DISPLAY}
             </a>
           </div>
           <div>
-            <div className="font-mono text-[10px] tracking-[0.2em] text-white/35 uppercase">Studio</div>
-            <Link href="/#work" className="mt-3 block text-white/50 hover:text-white">
+            <div className="font-mono text-[10px] tracking-[0.2em] text-white/60 uppercase">Studio</div>
+            <Link href="/#work" className="mt-3 block text-white/70 hover:text-white">
               Work
             </Link>
-            <Link href="/audit" className="mt-2 block text-white/50 hover:text-white">
+            <Link href="/audit" className="mt-2 block text-white/70 hover:text-white">
               Free preview
             </Link>
-            <Link href="/privacy" className="mt-2 block text-white/50 hover:text-white">
+            <Link href="/privacy" className="mt-2 block text-white/70 hover:text-white">
               Privacy
             </Link>
           </div>
@@ -46,7 +46,7 @@ export function SiteFooter() {
         {SITE_NAME}
       </div>
       <div className="border-t border-white/[0.06]">
-        <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-white/35 sm:px-6">
+        <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-white/60 sm:px-6">
           © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
         </p>
       </div>

@@ -7,7 +7,7 @@ import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/
 const field =
   "peer w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 pt-6 pb-2.5 text-[15px] text-white outline-none transition placeholder-transparent focus:border-white/40 focus:bg-white/[0.05]"
 const floatLabel =
-  "pointer-events-none absolute top-2 left-4 text-[11px] text-white/45 transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-[15px] peer-focus:top-2 peer-focus:text-[11px]"
+  "pointer-events-none absolute top-2 left-4 text-[11px] text-white/66 transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-[15px] peer-focus:top-2 peer-focus:text-[11px]"
 
 type Status = "idle" | "sending" | "sent" | "error"
 
@@ -50,9 +50,8 @@ export function ContactSection() {
   return (
     <div className="grid gap-14 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
       <div>
-        <p className="font-mono text-xs tracking-[0.2em] text-white/45 uppercase">Contact</p>
-        <h2 className="text-shine mt-5 text-5xl leading-[1.02] sm:text-6xl">Talk to the person who builds it.</h2>
-        <p className="mt-6 max-w-sm text-base leading-relaxed text-white/55">
+        <h2 className="text-shine text-5xl leading-[1.02] sm:text-6xl">Talk to the person who builds it.</h2>
+        <p className="mt-6 max-w-sm text-base leading-relaxed text-white/74">
           A question, a quote, or a site you want a second opinion on. It comes straight to my inbox, and I answer it myself.
         </p>
         <div className="mt-10 space-y-3">
@@ -61,20 +60,20 @@ export function ContactSection() {
             className="group flex items-center justify-between rounded-2xl border border-white/10 px-5 py-4 transition hover:border-white/30 hover:bg-white/[0.03]"
           >
             <span>
-              <span className="block font-mono text-[10px] tracking-[0.2em] text-white/40 uppercase">Email</span>
+              <span className="block font-mono text-[10px] tracking-[0.2em] text-white/62 uppercase">Email</span>
               <span className="mt-1 block text-white/90">{CONTACT_EMAIL}</span>
             </span>
-            <span className="text-white/40 transition group-hover:translate-x-1 group-hover:text-white">→</span>
+            <span className="text-white/62 transition group-hover:translate-x-1 group-hover:text-white">→</span>
           </a>
           <a
             href={CONTACT_PHONE_HREF}
             className="group flex items-center justify-between rounded-2xl border border-white/10 px-5 py-4 transition hover:border-white/30 hover:bg-white/[0.03]"
           >
             <span>
-              <span className="block font-mono text-[10px] tracking-[0.2em] text-white/40 uppercase">Call or text</span>
+              <span className="block font-mono text-[10px] tracking-[0.2em] text-white/62 uppercase">Call or text</span>
               <span className="mt-1 block text-white/90">{CONTACT_PHONE_DISPLAY}</span>
             </span>
-            <span className="text-white/40 transition group-hover:translate-x-1 group-hover:text-white">→</span>
+            <span className="text-white/62 transition group-hover:translate-x-1 group-hover:text-white">→</span>
           </a>
         </div>
       </div>
@@ -95,7 +94,7 @@ export function ContactSection() {
                 </svg>
               </div>
               <h3 className="text-shine mt-6 text-4xl">Got it. Thank you.</h3>
-              <p className="mt-3 max-w-sm text-white/55">
+              <p className="mt-3 max-w-sm text-white/74">
                 Your message is in my inbox. I’ll reply to <span className="text-white/85">{sentTo}</span>, usually within a day.
               </p>
             </motion.div>
@@ -155,7 +154,7 @@ export function ContactSection() {
               >
                 {status === "sending" ? "Sending…" : "Send message"}
               </button>
-              <p className="text-center text-xs text-white/35">Goes straight to {CONTACT_EMAIL}. Never sold, never added to a list.</p>
+              <p className="text-center text-xs text-white/60">Goes straight to {CONTACT_EMAIL}. Never sold, never added to a list.</p>
             </motion.form>
           )}
         </AnimatePresence>
