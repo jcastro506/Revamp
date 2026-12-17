@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
-
-const resend = new Resend(process.env.RESEND_API_KEY)
+import { getPreview, sanitizePreviewRef } from "@/lib/previews"
+import { CONTACT_EMAIL, getSiteUrl, SITE_NAME } from "@/lib/site"
 
 // Where leads are delivered
-const TO_EMAIL = "joshua@revamp.services"
-// Resend's shared sender works with no domain setup. Once revamp.services is
-// verified in Resend, swap this for something like "leads@revamp.services".
-const FROM_EMAIL = "Revamp Leads <onboarding@resend.dev>"
+const TO_EMAIL = CONTACT_EMAIL
+// Resend's shared sender works with no domain setup. Once a Ryvia sending
+// domain is verified in Resend, swap this for a branded address on that domain.
+const FROM_EMAIL = `${SITE_NAME} Leads <onboarding@resend.dev>`
 
 type LeadPayload = {
   name?: string
@@ -17,6 +17,7 @@ type LeadPayload = {
   websiteUrl?: string
   businessType?: string
   message?: string
+  ref?: string
 }
 
 function escapeHtml(value: string) {
@@ -30,12 +31,15 @@ function escapeHtml(value: string) {
 
 export async function POST(request: Request) {
   try {
-    if (!process.env.RESEND_API_KEY) {
+    const apiKey = process.env.RESEND_API_KEY
+    if (!apiKey) {
       return NextResponse.json(
         { error: "Email is not configured. Missing RESEND_API_KEY." },
         { status: 500 },
       )
     }
+
+    const resend = new Resend(apiKey)
 
     const data = (await request.json()) as LeadPayload
 
@@ -53,6 +57,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Please enter a valid email." }, { status: 400 })
     }
 
+    const ref = sanitizePreviewRef(data.ref)
+    const preview = ref ? getPreview(ref) : undefined
+    const previewLabel = ref ? (preview ? `${ref} — ${preview.businessName}` : ref) : null
+
     const rows: [string, string][] = [
       ["Name", name],
       ["Email", email],
@@ -63,10 +71,14 @@ export async function POST(request: Request) {
       ["What they want", data.message?.trim() || "—"],
     ]
 
+    if (previewLabel) {
+      rows.push(["Preview reference", previewLabel])
+    }
+
     const html = `
       <div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;color:#111">
         <h2 style="margin:0 0 4px">New redesign preview request</h2>
-        <p style="margin:0 0 20px;color:#666">Submitted from revamp.services</p>
+        <p style="margin:0 0 20px;color:#666">Submitted from ${escapeHtml(getSiteUrl())}</p>
         <table style="width:100%;border-collapse:collapse">
           ${rows
             .map(
@@ -89,7 +101,7 @@ export async function POST(request: Request) {
       from: FROM_EMAIL,
       to: TO_EMAIL,
       replyTo: email,
-      subject: `New redesign request — ${data.businessName?.trim() || name}`,
+      subject: `New redesign request — ${data.businessName?.trim() || name}${ref ? ` · preview ${ref}` : ""}`,
       html,
       text,
     })

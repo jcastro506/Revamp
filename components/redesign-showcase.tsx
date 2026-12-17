@@ -3,45 +3,25 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BeforeAfterSlider } from "./before-after-slider";
-
-const EXAMPLES = [
-  {
-    id: "plumbing",
-    tab: "Home Services",
-    name: "Reliable Plumbing & Heating",
-    result: "3.2× more booking calls in the first 60 days",
-    before: "/before-plumbing.png",
-    after: "/after-plumbing.png",
-  },
-  {
-    id: "restaurant",
-    tab: "Restaurant",
-    name: "Mama Rosa's Trattoria",
-    result: "Online reservations up 140% after launch",
-    before: "/before-restaurant.png",
-    after: "/after-restaurant.png",
-  },
-  {
-    id: "dental",
-    tab: "Dental",
-    name: "Bright Smile Family Dentistry",
-    result: "New-patient form submissions doubled",
-    before: "/before-dental.png",
-    after: "/after-dental.png",
-  },
-];
+import { showcaseEntries } from "@/lib/showcase";
 
 export function RedesignShowcase() {
   const [active, setActive] = useState(0);
-  const current = EXAMPLES[active];
+  const current = showcaseEntries[active];
+
+  if (!current) return null;
+
+  const phase = current.kind === "concept" ? "sample redesign concept" : "redesign";
 
   return (
     <div className="mx-auto w-full max-w-4xl">
-      {/* Tabs */}
-      <div className="mb-8 flex flex-wrap justify-center gap-2">
-        {EXAMPLES.map((ex, i) => (
+      <div className="mb-8 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Redesign examples">
+        {showcaseEntries.map((ex, i) => (
           <button
             key={ex.id}
+            type="button"
+            role="tab"
+            aria-selected={i === active}
             onClick={() => setActive(i)}
             className={`rounded-full px-5 py-2 text-sm font-bold transition-colors ${
               i === active
@@ -65,8 +45,8 @@ export function RedesignShowcase() {
           <BeforeAfterSlider
             beforeSrc={current.before}
             afterSrc={current.after}
-            beforeAlt={`${current.name} website before the redesign`}
-            afterAlt={`${current.name} website after the redesign`}
+            beforeAlt={`${current.name} website before the ${phase}`}
+            afterAlt={`${current.name} website after the ${phase}`}
           />
 
           <div className="mt-6 flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
@@ -76,9 +56,15 @@ export function RedesignShowcase() {
                 Drag the handle to reveal the transformation
               </div>
             </div>
-            <div className="rounded-full bg-green-500/10 px-4 py-2 text-sm font-semibold text-green-400 ring-1 ring-green-500/20">
-              {current.result}
-            </div>
+            {current.kind === "concept" ? (
+              <div className="rounded-full bg-white/5 px-4 py-2 text-sm font-medium text-gray-300 ring-1 ring-white/15">
+                Sample Redesign Concept
+              </div>
+            ) : current.result ? (
+              <div className="rounded-full bg-green-500/10 px-4 py-2 text-sm font-semibold text-green-400 ring-1 ring-green-500/20">
+                {current.result}
+              </div>
+            ) : null}
           </div>
         </motion.div>
       </AnimatePresence>
