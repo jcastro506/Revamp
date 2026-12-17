@@ -1,8 +1,12 @@
 "use client"
 
+import dynamic from "next/dynamic"
 import { Reveal } from "@/components/home/reveal"
 import { TradeArt } from "@/components/preview/trade-art"
 import { MadeBy, MobileBar, PhoneIcon, telHref } from "@/components/demos/shared"
+import { use3D } from "@/components/demos/three/use-3d"
+
+const PipesScene = dynamic(() => import("@/components/demos/three/pipes"), { ssr: false })
 
 const PHONE = "(631) 555-0142"
 const NAVY = "#0B1F33"
@@ -76,6 +80,7 @@ function H2({ children }: { children: React.ReactNode }) {
 
 export function PlumberDemo() {
   const tel = telHref(PHONE)
+  const can3D = use3D()
   return (
     <div className={`min-h-screen bg-white pb-24 text-[#0B1F33] md:pb-0 ${g}`} style={{ "--font-display": "var(--f-grotesk)" } as React.CSSProperties}>
       <div className="px-4 py-2.5 text-center text-sm font-medium" style={{ background: YELLOW }}>
@@ -146,7 +151,13 @@ export function PlumberDemo() {
         </div>
         <Reveal delay={0.1}>
           <div className="relative overflow-hidden rounded-[32px] p-6" style={{ background: `radial-gradient(80% 70% at 70% 30%, #1E4A75, ${NAVY})` }}>
-            <TradeArt kind="plumbing" glow="#7FD8FF" className="mx-auto w-full max-w-[440px]" />
+            {can3D ? (
+              <div className="mx-auto aspect-square w-full max-w-[460px]">
+                <PipesScene />
+              </div>
+            ) : (
+              <TradeArt kind="plumbing" glow="#7FD8FF" className="mx-auto w-full max-w-[440px]" />
+            )}
             <div className="absolute right-5 bottom-5 left-5 rounded-2xl bg-white/95 p-4 backdrop-blur sm:right-auto sm:w-72">
               {STEPS.map(([t], i) => (
                 <div key={t} className="flex items-center gap-3 py-1.5 text-[15px] font-medium">
