@@ -31,3 +31,10 @@ export const DEMOS: Demo[] = [
 export function getDemo(slug: string) {
   return DEMOS.find((d) => d.slug === slug)
 }
+
+/** Real client sites, shown first. */
+export type ClientSite = { name: string; kind: string; url: string; image: string }
+
+export const CLIENTS: ClientSite[] = [
+  { name: "A.Studio Day Spa", kind: "Day spa", url: "https://www.astudiodayspa.com/", image: "/work/astudio.jpg" },
+]

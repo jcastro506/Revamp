@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { Reveal } from "@/components/home/reveal"
-import { DemoTag, MobileBar, telHref } from "@/components/demos/shared"
+import { MadeBy, MobileBar, telHref } from "@/components/demos/shared"
 
 const PHONE = "(631) 555-0119"
 const BG = "#15100C"
@@ -90,6 +90,7 @@ export function RestaurantDemo() {
             <a href="#menu">Menu</a>
             <a href="#visit">Hours</a>
             <a href="#visit">Private dining</a>
+            <a href="#visit">Gift cards</a>
           </nav>
           <a href={tel} className="rounded-full px-5 py-2.5 text-sm font-medium text-white" style={{ background: TOMATO }}>
             Reserve
@@ -179,6 +180,92 @@ export function RestaurantDemo() {
         </AnimatePresence>
       </section>
 
+
+      {/* Story */}
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 md:grid-cols-2 md:py-28">
+        <Reveal>
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[32px]" style={{ background: "linear-gradient(160deg, #3A2418, #1B120C)" }}>
+            <svg viewBox="0 0 300 375" className="absolute inset-0 h-full w-full" aria-hidden>
+              <rect x="40" y="60" width="220" height="150" rx="8" fill="#F3E9DA" opacity="0.9" transform="rotate(-4 150 135)" />
+              <rect x="56" y="76" width="188" height="100" fill="#C98B4E" opacity="0.55" transform="rotate(-4 150 135)" />
+              <text x="70" y="200" fontSize="13" fill="#3A2418" fontFamily="serif" fontStyle="italic" transform="rotate(-4 150 135)">Nonna Rosa, Bari, 1962</text>
+              <circle cx="150" cy="290" r="54" fill="#EFE6D8" />
+              <circle cx="150" cy="290" r="36" fill="#B8321F" />
+            </svg>
+          </div>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <p className="text-[12px] tracking-[0.3em] uppercase" style={{ color: TOMATO }}>Our story</p>
+          <h2 className={`mt-5 text-5xl leading-[0.98] sm:text-6xl ${serif}`}>
+            Three generations, <em>one sauce.</em>
+          </h2>
+          <p className="mt-6 text-lg leading-relaxed opacity-80">
+            Rosa brought the recipe from Bari in 1962 and cooked it every Sunday for whoever showed up. Her granddaughter Gina opened
+            Nonna’s so the table could finally be big enough. The pasta is rolled every morning. The sauce still simmers for six hours.
+          </p>
+          <p className={`mt-6 text-3xl italic ${serif}`} style={{ color: "#F0B98A" }}>— Gina</p>
+        </Reveal>
+      </section>
+
+      {/* Sunday supper */}
+      <section className="px-4">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[36px] px-6 py-16 text-center sm:px-12 md:py-24" style={{ background: TOMATO }}>
+          <div aria-hidden className="absolute inset-0 opacity-15" style={{ backgroundImage: "repeating-linear-gradient(45deg, #fff 0 18px, transparent 18px 36px)" }} />
+          <p className="relative text-[12px] tracking-[0.3em] text-white uppercase">Every Sunday, 1–8</p>
+          <h2 className={`relative mt-4 text-5xl leading-[0.98] text-white sm:text-7xl ${serif}`}>
+            Sunday <em>supper.</em>
+          </h2>
+          <p className="relative mx-auto mt-5 max-w-lg text-lg text-white/90">Family style for the whole table: antipasti, two pastas, meatballs, salad and cannoli. $45 a person, kids half.</p>
+          <a href={tel} className="relative mt-8 inline-flex rounded-full bg-white px-7 py-4 font-medium" style={{ color: TOMATO }}>
+            Book Sunday supper
+          </a>
+        </div>
+      </section>
+
+      {/* Private dining & catering */}
+      <section className="mx-auto grid max-w-7xl gap-6 px-5 py-20 sm:px-8 md:grid-cols-3 md:py-28">
+        {[
+          ["Private dining", "The back room seats 30 for birthdays, showers and rehearsal dinners. Set menus from $55.", "Plan an event"],
+          ["Catering", "Half and full trays of everything on the menu, ready for pickup or delivered.", "See trays"],
+          ["Gift cards", "For the person who already has everything except a reason to come in for dinner.", "Buy a gift card"],
+        ].map(([t, d, c], i) => (
+          <Reveal key={t} delay={i * 0.08}>
+            <div className="flex h-full flex-col rounded-[28px] p-8" style={{ background: "#211812" }}>
+              <h3 className={`text-4xl ${serif}`}>{t}</h3>
+              <p className="mt-3 flex-1 opacity-80">{d}</p>
+              <a href={tel} className="mt-8 font-medium" style={{ color: "#F0B98A" }}>{c} →</a>
+            </div>
+          </Reveal>
+        ))}
+      </section>
+
+      {/* Wine */}
+      <section className="mx-auto max-w-4xl px-5 pb-20 sm:px-8 md:pb-28">
+        <Reveal>
+          <h2 className={`text-center text-5xl sm:text-6xl ${serif}`}>
+            From the <em>cellar</em>
+          </h2>
+        </Reveal>
+        <ul className="mt-10 space-y-5">
+          {[
+            ["Montepulciano d’Abruzzo", "Abruzzo · red · soft and generous", "12 / 46"],
+            ["Primitivo", "Puglia · red · dark fruit, Rosa’s favorite", "13 / 50"],
+            ["Vermentino", "Sardinia · white · crisp, with the clams", "12 / 44"],
+            ["Prosecco", "Veneto · sparkling", "11 / 42"],
+          ].map(([n, d, p]) => (
+            <li key={n} className="flex items-baseline gap-3">
+              <span className="min-w-0">
+                <span className={`block text-2xl ${serif}`}>{n}</span>
+                <span className="text-sm italic opacity-70">{d}</span>
+              </span>
+              <span className="mb-2 flex-1 self-end border-b border-dotted" style={{ borderColor: `${CREAM}40` }} />
+              <span className={`text-xl ${serif}`} style={{ color: "#F0B98A" }}>{p}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-center text-sm opacity-60">Glass / bottle. Corkage $20.</p>
+      </section>
+
       <section id="visit" className="scroll-mt-24 px-4 pb-4">
         <div className="mx-auto grid max-w-7xl gap-10 rounded-[36px] p-8 sm:p-14 md:grid-cols-2" style={{ background: "#211812" }}>
           <div>
@@ -204,11 +291,29 @@ export function RestaurantDemo() {
           </dl>
         </div>
       </section>
-      <footer className="px-5 py-8 text-center text-sm opacity-60">
-        © {new Date().getFullYear()} Nonna’s Kitchen · A fictional business, made by Ryvia to show what we build.
+      <footer className="mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:px-8 md:grid-cols-4">
+        <div>
+          <p className={`text-4xl italic ${serif}`}>Nonna’s</p>
+          <p className="mt-2 opacity-70">Family kitchen since 2011</p>
+        </div>
+        <div className="opacity-80">
+          <p className="text-[12px] tracking-[0.2em] uppercase" style={{ color: TOMATO }}>Find us</p>
+          <p className="mt-2">140 Main Street, Northport, NY</p>
+        </div>
+        <div className="opacity-80">
+          <p className="text-[12px] tracking-[0.2em] uppercase" style={{ color: TOMATO }}>Call</p>
+          <a href={tel} className="mt-2 block">{PHONE}</a>
+        </div>
+        <div className="opacity-80">
+          <p className="text-[12px] tracking-[0.2em] uppercase" style={{ color: TOMATO }}>Follow</p>
+          <p className="mt-2">@nonnaskitchen.northport</p>
+        </div>
+        <p className="flex justify-between text-sm opacity-60 md:col-span-4">
+          <span>© {new Date().getFullYear()} Nonna’s Kitchen</span>
+          <MadeBy />
+        </p>
       </footer>
-      <DemoTag dark />
-      <MobileBar href={tel} label="Reserve a table" className="text-white" style={{ background: TOMATO }} />
+      <MobileBar href={tel} label="Reserve a table" style={{ background: TOMATO, color: "#fff" }} />
     </div>
   )
 }

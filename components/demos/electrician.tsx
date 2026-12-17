@@ -1,10 +1,14 @@
 "use client"
 
+import dynamic from "next/dynamic"
 import { useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { Reveal } from "@/components/home/reveal"
 import { TradeArt } from "@/components/preview/trade-art"
-import { DemoTag, MobileBar, PhoneIcon, telHref } from "@/components/demos/shared"
+import { MadeBy, MobileBar, PhoneIcon, telHref } from "@/components/demos/shared"
+import { use3D } from "@/components/demos/three/use-3d"
+
+const CircuitBoard = dynamic(() => import("@/components/demos/three/circuit-board"), { ssr: false })
 
 const PHONE = "(631) 555-0177"
 const LIME = "#C6FF3D"
@@ -36,17 +40,50 @@ const JOBS = {
 
 type Job = keyof typeof JOBS
 
+const SIGNS = [
+  "Breakers trip more than once a month",
+  "Lights dim when the AC or microwave starts",
+  "Outlets or switch plates feel warm",
+  "You still have a fuse box",
+  "Two-prong outlets in some rooms",
+  "The house is more than 40 years old",
+]
+
 const BENTO = [
-  ["Lighting", "Recessed, under-cabinet, landscape. Designed, not just installed.", "md:col-span-2"],
+  ["Lighting design", "Recessed, under-cabinet and landscape lighting. Planned like a room, not just installed.", "md:col-span-2"],
   ["Smart home", "Switches, dimmers and sensors that just work.", ""],
   ["Inspections", "Pre-sale and insurance inspections with a written report.", ""],
   ["Commercial", "Fit-outs and service for shops, offices and restaurants.", "md:col-span-2"],
 ]
 
+const PROCESS = [
+  ["Free estimate", "We look, measure and give you a written price. Usually within 48 hours."],
+  ["Permits", "We pull the permits and schedule the town inspection. You don’t make a single call."],
+  ["The work", "Clean, labeled, photographed. Most jobs take a day."],
+  ["Sign-off", "Inspection passed, panel directory updated, and a walk-through so you know what’s where."],
+]
+
+const FAQ = [
+  ["How long does a panel upgrade take?", "Most homes are done in one day, with the power off for about four to six hours."],
+  ["Do I need a permit for an EV charger?", "Yes, and we handle it. A permitted install also protects you with your insurance."],
+  ["Can you size a generator for me?", "We do a free load calculation and show you the options: whole-home or just the essentials."],
+  ["Are you licensed?", "Yes. Licensed master electricians in Suffolk and Nassau, fully insured."],
+]
+
 export function ElectricianDemo() {
   const [job, setJob] = useState<Job>("Panel upgrade")
+  const [checked, setChecked] = useState<string[]>([])
+  const can3D = use3D()
   const tel = telHref(PHONE)
   const active = JOBS[job]
+  const toggle = (s: string) => setChecked((c) => (c.includes(s) ? c.filter((x) => x !== s) : [...c, s]))
+  const verdict =
+    checked.length === 0
+      ? "Tick anything that sounds familiar."
+      : checked.length < 3
+        ? "Worth a look. Book a free safety check."
+        : "Time for an inspection. Your panel is working too hard."
+
   return (
     <div className={`min-h-screen bg-[#07080A] pb-24 text-white md:pb-0 ${g}`} style={{ "--font-display": "var(--f-grotesk)" } as React.CSSProperties}>
       <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#07080A]/80 backdrop-blur-xl">
@@ -57,10 +94,12 @@ export function ElectricianDemo() {
             </svg>
             Brightline Electric
           </a>
-          <nav className={`hidden gap-8 text-[13px] text-white/70 uppercase md:flex ${mono}`}>
+          <nav className={`hidden gap-7 text-[13px] text-white/70 uppercase lg:flex ${mono}`}>
             <a href="#jobs" className="hover:text-white">Jobs</a>
-            <a href="#services" className="hover:text-white">Services</a>
-            <a href="#contact" className="hover:text-white">Contact</a>
+            <a href="#check" className="hover:text-white">Safety check</a>
+            <a href="#ev" className="hover:text-white">EV chargers</a>
+            <a href="#process" className="hover:text-white">Process</a>
+            <a href="#faq" className="hover:text-white">FAQ</a>
           </nav>
           <a href={tel} className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold text-black" style={{ background: LIME }}>
             <PhoneIcon /> <span className="hidden sm:inline">{PHONE}</span>
@@ -69,6 +108,7 @@ export function ElectricianDemo() {
         </div>
       </header>
 
+      {/* Hero */}
       <section className="relative overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60" style={{ background: `radial-gradient(50% 50% at 75% 45%, ${LIME}22, transparent 70%)` }} />
         <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 pt-14 pb-16 sm:px-8 md:grid-cols-2 md:pt-24 md:pb-28">
@@ -101,14 +141,31 @@ export function ElectricianDemo() {
               </div>
             </Reveal>
           </div>
-          <Reveal delay={0.1}>
-            <TradeArt kind="electrical" glow={LIME} className="mx-auto w-full max-w-[520px]" />
-          </Reveal>
+          <div className="relative mx-auto aspect-square w-full max-w-[560px]">
+            {can3D ? <CircuitBoard /> : <TradeArt kind="electrical" glow={LIME} className="h-full w-full" />}
+          </div>
+        </div>
+      </section>
+
+      {/* Stats strip */}
+      <section className="border-y border-white/[0.07]">
+        <div className={`mx-auto grid max-w-7xl grid-cols-2 gap-6 px-5 py-8 sm:px-8 md:grid-cols-4 ${mono}`}>
+          {[
+            ["24/7", "emergency line"],
+            ["1 day", "most panel upgrades"],
+            ["48 hr", "written estimates"],
+            ["100%", "permitted work"],
+          ].map(([n, l]) => (
+            <div key={l}>
+              <p className="text-3xl font-medium" style={{ color: LIME }}>{n}</p>
+              <p className="mt-1 text-[12px] text-white/60 uppercase">{l}</p>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* Job picker */}
-      <section id="jobs" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 sm:px-8 md:py-24">
+      <section id="jobs" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 md:py-28">
         <Reveal>
           <h2 className="text-4xl font-bold tracking-[-0.045em] sm:text-6xl">What’s the job?</h2>
         </Reveal>
@@ -139,7 +196,7 @@ export function ElectricianDemo() {
               className="grid gap-8 p-8 sm:p-12 md:grid-cols-[1.2fr_1fr]"
             >
               <div>
-                <h3 className={`text-3xl font-bold tracking-[-0.04em] sm:text-5xl ${g}`}>{active.title}</h3>
+                <h3 className="text-3xl font-bold tracking-[-0.04em] sm:text-5xl">{active.title}</h3>
                 <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">{active.body}</p>
                 <a href={tel} className="mt-8 inline-flex items-center gap-2 font-bold" style={{ color: LIME }}>
                   Book a {job.toLowerCase()} estimate →
@@ -158,18 +215,141 @@ export function ElectricianDemo() {
         </div>
       </section>
 
+      {/* Safety check */}
+      <section id="check" className="scroll-mt-24 px-4">
+        <div className="mx-auto grid max-w-7xl gap-10 rounded-[32px] border border-white/10 bg-gradient-to-br from-white/[0.06] to-transparent p-8 sm:p-14 md:grid-cols-2">
+          <div>
+            <p className={`text-[12px] tracking-[0.2em] uppercase ${mono}`} style={{ color: LIME }}>60-second safety check</p>
+            <h2 className="mt-4 text-4xl leading-[0.95] font-bold tracking-[-0.045em] sm:text-5xl">Is your panel trying to tell you something?</h2>
+            <p className="mt-6 text-lg text-white/75" aria-live="polite">
+              <span className={`mr-2 rounded-md px-2 py-0.5 text-black ${mono}`} style={{ background: LIME }}>
+                {checked.length}/{SIGNS.length}
+              </span>
+              {verdict}
+            </p>
+            {checked.length > 0 ? (
+              <a href={tel} className="mt-6 inline-flex rounded-full px-6 py-3 font-bold text-black" style={{ background: LIME }}>
+                Book a free safety check
+              </a>
+            ) : null}
+          </div>
+          <ul className="space-y-2.5">
+            {SIGNS.map((s) => {
+              const on = checked.includes(s)
+              return (
+                <li key={s}>
+                  <button
+                    type="button"
+                    onClick={() => toggle(s)}
+                    aria-pressed={on}
+                    className={`flex w-full items-center gap-4 rounded-2xl border px-5 py-4 text-left text-[15px] transition ${on ? "border-[#C6FF3D] bg-[#C6FF3D]/10" : "border-white/10 hover:border-white/30"}`}
+                  >
+                    <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border ${on ? "border-transparent text-black" : "border-white/30"}`} style={on ? { background: LIME } : undefined}>
+                      {on ? "✓" : ""}
+                    </span>
+                    {s}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </section>
+
       {/* Bento */}
-      <section id="services" className="mx-auto max-w-7xl scroll-mt-24 px-5 pb-20 sm:px-8 md:pb-28">
-        <div className="grid gap-4 md:grid-cols-3">
+      <section id="services" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 md:py-28">
+        <Reveal>
+          <h2 className="text-4xl font-bold tracking-[-0.045em] sm:text-6xl">Everything else, too.</h2>
+        </Reveal>
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
           {BENTO.map(([t, d, span], i) => (
             <Reveal key={t} delay={i * 0.06} className={span}>
               <div className="group relative h-full min-h-[200px] overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.01] p-8 transition hover:border-[#C6FF3D]/50">
                 <div aria-hidden className="pointer-events-none absolute -right-10 -bottom-10 h-48 w-48 rounded-full opacity-0 blur-3xl transition group-hover:opacity-100" style={{ background: `${LIME}33` }} />
                 <p className={`text-[12px] text-white/55 ${mono}`}>0{i + 1}</p>
-                <h3 className={`mt-10 text-3xl font-bold tracking-[-0.04em] ${g}`}>{t}</h3>
+                <h3 className="mt-10 text-3xl font-bold tracking-[-0.04em]">{t}</h3>
                 <p className="mt-2 max-w-sm text-white/70">{d}</p>
               </div>
             </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* EV */}
+      <section id="ev" className="scroll-mt-24 border-y border-white/[0.07] bg-[#0B0D10]">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 md:grid-cols-2 md:py-28">
+          <Reveal>
+            <h2 className="text-4xl leading-[0.95] font-bold tracking-[-0.045em] sm:text-6xl">
+              Wake up to a <span style={{ color: LIME }}>full charge.</span>
+            </h2>
+            <p className="mt-6 max-w-md text-lg text-white/75">A Level 2 charger adds about 25–30 miles of range an hour. Plug in at dinner, full by morning.</p>
+            <ul className={`mt-8 grid grid-cols-2 gap-3 text-[13px] ${mono}`}>
+              {["Tesla Wall Connector", "ChargePoint Home", "Emporia", "Any J1772 or NACS"].map((b) => (
+                <li key={b} className="rounded-xl border border-white/10 px-4 py-3 text-white/80">{b}</li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="rounded-[28px] border border-white/10 p-8">
+              <p className={`text-[12px] text-white/60 uppercase ${mono}`}>Charging speed, miles added per hour</p>
+              {[
+                ["Wall outlet (Level 1)", 4],
+                ["Level 2, 32A", 25],
+                ["Level 2, 48A", 37],
+              ].map(([label, v]) => (
+                <div key={label as string} className="mt-6">
+                  <div className="flex justify-between text-[15px]">
+                    <span>{label}</span>
+                    <span className={mono} style={{ color: LIME }}>{v}</span>
+                  </div>
+                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
+                    <motion.div
+                      className="h-full rounded-full"
+                      style={{ background: LIME, boxShadow: `0 0 12px ${LIME}` }}
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${((v as number) / 40) * 100}%` }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section id="process" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 md:py-28">
+        <Reveal>
+          <h2 className="text-4xl font-bold tracking-[-0.045em] sm:text-6xl">How a job runs.</h2>
+        </Reveal>
+        <ol className="relative mt-14 grid gap-8 md:grid-cols-4">
+          <div aria-hidden className="absolute top-5 right-0 left-0 hidden h-px md:block" style={{ background: `linear-gradient(90deg, ${LIME}, transparent)` }} />
+          {PROCESS.map(([t, d], i) => (
+            <Reveal as="li" key={t} delay={i * 0.08} className="relative">
+              <span className={`relative flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold text-black ${mono}`} style={{ background: LIME }}>
+                {i + 1}
+              </span>
+              <h3 className="mt-6 text-2xl font-bold tracking-[-0.03em]">{t}</h3>
+              <p className="mt-2 text-white/70">{d}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="mx-auto max-w-4xl scroll-mt-24 px-5 pb-20 sm:px-8 md:pb-28">
+        <h2 className="text-4xl font-bold tracking-[-0.045em] sm:text-5xl">Questions</h2>
+        <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
+          {FAQ.map(([q, a]) => (
+            <details key={q} className="group py-6">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-bold [&::-webkit-details-marker]:hidden">
+                {q}
+                <span className={`shrink-0 transition group-open:rotate-45 ${mono}`} style={{ color: LIME }}>+</span>
+              </summary>
+              <p className="mt-3 text-lg text-white/70">{a}</p>
+            </details>
           ))}
         </div>
       </section>
@@ -183,12 +363,33 @@ export function ElectricianDemo() {
             {PHONE}
           </a>
         </div>
-        <p className={`mx-auto max-w-7xl px-5 pb-8 text-[12px] text-white/50 sm:px-8 ${mono}`}>
-          © {new Date().getFullYear()} Brightline Electric · A fictional business, made by Ryvia to show what we build.
-        </p>
       </section>
-      <DemoTag dark />
-      <MobileBar href={tel} label={`Call ${PHONE}`} className="text-black" style={{ background: LIME }} />
+      <footer className="border-t border-white/[0.07]">
+        <div className={`mx-auto grid max-w-7xl gap-8 px-5 py-12 text-[13px] text-white/65 sm:px-8 md:grid-cols-4 ${mono}`}>
+          <div>
+            <p className="text-white">BRIGHTLINE ELECTRIC</p>
+            <p className="mt-2">88 New York Ave, Huntington, NY</p>
+          </div>
+          <div>
+            <p className="text-white">HOURS</p>
+            <p className="mt-2">Mon–Fri 7–6 · Sat 8–2</p>
+            <p>Emergencies 24/7</p>
+          </div>
+          <div>
+            <p className="text-white">LICENSE</p>
+            <p className="mt-2">Suffolk ME-20931 · Nassau E-5512</p>
+          </div>
+          <div>
+            <p className="text-white">CONTACT</p>
+            <a href={tel} className="mt-2 block">{PHONE}</a>
+          </div>
+        </div>
+        <p className={`mx-auto flex max-w-7xl justify-between px-5 pb-8 text-[12px] text-white/50 sm:px-8 ${mono}`}>
+          <span>© {new Date().getFullYear()} Brightline Electric</span>
+          <MadeBy />
+        </p>
+      </footer>
+      <MobileBar href={tel} label={`Call ${PHONE}`} style={{ background: LIME, color: "#000" }} />
     </div>
   )
 }
