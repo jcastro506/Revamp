@@ -5,9 +5,9 @@ import { AnimatePresence, motion } from "framer-motion"
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/site"
 
 const field =
-  "peer w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 pt-6 pb-2.5 text-[15px] text-white outline-none transition placeholder-transparent focus:border-white/40 focus:bg-white/[0.05]"
+  "peer w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 pt-6 pb-2.5 text-base text-white outline-none transition placeholder-transparent focus:border-white/40 focus:bg-white/[0.05]"
 const floatLabel =
-  "pointer-events-none absolute top-2 left-4 text-[11px] text-white/66 transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-[15px] peer-focus:top-2 peer-focus:text-[11px]"
+  "pointer-events-none absolute top-2 left-4 text-[11px] text-white/66 transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-focus:top-2 peer-focus:text-[11px]"
 
 type Status = "idle" | "sending" | "sent" | "error"
 

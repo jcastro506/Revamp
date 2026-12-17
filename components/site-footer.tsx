@@ -18,22 +18,22 @@ export function SiteFooter() {
         <div className="flex gap-16 text-sm">
           <div>
             <div className="font-mono text-[10px] tracking-[0.2em] text-white/60 uppercase">Contact</div>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="mt-3 block text-white/80 hover:text-white">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="mt-1 flex min-h-11 items-center text-white/80 hover:text-white">
               {CONTACT_EMAIL}
             </a>
-            <a href={CONTACT_PHONE_HREF} className="mt-2 block text-white/70 hover:text-white">
+            <a href={CONTACT_PHONE_HREF} className="flex min-h-11 items-center text-white/70 hover:text-white">
               {CONTACT_PHONE_DISPLAY}
             </a>
           </div>
           <div>
             <div className="font-mono text-[10px] tracking-[0.2em] text-white/60 uppercase">Studio</div>
-            <Link href="/#work" className="mt-3 block text-white/70 hover:text-white">
+            <Link href="/#work" className="mt-1 flex min-h-11 items-center text-white/70 hover:text-white">
               Work
             </Link>
-            <Link href="/audit" className="mt-2 block text-white/70 hover:text-white">
+            <Link href="/audit" className="flex min-h-11 items-center text-white/70 hover:text-white">
               Free preview
             </Link>
-            <Link href="/privacy" className="mt-2 block text-white/70 hover:text-white">
+            <Link href="/privacy" className="flex min-h-11 items-center text-white/70 hover:text-white">
               Privacy
             </Link>
           </div>

@@ -94,7 +94,7 @@ export function PricingCards() {
             <Link href="/audit" className="rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition hover:bg-white/85">
               Start with a free preview
             </Link>
-            <a href={STRIPE_REDESIGN_URL} className="text-sm text-white/76 underline-offset-4 hover:text-white hover:underline">
+            <a href={STRIPE_REDESIGN_URL} className="inline-flex min-h-11 items-center text-sm text-white/76 underline-offset-4 hover:text-white hover:underline">
               Approved your preview? Pay $300
             </a>
           </div>
