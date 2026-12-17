@@ -123,3 +123,14 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .art-flow, .art-current, .art-breathe, .art-bolt, .art-ripple, .art-spin, .art-drip { animation: none; }
 }
+
+/* Demo: salon hair strands sway */
+@keyframes salon-hair { 0%,100% { transform: translateX(0) } 50% { transform: translateX(6px) } }
+.salon-hair { animation: salon-hair 5s ease-in-out infinite; }
+/* Demo: dental blobs breathe */
+@keyframes blob { 0%,100% { border-radius: 42% 58% 63% 37% / 45% 40% 60% 55%; } 50% { border-radius: 58% 42% 38% 62% / 55% 60% 40% 45%; } }
+.blob { animation: blob 9s ease-in-out infinite; }
+/* Demo: restaurant plate turns */
+@keyframes slow-spin { to { transform: rotate(360deg); } }
+.slow-spin { animation: slow-spin 60s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .salon-hair, .blob, .slow-spin { animation: none; } }

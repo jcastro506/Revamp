@@ -12,7 +12,7 @@ export function SiteFooter() {
             <span className="text-[15px] font-semibold tracking-[-0.03em]">{SITE_NAME}</span>
           </div>
           <p className="mt-4 text-sm leading-relaxed text-white/66">
-            Website redesigns for local businesses. Your new homepage before you pay, and a price that stops at $500.
+            Website redesigns for local businesses. Your new homepage before you pay, and one flat price: $300.
           </p>
         </div>
         <div className="flex gap-16 text-sm">

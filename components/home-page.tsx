@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { ContactSection } from "@/components/home/contact-section"
 import { Hero } from "@/components/home/hero"
-import { PriceCard } from "@/components/home/price-card"
+import { PricingCards } from "@/components/home/price-card"
 import { ProcessSteps } from "@/components/home/process-steps"
 import { Reveal, WordsIn } from "@/components/home/reveal"
 import { SmoothScroll } from "@/components/home/smooth-scroll"
@@ -54,8 +54,12 @@ const BUILDS = [
 
 const FAQS = [
   {
-    q: "Why is it capped at $500?",
-    a: "A focused site for a local business is not a six-month brand program. You get a ceiling before anything starts, and the quote will not go above it.",
+    q: "Why only $300?",
+    a: "A focused site for a local business is not a six-month brand program. One flat price for the redesign, quoted before anything starts, and it doesn’t grow.",
+  },
+  {
+    q: "Do I have to pay monthly?",
+    a: "No. The $300 redesign is yours. The $39 Hosting & Care plan is for anyone who wants us to host the site, keep it secure and online, and handle the small updates.",
   },
   {
     q: "Do I keep my domain?",
@@ -71,7 +75,7 @@ const FAQS = [
   },
   {
     q: "Can you handle edits later?",
-    a: "Yes. Small updates after launch are quoted before we do them. No retainer unless you ask for ongoing care.",
+    a: "Yes. The Hosting & Care plan ($39 a month) covers small updates like hours, phone numbers, photos and seasonal specials. New pages are quoted before we build them.",
   },
 ]
 
@@ -172,15 +176,11 @@ export function HomePage() {
         {/* Pricing */}
         <section id="pricing" className="relative scroll-mt-20 overflow-hidden border-t border-white/[0.06]">
           <div className="beam" aria-hidden />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-5 py-28 sm:px-6 md:grid-cols-[0.8fr_1.2fr] md:py-40">
-            <div>
-              <h2 className="text-shine text-5xl leading-[1.02] sm:text-6xl">
-                <WordsIn text="One number. It doesn’t move." />
-              </h2>
-            </div>
-            <Reveal delay={0.08}>
-              <PriceCard />
-            </Reveal>
+          <div className="relative mx-auto max-w-6xl px-5 py-28 sm:px-6 md:py-40">
+            <h2 className="text-shine max-w-3xl text-5xl leading-[1.02] sm:text-6xl">
+              <WordsIn text="Priced like a local business, not an agency." />
+            </h2>
+            <PricingCards />
           </div>
         </section>
 

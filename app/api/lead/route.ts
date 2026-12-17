@@ -5,9 +5,9 @@ import { CONTACT_EMAIL, getSiteUrl, SITE_NAME } from "@/lib/site"
 
 // Where leads are delivered
 const TO_EMAIL = CONTACT_EMAIL
-// Resend's shared sender works with no domain setup. Once a Ryvia sending
-// domain is verified in Resend, swap this for a branded address on that domain.
-const FROM_EMAIL = `${SITE_NAME} Leads <onboarding@resend.dev>`
+// ryvia.ai is a verified sending domain in Resend. (Resend's shared test
+// sender only delivers to the Resend account owner, never to this inbox.)
+const FROM_EMAIL = `${SITE_NAME} Leads <leads@ryvia.ai>`
 
 type LeadPayload = {
   name?: string

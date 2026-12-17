@@ -19,7 +19,7 @@ const STEPS = [
   {
     n: "03",
     title: "Approve it, and we launch",
-    body: "Like it? We build the rest and put it live on your domain. Capped at $500. No retainer.",
+    body: "Like it? We build the rest and put it live on your domain for $300, one time.",
     time: "One to three weeks",
   },
 ]
