@@ -19,21 +19,11 @@ export function telHref(phone: string) {
   return `tel:+1${phone.replace(/\D/g, "")}`
 }
 
-/** Says, small, that this is Ryvia's demo for a made-up business. */
-export function DemoTag({ dark = false }: { dark?: boolean }) {
+/** The small credit line a Ryvia site carries in its footer. */
+export function MadeBy({ className = "" }: { className?: string }) {
   return (
-    <Link
-      href="/audit"
-      className={`fixed right-4 bottom-[92px] z-[60] inline-flex items-center gap-2 rounded-full py-2 pr-4 pl-2 text-[12px] shadow-2xl backdrop-blur transition md:right-auto md:bottom-5 md:left-5 ${
-        dark ? "bg-white/90 text-black hover:bg-white" : "bg-black/85 text-white hover:bg-black"
-      }`}
-    >
-      <span
-        className={`flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold ${dark ? "bg-black text-white" : "bg-white text-black"}`}
-      >
-        R
-      </span>
-      Demo site by {SITE_NAME} · Get yours
+    <Link href="/" className={`underline-offset-4 hover:underline ${className}`}>
+      Website by {SITE_NAME}
     </Link>
   )
 }

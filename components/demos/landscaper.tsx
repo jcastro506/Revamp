@@ -3,7 +3,11 @@
 import { useRef, useState } from "react"
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion"
 import { Reveal } from "@/components/home/reveal"
-import { DemoTag, MobileBar, telHref } from "@/components/demos/shared"
+import dynamic from "next/dynamic"
+import { MadeBy, MobileBar, telHref } from "@/components/demos/shared"
+import { use3D } from "@/components/demos/three/use-3d"
+
+const GardenScene = dynamic(() => import("@/components/demos/three/garden"), { ssr: false })
 
 const PHONE = "(516) 555-0134"
 const SAND = "#EFE8DA"
@@ -51,8 +55,38 @@ function Hills({ progress }: { progress: ReturnType<typeof useScroll>["scrollYPr
   )
 }
 
+const SERVICES = [
+  ["Garden design", "Planting plans built around your light, your soil and how you actually use the yard."],
+  ["Patios & walls", "Bluestone, pavers and natural stone, laid on a proper base so it stays flat."],
+  ["Planting", "Native and long-lived plants, grouped so they look good in every season."],
+  ["Outdoor lighting", "Low-voltage LED along paths, trees and steps. On a timer, off your phone."],
+  ["Irrigation", "Drip and smart-controller systems that water less and grow more."],
+  ["Lawn care", "Mowing, edging, feeding and aeration, on a schedule you never think about."],
+]
+
+const STEPS = [
+  ["Walk the yard", "We visit, listen, measure, and take photos. Free, about an hour."],
+  ["See it in 3D", "You get a plan and a 3D model before anything is dug up."],
+  ["We build", "One crew start to finish, with a daily clean-up and a clear schedule."],
+  ["We keep it", "Optional care plans so the yard looks like day one in year five."],
+]
+
+const PLANS = [
+  ["Essential", "$189", "a month, Apr–Nov", ["Weekly mowing & edging", "Spring & fall cleanup", "Bed weeding monthly"]],
+  ["Garden", "$289", "a month, Apr–Nov", ["Everything in Essential", "Shrub & hedge shaping", "Seasonal color planting", "Irrigation checks"]],
+  ["Estate", "$489", "a month, all year", ["Everything in Garden", "Snow plowing & salting", "Lighting care", "A gardener who knows your yard"]],
+] as const
+
+const FAQ = [
+  ["Do you charge for the first visit?", "No. The walk-through and a rough price are free."],
+  ["How far ahead do you book?", "Design work starts within two weeks. Spring build slots fill by March, so call early."],
+  ["Do you use native plants?", "Wherever we can. They need less water, feed pollinators, and survive Long Island winters."],
+  ["Are you insured?", "Yes, fully insured and licensed in Nassau and Suffolk."],
+]
+
 export function LandscaperDemo() {
   const [season, setSeason] = useState<Season>("Spring")
+  const can3D = use3D()
   const tel = telHref(PHONE)
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
@@ -65,8 +99,11 @@ export function LandscaperDemo() {
             Greenway <em>Landscapes</em>
           </a>
           <nav className="hidden gap-8 text-[15px] md:flex">
-            <a href="#seasons">Services</a>
+            <a href="#services">Services</a>
+            <a href="#design">3D design</a>
+            <a href="#seasons">Seasons</a>
             <a href="#work">Our work</a>
+            <a href="#plans">Care plans</a>
           </nav>
           <a href={tel} className="rounded-full px-5 py-2.5 text-sm font-medium text-white" style={{ background: MOSS }}>
             Free estimate
@@ -95,7 +132,59 @@ export function LandscaperDemo() {
         <Hills progress={scrollYProgress} />
       </section>
 
-      <section id="seasons" className="scroll-mt-10" style={{ background: MOSS, color: SAND }}>
+
+      {/* Services */}
+      <section id="services" className="mx-auto max-w-7xl scroll-mt-10 px-5 py-20 sm:px-8 md:py-28">
+        <Reveal>
+          <h2 className={`max-w-3xl text-5xl leading-[1] sm:text-6xl ${serif}`}>
+            From the first sketch <em>to the hundredth mow.</em>
+          </h2>
+        </Reveal>
+        <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICES.map(([t, d], i) => (
+            <Reveal key={t} delay={(i % 3) * 0.06}>
+              <div className="border-t-2 pt-6" style={{ borderColor: MOSS }}>
+                <span className="text-sm" style={{ color: CLAY }}>0{i + 1}</span>
+                <h3 className={`mt-3 text-3xl ${serif}`}>{t}</h3>
+                <p className="mt-2 text-[17px] opacity-75">{d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* 3D design */}
+      <section id="design" className="scroll-mt-10 px-4">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 overflow-hidden rounded-[40px] bg-white/70 p-6 sm:p-10 md:grid-cols-[0.8fr_1.2fr]">
+          <Reveal>
+            <p className="text-[12px] tracking-[0.3em] uppercase" style={{ color: CLAY }}>Design in 3D</p>
+            <h2 className={`mt-4 text-5xl leading-[1] sm:text-6xl ${serif}`}>
+              See your yard <em>before we dig.</em>
+            </h2>
+            <p className="mt-5 text-lg opacity-75">Every design comes with a 3D model you can turn and explore. Move the patio, swap the trees, then we build. Try it: drag the yard.</p>
+          </Reveal>
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px]" style={{ background: SAND }}>
+            {can3D ? (
+              <GardenScene />
+            ) : (
+              <svg viewBox="0 0 400 300" className="h-full w-full" aria-hidden>
+                <rect x="40" y="40" width="320" height="220" rx="16" fill="#7FA65F" />
+                <rect x="220" y="110" width="110" height="80" rx="6" fill="#CBBFA6" />
+                <circle cx="275" cy="150" r="16" fill="#6B5E50" />
+                {[80, 120, 160, 200].map((x) => (
+                  <circle key={x} cx={x} cy="150" r="9" fill="#D9CFBC" />
+                ))}
+                {[70, 330, 90, 310].map((x, i) => (
+                  <circle key={i} cx={x} cy={i < 2 ? 70 : 230} r="22" fill="#2F4A2C" />
+                ))}
+              </svg>
+            )}
+            <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1.5 text-[12px]">Drag to turn</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="seasons" className="mt-20 scroll-mt-10 md:mt-28" style={{ background: MOSS, color: SAND }}>
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28">
           <Reveal>
             <h2 className={`max-w-2xl text-5xl leading-[1] sm:text-6xl ${serif}`}>
@@ -162,6 +251,74 @@ export function LandscaperDemo() {
         </div>
       </section>
 
+
+      {/* Process */}
+      <section className="scroll-mt-10" style={{ background: "#E6DFCF" }}>
+        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28">
+          <Reveal>
+            <h2 className={`text-5xl sm:text-6xl ${serif}`}>
+              How we <em>work</em>
+            </h2>
+          </Reveal>
+          <ol className="mt-12 grid gap-6 md:grid-cols-4">
+            {STEPS.map(([t, d], i) => (
+              <Reveal as="li" key={t} delay={i * 0.08}>
+                <span className={`text-7xl italic ${serif}`} style={{ color: CLAY }}>{i + 1}</span>
+                <h3 className={`mt-2 text-3xl ${serif}`}>{t}</h3>
+                <p className="mt-2 opacity-75">{d}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Care plans */}
+      <section id="plans" className="mx-auto max-w-7xl scroll-mt-10 px-5 py-20 sm:px-8 md:py-28">
+        <Reveal>
+          <h2 className={`text-5xl sm:text-6xl ${serif}`}>
+            Care <em>plans</em>
+          </h2>
+        </Reveal>
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {PLANS.map(([name, price, per, items], i) => (
+            <Reveal key={name} delay={i * 0.08}>
+              <div className={`flex h-full flex-col rounded-[28px] p-8 ${i === 1 ? "text-white" : "bg-white/70"}`} style={i === 1 ? { background: MOSS } : undefined}>
+                <p className={`text-3xl ${serif}`}>{name}</p>
+                <p className="mt-4">
+                  <span className={`text-5xl ${serif}`}>{price}</span> <span className="opacity-70">{per}</span>
+                </p>
+                <ul className="mt-6 flex-1 space-y-2 opacity-90">
+                  {items.map((x) => (
+                    <li key={x}>— {x}</li>
+                  ))}
+                </ul>
+                <a href={tel} className="mt-8 inline-flex justify-center rounded-full px-6 py-3 font-medium" style={i === 1 ? { background: SAND, color: MOSS } : { background: MOSS, color: SAND }}>
+                  Choose {name}
+                </a>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="mx-auto max-w-4xl px-5 pb-20 sm:px-8 md:pb-28">
+        <h2 className={`text-5xl sm:text-6xl ${serif}`}>
+          Good <em>questions</em>
+        </h2>
+        <div className="mt-8 divide-y border-y" style={{ borderColor: `${MOSS}26` }}>
+          {FAQ.map(([q, a]) => (
+            <details key={q} className="group py-6" style={{ borderColor: `${MOSS}26` }}>
+              <summary className={`flex cursor-pointer list-none items-center justify-between gap-4 text-2xl [&::-webkit-details-marker]:hidden ${serif}`}>
+                {q}
+                <span className="shrink-0 transition group-open:rotate-45" style={{ color: CLAY }}>+</span>
+              </summary>
+              <p className="mt-3 text-lg opacity-75">{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       <section className="px-4 pb-4">
         <div className="mx-auto grid max-w-7xl items-center gap-8 rounded-[40px] px-8 py-16 text-white md:grid-cols-[1.3fr_1fr] md:px-16 md:py-24" style={{ background: CLAY }}>
           <h2 className={`text-5xl leading-[0.98] sm:text-7xl ${serif}`}>
@@ -175,11 +332,31 @@ export function LandscaperDemo() {
           </div>
         </div>
       </section>
-      <footer className="px-5 py-8 text-center text-sm opacity-60">
-        © {new Date().getFullYear()} Greenway Landscapes · A fictional business, made by Ryvia to show what we build.
+      <footer className="mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:px-8 md:grid-cols-4">
+        <div>
+          <p className={`text-2xl ${serif}`}>
+            Greenway <em>Landscapes</em>
+          </p>
+          <p className="mt-2 opacity-70">Design · Build · Care</p>
+        </div>
+        <div className="opacity-80">
+          <p className="text-[12px] tracking-[0.2em] uppercase" style={{ color: CLAY }}>Yard</p>
+          <p className="mt-2">9 Pine Hollow Rd, Oyster Bay, NY</p>
+        </div>
+        <div className="opacity-80">
+          <p className="text-[12px] tracking-[0.2em] uppercase" style={{ color: CLAY }}>Call</p>
+          <a href={tel} className="mt-2 block">{PHONE}</a>
+        </div>
+        <div className="opacity-80">
+          <p className="text-[12px] tracking-[0.2em] uppercase" style={{ color: CLAY }}>Season</p>
+          <p className="mt-2">Mon–Sat, 7am–5pm</p>
+        </div>
+        <p className="flex justify-between text-sm opacity-60 md:col-span-4">
+          <span>© {new Date().getFullYear()} Greenway Landscapes</span>
+          <MadeBy />
+        </p>
       </footer>
-      <DemoTag />
-      <MobileBar href={tel} label="Get a free estimate" className="text-white" style={{ background: MOSS }} />
+      <MobileBar href={tel} label="Get a free estimate" style={{ background: MOSS, color: "#fff" }} />
     </div>
   )
 }
