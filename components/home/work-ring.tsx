@@ -3,7 +3,7 @@
 import { useRef } from "react"
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion"
 import Image from "next/image"
-import { CLIENTS, DEMOS, type ClientSite, type Demo } from "@/lib/demos"
+import { WORK, type ClientSite, type Demo, type WorkItem } from "@/lib/demos"
 
 function ClientFace({ client }: { client: ClientSite }) {
   return (
@@ -45,6 +45,14 @@ function CardFace({ demo }: { demo: Demo }) {
   )
 }
 
+function itemKey(item: WorkItem) {
+  return item.type === "demo" ? item.demo.slug : item.client.url
+}
+
+function Face({ item }: { item: WorkItem }) {
+  return item.type === "demo" ? <CardFace demo={item.demo} /> : <ClientFace client={item.client} />
+}
+
 /**
  * The work, as a carousel in real 3D space that turns as you scroll.
  * Phones get a plain swipe row: faster, and easier with a thumb.
@@ -53,8 +61,8 @@ export function WorkRing() {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] })
-  const spin = useSpring(useTransform(scrollYProgress, [0, 1], [10, -(360 - 360 / (DEMOS.length + CLIENTS.length)) - 10]), { stiffness: 80, damping: 22, mass: 0.6 })
-  const count = DEMOS.length + CLIENTS.length
+  const spin = useSpring(useTransform(scrollYProgress, [0, 1], [10, -(360 - 360 / WORK.length) - 10]), { stiffness: 80, damping: 22, mass: 0.6 })
+  const count = WORK.length
   const step = 360 / count
 
   return (
@@ -71,22 +79,13 @@ export function WorkRing() {
               className="relative h-[430px] w-[340px] [transform-style:preserve-3d]"
               style={{ rotateY: reduce ? 0 : spin, rotateX: -6 }}
             >
-              {CLIENTS.map((client, i) => (
+              {WORK.map((item, i) => (
                 <div
-                  key={client.url}
+                  key={itemKey(item)}
                   className="absolute inset-0 [backface-visibility:hidden]"
                   style={{ transform: `rotateY(${i * step}deg) translateZ(640px)` }}
                 >
-                  <ClientFace client={client} />
-                </div>
-              ))}
-              {DEMOS.map((demo, i) => (
-                <div
-                  key={demo.slug}
-                  className="absolute inset-0 [backface-visibility:hidden]"
-                  style={{ transform: `rotateY(${(i + CLIENTS.length) * step}deg) translateZ(640px)` }}
-                >
-                  <CardFace demo={demo} />
+                  <Face item={item} />
                 </div>
               ))}
             </motion.div>
@@ -100,14 +99,9 @@ export function WorkRing() {
 
       {/* Phone: a swipe row */}
       <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:hidden [scrollbar-width:none]">
-        {CLIENTS.map((client) => (
-          <div key={client.url} className="w-[78vw] shrink-0 snap-center">
-            <ClientFace client={client} />
-          </div>
-        ))}
-        {DEMOS.map((demo) => (
-          <div key={demo.slug} className="w-[78vw] shrink-0 snap-center">
-            <CardFace demo={demo} />
+        {WORK.map((item) => (
+          <div key={itemKey(item)} className="w-[78vw] shrink-0 snap-center">
+            <Face item={item} />
           </div>
         ))}
       </div>
