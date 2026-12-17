@@ -14,7 +14,7 @@ const BUSINESS_TYPES = [
 ]
 
 const inputClass =
-  "w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-white outline-none transition-colors placeholder:text-white/30 focus:border-white/40"
+  "w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-white outline-none transition-colors placeholder:text-white/55 focus:border-white/40"
 
 export function AuditForm({ previewRef = "" }: { previewRef?: string }) {
   const ref = previewRef.trim()
@@ -69,9 +69,9 @@ export function AuditForm({ previewRef = "" }: { previewRef?: string }) {
   if (isSubmitted) {
     return (
       <div className="card px-6 py-16 text-center sm:px-10">
-        <p className="text-[11px] font-medium tracking-[0.18em] text-white/60 uppercase">Received</p>
+        <p className="text-[11px] font-medium tracking-[0.18em] text-white/76 uppercase">Received</p>
         <h2 className="mt-4 font-display text-4xl font-normal tracking-[-0.03em]">We have it.</h2>
-        <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-white/55">
+        <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-white/74">
           The preview goes to <span className="text-white">{formData.email}</span>. Expect it within two days.
         </p>
         <Link href="/" className="mt-8 inline-flex rounded-full bg-white px-5 py-3 text-sm font-medium text-black">
@@ -90,7 +90,7 @@ export function AuditForm({ previewRef = "" }: { previewRef?: string }) {
       }}
     >
       {preview ? (
-        <p className="mb-8 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm leading-relaxed text-white/70">
+        <p className="mb-8 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm leading-relaxed text-white/80">
           You came from the homepage concept for <span className="font-medium text-white">{preview.businessName}</span>.
           Tell us about yours.
         </p>
@@ -156,7 +156,7 @@ export function AuditForm({ previewRef = "" }: { previewRef?: string }) {
         </div>
         <div>
           <label htmlFor="lead-website" className="mb-2 block text-sm font-medium">
-            Current website <span className="font-normal text-white/40">if you have one</span>
+            Current website <span className="font-normal text-white/62">if you have one</span>
           </label>
           <input
             id="lead-website"
@@ -192,7 +192,7 @@ export function AuditForm({ previewRef = "" }: { previewRef?: string }) {
         </fieldset>
         <div>
           <label htmlFor="lead-message" className="mb-2 block text-sm font-medium">
-            Anything we should know <span className="font-normal text-white/40">optional</span>
+            Anything we should know <span className="font-normal text-white/62">optional</span>
           </label>
           <textarea
             id="lead-message"
@@ -211,7 +211,7 @@ export function AuditForm({ previewRef = "" }: { previewRef?: string }) {
         >
           {isSubmitting ? "Sending…" : "Request my preview"}
         </button>
-        <p className="text-center text-xs leading-relaxed text-white/40">
+        <p className="text-center text-xs leading-relaxed text-white/62">
           This goes straight to Ryvia. We use it to build your preview, and we do not sell the address.
         </p>
       </div>

@@ -51,18 +51,14 @@ export function PriceCard() {
           }}
         />
         <div className="relative">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-xs tracking-[0.2em] text-white/50 uppercase">The whole redesign</span>
-            <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-white/60">One time</span>
-          </div>
-          <div className="text-shine mt-10 font-display text-[7.5rem] leading-[0.85] tracking-[-0.04em] sm:text-[10rem]">$500</div>
-          <p className="mt-5 max-w-sm text-base leading-relaxed text-white/55">
-            A cap, not a starting bid. You see your homepage before you agree to anything.
+          <div className="text-shine font-display text-[7.5rem] leading-[0.85] tracking-[-0.04em] sm:text-[10rem]">$500</div>
+          <p className="mt-5 max-w-sm text-base leading-relaxed text-white/74">
+            One time. You see your homepage before you agree to anything.
           </p>
           <ul className="mt-10 divide-y divide-white/[0.07] border-y border-white/[0.07]">
             {INCLUDED.map((item) => (
               <li key={item} className="flex items-center gap-4 py-4 text-[15px] text-white/80">
-                <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-white/70" aria-hidden>
+                <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-white/80" aria-hidden>
                   <path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
                 </svg>
                 {item}
@@ -73,7 +69,6 @@ export function PriceCard() {
             <Link href="/audit" className="rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition hover:bg-white/85">
               Start with a free preview
             </Link>
-            <span className="text-sm text-white/45">Updates after launch are quoted first. No monthly fee.</span>
           </div>
         </div>
       </div>

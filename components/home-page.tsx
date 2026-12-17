@@ -8,7 +8,6 @@ import { ProcessSteps } from "@/components/home/process-steps"
 import { Reveal, WordsIn } from "@/components/home/reveal"
 import { SmoothScroll } from "@/components/home/smooth-scroll"
 import { WorkRing } from "@/components/home/work-ring"
-import { getShowcaseHeading } from "@/lib/showcase"
 
 const TRADES = [
   "Plumbers",
@@ -76,10 +75,6 @@ const FAQS = [
   },
 ]
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="font-mono text-xs tracking-[0.2em] text-white/45 uppercase">{children}</p>
-}
-
 export function HomePage() {
   return (
     <div className="bg-black text-white">
@@ -93,7 +88,7 @@ export function HomePage() {
           <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
             <div className="marquee flex w-max gap-12 whitespace-nowrap">
               {[...TRADES, ...TRADES].map((trade, i) => (
-                <span key={i} className="flex items-center gap-12 font-display text-3xl text-white/35">
+                <span key={i} className="flex items-center gap-12 font-display text-3xl text-white/60">
                   {trade}
                   <span className="h-1 w-1 rounded-full bg-white/25" />
                 </span>
@@ -105,26 +100,23 @@ export function HomePage() {
         {/* The gap */}
         <section className="relative overflow-hidden">
           <div className="mx-auto max-w-6xl px-5 py-28 sm:px-6 md:py-40">
-            <Reveal>
-              <Eyebrow>The gap</Eyebrow>
-            </Reveal>
-            <h2 className="text-shine mt-5 max-w-4xl text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
+            <h2 className="text-shine max-w-4xl text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
               <WordsIn text="A dated site doesn’t just look old. It sends the call to someone else." />
             </h2>
             <div className="mt-20 grid gap-5 md:grid-cols-2">
               <Reveal className="card p-8 sm:p-10">
-                <p className="font-mono text-[11px] tracking-[0.2em] text-white/40 uppercase">What costs you the call</p>
+                <p className="text-sm font-medium text-white/70">The old site</p>
                 <ul className="mt-10 space-y-10">
                   {COSTS.map((item, i) => (
                     <li key={item.title} className="group">
                       <div className="flex items-baseline gap-4">
-                        <span className="font-mono text-xs text-white/30">0{i + 1}</span>
-                        <h3 className="relative text-3xl text-white/45">
+                        <span className="font-mono text-xs text-white/55">0{i + 1}</span>
+                        <h3 className="relative text-3xl text-white/72">
                           {item.title}
-                          <span className="absolute top-1/2 left-0 h-px w-full origin-left bg-white/40" />
+                          <span className="absolute top-1/2 left-0 h-[1.5px] w-full origin-left bg-white/55" />
                         </h3>
                       </div>
-                      <p className="mt-3 pl-8 text-[15px] leading-relaxed text-white/40">{item.body}</p>
+                      <p className="mt-3 pl-8 text-[15px] leading-relaxed text-white/66">{item.body}</p>
                     </li>
                   ))}
                 </ul>
@@ -134,15 +126,15 @@ export function HomePage() {
                   aria-hidden
                   className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-white/[0.07] blur-3xl"
                 />
-                <p className="font-mono text-[11px] tracking-[0.2em] text-white/70 uppercase">What Ryvia builds</p>
+                <p className="text-sm font-medium text-white">The Ryvia site</p>
                 <ul className="mt-10 space-y-10">
                   {BUILDS.map((item, i) => (
                     <li key={item.title}>
                       <div className="flex items-baseline gap-4">
-                        <span className="font-mono text-xs text-white/50">0{i + 1}</span>
+                        <span className="font-mono text-xs text-white/70">0{i + 1}</span>
                         <h3 className="text-shine text-3xl">{item.title}</h3>
                       </div>
-                      <p className="mt-3 pl-8 text-[15px] leading-relaxed text-white/60">{item.body}</p>
+                      <p className="mt-3 pl-8 text-[15px] leading-relaxed text-white/76">{item.body}</p>
                     </li>
                   ))}
                 </ul>
@@ -154,16 +146,10 @@ export function HomePage() {
         {/* Work */}
         <section id="work" className="relative scroll-mt-20 border-t border-white/[0.06]">
           <div className="mx-auto max-w-6xl px-5 pt-28 sm:px-6 md:pt-40">
-            <Reveal>
-              <Eyebrow>Work</Eyebrow>
-            </Reveal>
-            <div className="mt-5 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <h2 className="text-shine text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
                 <WordsIn text="Open a homepage." />
               </h2>
-              <Reveal delay={0.1}>
-                <p className="max-w-sm text-base leading-relaxed text-white/50">{getShowcaseHeading()}</p>
-              </Reveal>
             </div>
             <div className="mt-12 md:mt-0">
               <WorkRing />
@@ -175,17 +161,9 @@ export function HomePage() {
         <section id="process" className="relative scroll-mt-20 border-t border-white/[0.06]">
           <div className="mx-auto grid max-w-6xl gap-16 px-5 py-28 sm:px-6 md:grid-cols-[0.85fr_1.15fr] md:py-40">
             <div className="md:sticky md:top-32 md:self-start">
-              <Reveal>
-                <Eyebrow>Process</Eyebrow>
-              </Reveal>
-              <h2 className="text-shine mt-5 text-5xl leading-[1.02] sm:text-6xl">
+              <h2 className="text-shine text-5xl leading-[1.02] sm:text-6xl">
                 <WordsIn text="Three steps. No proposal deck." />
               </h2>
-              <Reveal delay={0.1}>
-                <p className="mt-6 max-w-sm text-base leading-relaxed text-white/50">
-                  You never pay to find out whether you like it. That’s the whole idea.
-                </p>
-              </Reveal>
             </div>
             <ProcessSteps />
           </div>
@@ -196,17 +174,9 @@ export function HomePage() {
           <div className="beam" aria-hidden />
           <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-5 py-28 sm:px-6 md:grid-cols-[0.8fr_1.2fr] md:py-40">
             <div>
-              <Reveal>
-                <Eyebrow>Pricing</Eyebrow>
-              </Reveal>
-              <h2 className="text-shine mt-5 text-5xl leading-[1.02] sm:text-6xl">
+              <h2 className="text-shine text-5xl leading-[1.02] sm:text-6xl">
                 <WordsIn text="One number. It doesn’t move." />
               </h2>
-              <Reveal delay={0.1}>
-                <p className="mt-6 max-w-sm text-base leading-relaxed text-white/50">
-                  No hourly meter, no “phase two,” no monthly fee to keep your own site online.
-                </p>
-              </Reveal>
             </div>
             <Reveal delay={0.08}>
               <PriceCard />
@@ -217,10 +187,7 @@ export function HomePage() {
         {/* FAQ */}
         <section id="faq" className="scroll-mt-20 border-t border-white/[0.06]">
           <div className="mx-auto max-w-3xl px-5 py-28 sm:px-6 md:py-40">
-            <Reveal>
-              <Eyebrow>FAQ</Eyebrow>
-            </Reveal>
-            <h2 className="text-shine mt-5 text-5xl sm:text-6xl">
+            <h2 className="text-shine text-5xl sm:text-6xl">
               <WordsIn text="Straight answers." />
             </h2>
             <div className="mt-14 border-b border-white/[0.08]">
@@ -229,11 +196,11 @@ export function HomePage() {
                   <details className="group border-t border-white/[0.08]">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left text-lg text-white/85 transition hover:text-white [&::-webkit-details-marker]:hidden">
                       {item.q}
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-white/60 transition group-open:rotate-45">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-white/76 transition group-open:rotate-45">
                         +
                       </span>
                     </summary>
-                    <p className="max-w-2xl pb-7 text-[15px] leading-relaxed text-white/50">{item.a}</p>
+                    <p className="max-w-2xl pb-7 text-[15px] leading-relaxed text-white/70">{item.a}</p>
                   </details>
                 </Reveal>
               ))}
@@ -260,7 +227,7 @@ export function HomePage() {
               <WordsIn text="Send the site you have. See the one you should have." />
             </h2>
             <Reveal delay={0.15}>
-              <p className="mx-auto mt-6 max-w-md text-base text-white/50">Free homepage preview. No card. No sales sequence.</p>
+              <p className="mx-auto mt-6 max-w-md text-base text-white/70">Free homepage preview. No card. No sales sequence.</p>
               <Link
                 href="/audit"
                 className="mt-10 inline-flex rounded-full bg-white px-7 py-3.5 text-sm font-medium text-black transition hover:bg-white/85"
