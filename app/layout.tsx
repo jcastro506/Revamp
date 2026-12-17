@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Syne } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { getSiteUrl, pageOpenGraph, SITE_NAME } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,28 +14,34 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const syne = Syne({
+const display = Instrument_Serif({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
+const title = `${SITE_NAME} | Website redesigns for local businesses`;
+const description =
+  "Modern website redesigns for local businesses, capped at $500. Ryvia builds a custom homepage preview before you pay anything.";
+
 export const metadata: Metadata = {
-  title: "Revamp | Website Redesigns for Local Businesses",
-  description: "We redesign outdated local business websites — or build new ones from scratch — so you look as good online as you are in person. Get a free redesign preview.",
-  keywords: ["website redesign", "local business website", "small business web design", "website builder", "restaurant website", "contractor website", "dental website design", "free website redesign"],
-  authors: [{ name: "Revamp" }],
-  openGraph: {
-    title: "Revamp | Website Redesigns for Local Businesses",
-    description: "We redesign outdated local business websites — or build new ones from scratch. See the before-and-after and get a free redesign preview.",
-    type: "website",
-    locale: "en_US",
-    siteName: "Revamp",
+  metadataBase: new URL(getSiteUrl()),
+  title: {
+    default: title,
+    template: `%s | ${SITE_NAME}`,
   },
+  description,
+  keywords: ["website redesign", "local business website", "small business web design", "website builder", "restaurant website", "contractor website", "dental website design", "free website redesign"],
+  authors: [{ name: SITE_NAME }],
+  openGraph: pageOpenGraph({
+    title,
+    description,
+  }),
   twitter: {
     card: "summary_large_image",
-    title: "Revamp | Website Redesigns for Local Businesses",
-    description: "We redesign outdated local business websites — or build new ones from scratch. See the before-and-after and get a free redesign preview.",
+    title,
+    description,
   },
   robots: {
     index: true,
@@ -49,9 +57,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${syne.variable} antialiased bg-background text-foreground`}
+        className={`${geistSans.variable} ${geistMono.variable} ${display.variable} antialiased bg-background text-foreground`}
       >
         {children}
+        <Analytics />
       </body>
     </html>
   );

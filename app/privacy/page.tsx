@@ -1,84 +1,87 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import type { Metadata } from "next"
+import { SiteFooter } from "@/components/site-footer"
+import { SiteHeader } from "@/components/site-header"
+import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, pageOpenGraph, SITE_NAME } from "@/lib/site"
+
+const title = `Privacy | ${SITE_NAME}`
+const description = `How ${SITE_NAME} collects, uses, and protects information you share when you request a free homepage preview.`
+
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  alternates: { canonical: "/privacy" },
+  openGraph: pageOpenGraph({ title, description, path: "/privacy" }),
+}
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-black text-white font-sans">
-      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-6 md:px-12 backdrop-blur-md border-b border-white/5 bg-black/50">
-        <Link href="/" className="flex items-center gap-2 group">
-          <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-          <span className="text-sm font-medium">Back to Home</span>
-        </Link>
-        <div className="text-lg font-bold tracking-tighter font-display">Revamp Services</div>
-        <div className="w-20" />
-      </nav>
+    <div className="min-h-screen bg-[#FAFAF9] text-[#0A0A0B]">
+      <SiteHeader />
+      <main className="mx-auto max-w-3xl px-5 py-16 sm:px-6 md:py-24">
+        <p className="text-[11px] font-medium tracking-[0.18em] text-[#8A8A86] uppercase">Legal</p>
+        <h1 className="mt-4 font-display text-5xl font-normal tracking-[-0.03em]">Privacy</h1>
+        <p className="mt-3 text-sm text-[#8A8A86]">Last updated December 2026</p>
 
-      <div className="relative z-10 max-w-3xl mx-auto pt-32 pb-20 px-6">
-        <h1 className="text-4xl font-bold font-display tracking-tighter mb-4">Privacy Policy</h1>
-        <p className="text-gray-500 text-sm mb-12">Last updated: February 2026</p>
-
-        <div className="space-y-10 text-gray-300 leading-relaxed">
+        <div className="mt-12 space-y-10 text-sm leading-relaxed text-[#3F3F3C]">
           <section>
-            <h2 className="text-xl font-bold text-white mb-3">What We Collect</h2>
-            <p>
-              When you fill out our audit intake form, we collect the information you provide — including your name, email address, phone number, business name, website, and details about how your business operates. We use this information solely to prepare your personalized audit report and to communicate with you about our services.
+            <h2 className="font-sans text-lg font-medium tracking-[-0.02em] text-[#0A0A0B]">What we collect</h2>
+            <p className="mt-3">
+              When you request a free homepage preview, we collect what you type: name, email, phone, business name, website, the kind of business, and anything you add in the note. If you arrive from a preview link, we also keep the preview reference so we know which concept you opened.
             </p>
           </section>
-
           <section>
-            <h2 className="text-xl font-bold text-white mb-3">How We Use Your Information</h2>
-            <p>
-              Your information is used to analyze your business operations, generate your custom audit, and follow up with you about the results. We may also use your email to send you your completed audit report and, if you opt in, occasional updates about our services. We will never sell, rent, or share your personal information with third parties for marketing purposes.
+            <h2 className="font-sans text-lg font-medium tracking-[-0.02em] text-[#0A0A0B]">How we use it</h2>
+            <p className="mt-3">
+              We use that information to design your preview and to write back. We may email occasional notes about the studio if you want them. We do not sell, rent, or trade your information.
             </p>
           </section>
-
           <section>
-            <h2 className="text-xl font-bold text-white mb-3">Third-Party Tools</h2>
-            <p>
-              We use trusted third-party services to process and store your information securely, including cloud hosting providers and email delivery services. These providers are bound by their own privacy policies and are only given access to the information needed to perform their specific functions.
+            <h2 className="font-sans text-lg font-medium tracking-[-0.02em] text-[#0A0A0B]">Who else sees it</h2>
+            <p className="mt-3">
+              The site is hosted on Vercel. Preview requests are emailed through Resend. Those services only receive what they need to deliver the page or the message, and they keep their own privacy terms.
             </p>
           </section>
-
           <section>
-            <h2 className="text-xl font-bold text-white mb-3">Data Security</h2>
-            <p>
-              We take reasonable measures to protect your personal information from unauthorized access, loss, or misuse. However, no method of transmission over the internet is 100% secure, and we cannot guarantee absolute security.
+            <h2 className="font-sans text-lg font-medium tracking-[-0.02em] text-[#0A0A0B]">Analytics</h2>
+            <p className="mt-3">
+              We use Vercel Web Analytics to see which pages are opened. It is there to understand the site, not to follow you across the web, and we do not run advertising cookies.
             </p>
           </section>
-
           <section>
-            <h2 className="text-xl font-bold text-white mb-3">Your Rights</h2>
-            <p>
-              You can request to see, update, or delete any personal information we have on file at any time. Just email us at{" "}
-              <a href="mailto:joshua@revamp.services" className="text-white underline hover:no-underline">joshua@revamp.services</a>{" "}
-              and we&apos;ll take care of it.
+            <h2 className="font-sans text-lg font-medium tracking-[-0.02em] text-[#0A0A0B]">Security</h2>
+            <p className="mt-3">
+              We take ordinary care to keep what you send from being lost or misused. No transmission on the internet is perfectly secure.
             </p>
           </section>
-
           <section>
-            <h2 className="text-xl font-bold text-white mb-3">Cookies</h2>
-            <p>
-              Our website may use basic analytics cookies to understand how visitors use the site. We do not use cookies for advertising or tracking across other websites.
+            <h2 className="font-sans text-lg font-medium tracking-[-0.02em] text-[#0A0A0B]">Your rights</h2>
+            <p className="mt-3">
+              You can ask to see, correct, or delete what we have. Email{" "}
+              <a className="text-[#0A0A0B] underline underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>
+                {CONTACT_EMAIL}
+              </a>
+              .
             </p>
           </section>
-
           <section>
-            <h2 className="text-xl font-bold text-white mb-3">Changes to This Policy</h2>
-            <p>
-              We may update this privacy policy from time to time. Any changes will be posted on this page with an updated revision date.
-            </p>
+            <h2 className="font-sans text-lg font-medium tracking-[-0.02em] text-[#0A0A0B]">Changes</h2>
+            <p className="mt-3">If this page changes, the date at the top changes with it.</p>
           </section>
-
           <section>
-            <h2 className="text-xl font-bold text-white mb-3">Contact</h2>
-            <p>
-              Questions about this policy? Reach out at{" "}
-              <a href="mailto:joshua@revamp.services" className="text-white underline hover:no-underline">joshua@revamp.services</a>{" "}
-              or call <a href="tel:+16313357603" className="text-white underline hover:no-underline">(631) 335-7603</a>.
+            <h2 className="font-sans text-lg font-medium tracking-[-0.02em] text-[#0A0A0B]">Contact</h2>
+            <p className="mt-3">
+              <a className="text-[#0A0A0B] underline underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>
+                {CONTACT_EMAIL}
+              </a>
+              {" · "}
+              <a className="text-[#0A0A0B] underline underline-offset-4" href={CONTACT_PHONE_HREF}>
+                {CONTACT_PHONE_DISPLAY}
+              </a>
             </p>
           </section>
         </div>
-      </div>
-    </main>
-  );
+      </main>
+      <SiteFooter />
+    </div>
+  )
 }

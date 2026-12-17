@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #000000;
-  --foreground: #ffffff;
-  --card: #0a0a0a;
-  --muted: #666666;
-  --line: rgba(255, 255, 255, 0.1);
-  --accent: #ffffff; /* Use white as primary accent */
-  --radius-xl: 0px; /* Sharper edges like Audrey */
+  --background: #fafaf9;
+  --foreground: #0a0a0b;
+  --card: #ffffff;
+  --muted: #5c5c59;
+  --line: #e5e5e3;
+  --accent: #1e3a8a;
+  --radius-xl: 0px;
 }
 
 @theme inline {
@@ -25,13 +25,13 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body), sans-serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.011em;
   overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display), sans-serif;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
 }
 
 .section {
@@ -69,9 +69,14 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: #d4d4d1;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #a3a39e;
+}
+
+::selection {
+  background: #dbe4f5;
+  color: #0a0a0b;
 }
