@@ -4,7 +4,7 @@ import { pageOpenGraph, SITE_NAME } from "@/lib/site";
 
 const title = `${SITE_NAME} | Website redesigns for local businesses`;
 const description =
-  "Modern website redesigns for local businesses, capped at $500. Ryvia builds a custom homepage preview before you pay anything.";
+  "Modern website redesigns for local businesses for $300, one time. Ryvia builds a custom homepage preview before you pay anything.";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },

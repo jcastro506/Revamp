@@ -10,6 +10,10 @@ export const SITE_NAME = "Ryvia"
 
 export const CONTACT_EMAIL = "ryvia.ai@outlook.com"
 
+/** Live Stripe checkout links. Customers pay after they approve their preview. */
+export const STRIPE_REDESIGN_URL = "https://buy.stripe.com/dRm28rfpW7YF8FD4H04F202"
+export const STRIPE_CARE_PLAN_URL = "https://buy.stripe.com/8x228r5Pm7YFbRP2yS4F203"
+
 export const CONTACT_PHONE_DISPLAY = "(631) 335-7603"
 export const CONTACT_PHONE_HREF = "tel:+16313357603"
 

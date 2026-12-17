@@ -134,7 +134,7 @@ function HeroCopy() {
         transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
         className="mt-6 max-w-md text-base leading-relaxed text-white/76 sm:text-lg"
       >
-        Ryvia redesigns websites for local businesses. You see your new homepage before you pay, and the price stops at $500.
+        Ryvia redesigns websites for local businesses. You see your new homepage before you pay, then it’s $300, one time.
       </motion.p>
       <motion.div
         initial={{ opacity: 0, y: 16 }}

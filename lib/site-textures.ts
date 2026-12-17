@@ -16,146 +16,6 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.closePath()
 }
 
-/** A 2009 small-business site: every bad habit at once. */
-export function drawOldSite(ctx: CanvasRenderingContext2D) {
-  const W = TEX_W
-  const H = TEX_H
-
-  // Browser chrome, Windows XP era
-  const chrome = ctx.createLinearGradient(0, 0, 0, 70)
-  chrome.addColorStop(0, "#3A6EA5")
-  chrome.addColorStop(1, "#245EDC")
-  ctx.fillStyle = chrome
-  ctx.fillRect(0, 0, W, 46)
-  ctx.fillStyle = "#fff"
-  ctx.font = "bold 22px Tahoma, Verdana, sans-serif"
-  ctx.fillText("Miller Plumbing & Heat - Home - Microsoft Internet Explorer", 20, 31)
-  ctx.fillStyle = "#ECE9D8"
-  ctx.fillRect(0, 46, W, 44)
-  ctx.fillStyle = "#fff"
-  ctx.fillRect(130, 54, W - 260, 28)
-  ctx.strokeStyle = "#7F9DB9"
-  ctx.strokeRect(130, 54, W - 260, 28)
-  ctx.fillStyle = "#000"
-  ctx.font = "18px Tahoma, sans-serif"
-  ctx.fillText("http://www.millerplumbing-heat.com/index.htm", 140, 75)
-  ctx.fillText("Address", 50, 75)
-
-  // Tiled background
-  ctx.fillStyle = "#B8C4C8"
-  ctx.fillRect(0, 90, W, H - 90)
-  ctx.fillStyle = "#AAB6BA"
-  for (let y = 90; y < H; y += 24) {
-    for (let x = (y / 24) % 2 === 0 ? 0 : 12; x < W; x += 24) ctx.fillRect(x, y, 12, 12)
-  }
-
-  // Banner
-  ctx.fillStyle = "#000080"
-  ctx.fillRect(40, 110, W - 80, 130)
-  ctx.fillStyle = "#FFFF00"
-  ctx.font = "bold 64px 'Times New Roman', Times, serif"
-  ctx.textAlign = "center"
-  ctx.fillText("MILLER PLUMBING & HEAT", W / 2, 190)
-  ctx.fillStyle = "#FF6666"
-  ctx.font = "italic 26px 'Times New Roman', serif"
-  ctx.fillText("~*~ WELCOME TO OUR WEBSITE ~*~", W / 2, 226)
-  ctx.textAlign = "left"
-
-  // Left nav
-  ctx.fillStyle = "#E0E0E0"
-  ctx.fillRect(40, 260, 250, 520)
-  ctx.strokeStyle = "#808080"
-  ctx.lineWidth = 3
-  ctx.strokeRect(40, 260, 250, 520)
-  const links = ["Home", "About Us", "Coupons!!", "Links", "Guestbook", "Contact"]
-  ctx.font = "26px 'Times New Roman', serif"
-  links.forEach((label, i) => {
-    const y = 315 + i * 70
-    ctx.fillStyle = i === 2 ? "#800080" : "#0000EE"
-    ctx.fillText(label, 70, y)
-    ctx.fillRect(70, y + 5, ctx.measureText(label).width, 2)
-  })
-
-  // Main panel
-  ctx.fillStyle = "#FFFFFF"
-  ctx.fillRect(320, 260, W - 360, 520)
-  ctx.strokeStyle = "#808080"
-  ctx.strokeRect(320, 260, W - 360, 520)
-
-  // Under construction stripe
-  for (let x = 320; x < W - 40; x += 40) {
-    ctx.fillStyle = (x / 40) % 2 === 0 ? "#FFD800" : "#111"
-    ctx.beginPath()
-    ctx.moveTo(x, 260)
-    ctx.lineTo(x + 40, 260)
-    ctx.lineTo(x + 20, 296)
-    ctx.lineTo(x - 20, 296)
-    ctx.closePath()
-    ctx.fill()
-  }
-
-  ctx.fillStyle = "#FF0000"
-  ctx.font = "bold 58px 'Comic Sans MS', 'Comic Sans', cursive"
-  ctx.fillText("CLICK HERE!!!", 380, 380)
-  ctx.fillStyle = "#000"
-  ctx.font = "30px 'Comic Sans MS', cursive"
-  ctx.fillText("We do all kinds of plumbing!!!!", 380, 440)
-  ctx.font = "24px 'Times New Roman', serif"
-  ctx.fillText("Thank you for visiting. Please look around our pages and", 380, 492)
-  ctx.fillText("call the office if you can find the number.", 380, 522)
-
-  // Beveled button
-  ctx.fillStyle = "#D4D0C8"
-  ctx.fillRect(380, 560, 220, 60)
-  ctx.fillStyle = "#fff"
-  ctx.fillRect(380, 560, 220, 4)
-  ctx.fillRect(380, 560, 4, 60)
-  ctx.fillStyle = "#404040"
-  ctx.fillRect(380, 616, 220, 4)
-  ctx.fillRect(596, 560, 4, 60)
-  ctx.fillStyle = "#000"
-  ctx.font = "26px Tahoma, sans-serif"
-  ctx.fillText("Enter Site >>", 412, 599)
-
-  // Visitor counter
-  ctx.fillStyle = "#000"
-  ctx.fillRect(380, 660, 420, 70)
-  ctx.fillStyle = "#00FF41"
-  ctx.font = "bold 36px 'Courier New', monospace"
-  ctx.fillText("VISITOR #000184", 400, 708)
-
-  // Coupon burst
-  ctx.save()
-  ctx.translate(1290, 520)
-  ctx.rotate(-0.18)
-  ctx.fillStyle = "#FFFF66"
-  ctx.beginPath()
-  for (let i = 0; i < 28; i++) {
-    const r = i % 2 === 0 ? 170 : 130
-    const a = (i / 28) * Math.PI * 2
-    ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r)
-  }
-  ctx.closePath()
-  ctx.fill()
-  ctx.fillStyle = "#CC0000"
-  ctx.textAlign = "center"
-  ctx.font = "bold 40px 'Times New Roman', serif"
-  ctx.fillText("$10 OFF", 0, -6)
-  ctx.font = "22px 'Times New Roman', serif"
-  ctx.fillText("ask about our special", 0, 30)
-  ctx.textAlign = "left"
-  ctx.restore()
-
-  // Footer
-  ctx.fillStyle = "#333"
-  ctx.font = "italic 22px 'Times New Roman', serif"
-  ctx.textAlign = "center"
-  ctx.fillText("Best viewed in Internet Explorer 6 at 800x600  •  Last updated 03/14/2009", W / 2, 840)
-  ctx.fillStyle = "#0000EE"
-  ctx.fillText("Phone number is in the Yellow Pages", W / 2, 880)
-  ctx.textAlign = "left"
-}
-
 /** The same business, rebuilt the way Ryvia builds it. */
 export function drawNewSite(
   ctx: CanvasRenderingContext2D,
@@ -296,27 +156,257 @@ export function drawNewSite(
 
 type Fonts = { serif: string; sans: string }
 
-function xpChrome(ctx: CanvasRenderingContext2D, title: string, url: string) {
+type DatedSite = {
+  name: string
+  tagline: string
+  phone: string
+  url: string
+  /** Header gradient, top to bottom. */
+  header: [string, string]
+  nav: [string, string]
+  accent: string
+  /** Slideshow gradient and its overlay line. */
+  banner: [string, string]
+  bannerText: string
+  font: string
+  columns: [string, string][]
+  sideTitle: string
+  sideBody: string[]
+  footer: string
+}
+
+/**
+ * The site most local businesses still have: a 2012 template. Not ugly on
+ * purpose, just dated: tiny gray text, a stock slideshow, a buried phone
+ * number, and nothing built for a phone.
+ */
+function drawDatedSite(ctx: CanvasRenderingContext2D, site: DatedSite) {
   const W = TEX_W
-  const chrome = ctx.createLinearGradient(0, 0, 0, 46)
-  chrome.addColorStop(0, "#3A6EA5")
-  chrome.addColorStop(1, "#245EDC")
-  ctx.fillStyle = chrome
-  ctx.fillRect(0, 0, W, 46)
+  const H = TEX_H
+  // 2012 browser chrome
+  const bar = ctx.createLinearGradient(0, 0, 0, 84)
+  bar.addColorStop(0, "#E8E8E8")
+  bar.addColorStop(1, "#CFCFCF")
+  ctx.fillStyle = bar
+  ctx.fillRect(0, 0, W, 84)
+  ctx.fillStyle = "#F4F4F4"
+  ctx.beginPath()
+  ctx.moveTo(20, 40)
+  ctx.lineTo(36, 10)
+  ctx.lineTo(330, 10)
+  ctx.lineTo(346, 40)
+  ctx.closePath()
+  ctx.fill()
+  ctx.fillStyle = "#444"
+  ctx.font = "17px Arial, sans-serif"
+  ctx.fillText(site.name.slice(0, 26), 52, 31)
   ctx.fillStyle = "#fff"
-  ctx.font = "bold 22px Tahoma, Verdana, sans-serif"
-  ctx.fillText(`${title} - Microsoft Internet Explorer`, 20, 31)
-  ctx.fillStyle = "#ECE9D8"
-  ctx.fillRect(0, 46, W, 44)
-  ctx.fillStyle = "#fff"
-  ctx.fillRect(130, 54, W - 260, 28)
-  ctx.strokeStyle = "#7F9DB9"
-  ctx.lineWidth = 2
-  ctx.strokeRect(130, 54, W - 260, 28)
-  ctx.fillStyle = "#000"
-  ctx.font = "18px Tahoma, sans-serif"
-  ctx.fillText("Address", 50, 75)
-  ctx.fillText(url, 140, 75)
+  ctx.fillRect(110, 48, W - 220, 28)
+  ctx.strokeStyle = "#A8A8A8"
+  ctx.lineWidth = 1.5
+  ctx.strokeRect(110, 48, W - 220, 28)
+  ctx.fillStyle = "#555"
+  ctx.fillText(site.url, 124, 68)
+
+  // page background
+  ctx.fillStyle = "#E9E9E6"
+  ctx.fillRect(0, 84, W, H - 84)
+  const px = 170
+  const pw = W - 340
+  ctx.fillStyle = "#FFFFFF"
+  ctx.fillRect(px, 84, pw, H - 84)
+  ctx.fillStyle = "rgba(0,0,0,0.08)"
+  ctx.fillRect(px - 6, 84, 6, H)
+  ctx.fillRect(px + pw, 84, 6, H)
+
+  // header
+  const head = ctx.createLinearGradient(0, 84, 0, 214)
+  head.addColorStop(0, site.header[0])
+  head.addColorStop(1, site.header[1])
+  ctx.fillStyle = head
+  ctx.fillRect(px, 84, pw, 130)
+  ctx.fillStyle = "rgba(0,0,0,0.35)"
+  ctx.font = `bold 46px ${site.font}`
+  ctx.fillText(site.name, px + 32, 152)
+  ctx.fillStyle = "#FFFFFF"
+  ctx.fillText(site.name, px + 30, 150)
+  ctx.font = `italic 19px ${site.font}`
+  ctx.fillStyle = "rgba(255,255,255,0.85)"
+  ctx.fillText(site.tagline, px + 32, 184)
+  ctx.textAlign = "right"
+  ctx.font = "15px Arial, sans-serif"
+  ctx.fillStyle = "rgba(255,255,255,0.75)"
+  ctx.fillText(`Call: ${site.phone}`, px + pw - 30, 120)
+  ctx.textAlign = "left"
+
+  // nav
+  const nav = ctx.createLinearGradient(0, 214, 0, 258)
+  nav.addColorStop(0, site.nav[0])
+  nav.addColorStop(1, site.nav[1])
+  ctx.fillStyle = nav
+  ctx.fillRect(px, 214, pw, 44)
+  ctx.font = "bold 15px Arial, sans-serif"
+  ;["HOME", "ABOUT US", "SERVICES", "GALLERY", "TESTIMONIALS", "CONTACT US"].forEach((label, i) => {
+    const x = px + 26 + i * 150
+    if (i === 0) {
+      ctx.fillStyle = "rgba(255,255,255,0.18)"
+      ctx.fillRect(x - 16, 214, 96, 44)
+    }
+    ctx.fillStyle = "#FFFFFF"
+    ctx.fillText(label, x, 242)
+    ctx.fillStyle = "rgba(0,0,0,0.25)"
+    ctx.fillRect(x + 128, 222, 1, 28)
+  })
+
+  // slideshow
+  const sy = 278
+  const sh = 300
+  const slide = ctx.createLinearGradient(px + 20, sy, px + pw - 20, sy + sh)
+  slide.addColorStop(0, site.banner[0])
+  slide.addColorStop(1, site.banner[1])
+  ctx.fillStyle = slide
+  ctx.fillRect(px + 20, sy, pw - 40, sh)
+  // soft "stock photo" shapes
+  ctx.fillStyle = "rgba(255,255,255,0.14)"
+  ctx.beginPath()
+  ctx.ellipse(px + pw - 300, sy + 170, 220, 140, -0.2, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.fillStyle = "rgba(0,0,0,0.12)"
+  ctx.beginPath()
+  ctx.ellipse(px + 260, sy + 260, 260, 90, 0, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.fillStyle = "rgba(0,0,0,0.45)"
+  ctx.fillRect(px + 20, sy + sh - 70, pw - 40, 70)
+  ctx.fillStyle = "#FFFFFF"
+  ctx.font = `bold 30px ${site.font}`
+  ctx.fillText(site.bannerText, px + 50, sy + sh - 26)
+  ;[0, 1, 2, 3].forEach((i) => {
+    ctx.fillStyle = i === 0 ? "#FFFFFF" : "rgba(255,255,255,0.45)"
+    ctx.beginPath()
+    ctx.arc(px + pw - 120 + i * 22, sy + sh - 35, 6, 0, Math.PI * 2)
+    ctx.fill()
+  })
+  ctx.fillStyle = "rgba(255,255,255,0.7)"
+  ctx.font = "bold 36px Arial, sans-serif"
+  ctx.fillText("‹", px + 34, sy + 150)
+  ctx.fillText("›", px + pw - 56, sy + 150)
+
+  // three columns + sidebar
+  const cy = 610
+  const colW = 250
+  site.columns.forEach(([title, body], i) => {
+    const x = px + 20 + i * (colW + 22)
+    ctx.fillStyle = site.accent
+    ctx.font = `bold 21px ${site.font}`
+    ctx.fillText(title, x, cy + 20)
+    ctx.fillStyle = "#8A8A8A"
+    ctx.font = "13px Arial, sans-serif"
+    const words = body.split(" ")
+    let line = ""
+    let ly = cy + 50
+    for (const word of words) {
+      const test = line ? `${line} ${word}` : word
+      if (ctx.measureText(test).width > colW - 10) {
+        ctx.fillText(line, x, ly)
+        line = word
+        ly += 18
+      } else line = test
+    }
+    ctx.fillText(line, x, ly)
+    ctx.fillStyle = site.accent
+    ctx.fillText("Read more »", x, ly + 28)
+  })
+  const sx = px + 20 + 3 * (colW + 22)
+  const sw = pw - 40 - 3 * (colW + 22)
+  ctx.fillStyle = "#F3F3F0"
+  ctx.fillRect(sx, cy - 6, sw, 250)
+  ctx.strokeStyle = "#DDDDDA"
+  ctx.strokeRect(sx, cy - 6, sw, 250)
+  ctx.fillStyle = site.accent
+  ctx.fillRect(sx, cy - 6, sw, 38)
+  ctx.fillStyle = "#FFFFFF"
+  ctx.font = "bold 16px Arial, sans-serif"
+  ctx.fillText(site.sideTitle, sx + 14, cy + 19)
+  ctx.fillStyle = "#777"
+  ctx.font = "13px Arial, sans-serif"
+  site.sideBody.forEach((line, i) => ctx.fillText(line, sx + 14, cy + 62 + i * 22))
+
+  // footer
+  ctx.fillStyle = "#3A3A3A"
+  ctx.fillRect(px, 900, pw, 100)
+  ctx.fillStyle = "#9A9A9A"
+  ctx.font = "13px Arial, sans-serif"
+  ctx.fillText(site.footer, px + 30, 942)
+  ctx.fillText("Home  |  About Us  |  Services  |  Contact Us  |  Sitemap", px + 30, 966)
+}
+
+export function drawOldSite(ctx: CanvasRenderingContext2D) {
+  drawDatedSite(ctx, {
+    name: "Miller Plumbing & Heating",
+    tagline: "Serving the North Shore since 1998",
+    phone: "(555) 014-0198",
+    url: "http://www.millerplumbingandheating.com/index.php",
+    header: ["#2B6CB0", "#1A4A80"],
+    nav: ["#3B3B3B", "#1E1E1E"],
+    accent: "#1F5FA8",
+    banner: ["#6B8FB5", "#2E4F73"],
+    bannerText: "Quality Service You Can Trust!",
+    font: "Georgia, 'Times New Roman', serif",
+    columns: [
+      ["Residential", "We provide a full range of residential plumbing services including repairs, installations and maintenance for your home."],
+      ["Commercial", "Our experienced technicians handle commercial plumbing projects of all sizes. Contact us today to learn more about our services."],
+      ["Emergency", "Plumbing emergencies can happen at any time. Please call our office during business hours for emergency service."],
+    ],
+    sideTitle: "Contact Us Today!",
+    sideBody: ["Office hours: Mon–Fri 8–4", "Phone: (555) 014-0198", "Fax: (555) 014-0199", "Email: info@millerph.com", "", "Print this page for", "$25 off your next visit!"],
+    footer: "© 2013 Miller Plumbing & Heating. All Rights Reserved.  Powered by WordPress",
+  })
+}
+
+export function drawSalonOld(ctx: CanvasRenderingContext2D) {
+  drawDatedSite(ctx, {
+    name: "Bella's Hair Studio",
+    tagline: "A full service salon for the whole family",
+    phone: "(555) 018-2231",
+    url: "http://bellashairstudio.webs.com/home",
+    header: ["#9B6BB5", "#6E4488"],
+    nav: ["#C79BD6", "#A274B8"],
+    accent: "#8A4FA3",
+    banner: ["#E7B8C9", "#A9789C"],
+    bannerText: "Welcome to Bella's! Walk-ins Welcome",
+    font: "'Trebuchet MS', Verdana, sans-serif",
+    columns: [
+      ["Our Services", "Haircuts, color, highlights, perms, waxing and nails. Please see our price list page for a full list of our services and prices."],
+      ["Meet the Team", "Our talented stylists have years of experience and attend classes regularly to stay up to date on the latest trends."],
+      ["Specials", "Ask about our monthly specials! Follow us on Facebook for updates, specials and photos of our work."],
+    ],
+    sideTitle: "Hours & Appointments",
+    sideBody: ["Tue–Fri 10am–7pm", "Sat 9am–4pm", "Sun–Mon Closed", "", "To book an appointment", "please call the salon.", "(555) 018-2231"],
+    footer: "© 2012 Bella's Hair Studio  |  Website by Webs.com  |  Like us on Facebook!",
+  })
+}
+
+export function drawRestaurantOld(ctx: CanvasRenderingContext2D) {
+  drawDatedSite(ctx, {
+    name: "Nonna's Italian Kitchen",
+    tagline: "Authentic Italian Cuisine · Family Owned",
+    phone: "(555) 017-4410",
+    url: "http://www.nonnasitaliankitchen.com/home.html",
+    header: ["#7A2E1F", "#4E1B12"],
+    nav: ["#2F5A2C", "#1E3D1C"],
+    accent: "#8B2E1E",
+    banner: ["#C98B4E", "#6B3A1E"],
+    bannerText: "Now Open for Lunch! Catering Available",
+    font: "Georgia, 'Times New Roman', serif",
+    columns: [
+      ["Our Menu", "View our full menu featuring pasta, pizza, veal, chicken and seafood. Click here to download our menu (PDF 4.2MB)."],
+      ["Catering", "Planning a party? We offer full and half trays for all occasions. Please call the restaurant for pricing and availability."],
+      ["Gift Certificates", "Gift certificates are available in the restaurant. They make a great gift for birthdays and holidays!"],
+    ],
+    sideTitle: "Hours & Location",
+    sideBody: ["Mon–Thu 11–9  |  Fri–Sat 11–10", "Sun 12–8", "", "123 Main Street", "Reservations for parties", "of 6 or more only.", "(555) 017-4410"],
+    footer: "© 2014 Nonna's Italian Kitchen. All rights reserved.  Site designed by LocalWeb Solutions",
+  })
 }
 
 function modernChrome(ctx: CanvasRenderingContext2D, url: string, bar: string, dim: string, sans: string) {
@@ -335,86 +425,6 @@ function modernChrome(ctx: CanvasRenderingContext2D, url: string, bar: string, d
   ctx.font = `18px ${sans}`
   ctx.textAlign = "center"
   ctx.fillText(url, TEX_W / 2, 38)
-  ctx.textAlign = "left"
-}
-
-/** A 2008 salon site: glitter, Comic Sans and a price table in four colors. */
-export function drawSalonOld(ctx: CanvasRenderingContext2D) {
-  const W = TEX_W
-  const H = TEX_H
-  xpChrome(ctx, "~*Bella's Hair & Nails*~", "http://www.geocities.com/bellas_hair_nails/home.html")
-  ctx.fillStyle = "#FF69B4"
-  ctx.fillRect(0, 90, W, H - 90)
-  // glitter
-  let seed = 3
-  const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
-  for (let i = 0; i < 420; i++) {
-    ctx.fillStyle = ["#FFFFFF", "#FFFF66", "#C0FFFF", "#FFC0FF"][i % 4]
-    const x = rand() * W
-    const y = 90 + rand() * (H - 90)
-    const s = 2 + rand() * 4
-    ctx.fillRect(x, y, s, s)
-  }
-  ctx.textAlign = "center"
-  ctx.fillStyle = "#800080"
-  ctx.font = "bold 76px 'Comic Sans MS', 'Comic Sans', cursive"
-  ctx.fillText("~*~ Bella's Hair & Nails ~*~", W / 2, 200)
-  ctx.fillStyle = "#FFFF00"
-  ctx.font = "bold 34px 'Comic Sans MS', cursive"
-  ctx.fillText("!!! NOW TAKING APPOINTMENTS !!! CALL US !!!", W / 2, 258)
-  // rainbow divider
-  const rb = ctx.createLinearGradient(160, 0, W - 160, 0)
-  ;["#f00", "#f80", "#ff0", "#0c0", "#00f", "#80f"].forEach((c, i) => rb.addColorStop(i / 5, c))
-  ctx.fillStyle = rb
-  ctx.fillRect(160, 290, W - 320, 14)
-  // price table
-  ctx.fillStyle = "#FFFFCC"
-  ctx.fillRect(240, 340, 700, 420)
-  ctx.strokeStyle = "#000"
-  ctx.lineWidth = 4
-  ctx.strokeRect(240, 340, 700, 420)
-  ctx.textAlign = "left"
-  const rows: [string, string, string][] = [
-    ["HAIRCUT", "$25", "#FF0000"],
-    ["COLOR!!", "$60+", "#0000FF"],
-    ["Highlites", "$75", "#008000"],
-    ["MANI/PEDI", "$40", "#FF00FF"],
-    ["Up-do's for PROM", "call", "#FF6600"],
-  ]
-  rows.forEach(([label, price, color], i) => {
-    const y = 410 + i * 72
-    ctx.fillStyle = color
-    ctx.font = "bold 38px 'Times New Roman', serif"
-    ctx.fillText(label, 280, y)
-    ctx.fillText(price, 780, y)
-    ctx.strokeStyle = "#999"
-    ctx.lineWidth = 2
-    ctx.beginPath()
-    ctx.moveTo(250, y + 22)
-    ctx.lineTo(930, y + 22)
-    ctx.stroke()
-  })
-  // sidebar
-  ctx.fillStyle = "#9933FF"
-  ctx.fillRect(1000, 340, 360, 420)
-  ctx.fillStyle = "#FFFFFF"
-  ctx.font = "bold 32px 'Comic Sans MS', cursive"
-  ctx.fillText("Sign our", 1050, 420)
-  ctx.fillText("GUESTBOOK!!", 1050, 466)
-  ctx.fillStyle = "#00FFFF"
-  ctx.font = "26px 'Times New Roman', serif"
-  ctx.fillText("<< Click here >>", 1050, 540)
-  ctx.fillStyle = "#000"
-  ctx.fillRect(1040, 600, 280, 70)
-  ctx.fillStyle = "#00FF41"
-  ctx.font = "bold 32px 'Courier New', monospace"
-  ctx.fillText("HITS: 002211", 1056, 646)
-  ctx.textAlign = "center"
-  ctx.fillStyle = "#FFFFFF"
-  ctx.font = "italic 26px 'Times New Roman', serif"
-  ctx.fillText("This site is best viewed with Netscape Navigator 4.0", W / 2, 860)
-  ctx.fillStyle = "#0000EE"
-  ctx.fillText("Walk-ins welcome sometimes", W / 2, 900)
   ctx.textAlign = "left"
 }
 
@@ -500,74 +510,6 @@ export function drawSalonNew(ctx: CanvasRenderingContext2D, fonts: Fonts) {
     ctx.fillStyle = ink
     ctx.fillText(s, 80 + i * 220, 860)
   })
-}
-
-/** A 2007 restaurant site: checkerboard, a 4 MB PDF menu and a MIDI song. */
-export function drawRestaurantOld(ctx: CanvasRenderingContext2D) {
-  const W = TEX_W
-  const H = TEX_H
-  xpChrome(ctx, "NONNAS ITALIAN KITCHEN - WELCOME", "http://www.nonnaskitchen-ny.com/index2.html")
-  for (let y = 90; y < H; y += 50) {
-    for (let x = 0; x < W; x += 50) {
-      ctx.fillStyle = ((x + y) / 50) % 2 === 0 ? "#CC0000" : "#FFFFFF"
-      ctx.fillRect(x, y, 50, 50)
-    }
-  }
-  ctx.fillStyle = "#FFFFCC"
-  ctx.fillRect(160, 140, W - 320, 760)
-  ctx.strokeStyle = "#006600"
-  ctx.lineWidth = 10
-  ctx.strokeRect(160, 140, W - 320, 760)
-  ctx.textAlign = "center"
-  ctx.fillStyle = "#663300"
-  ctx.font = "bold 74px Papyrus, 'Times New Roman', serif"
-  ctx.fillText("Nonna's Italian Kitchen", W / 2 + 4, 254)
-  ctx.fillStyle = "#006600"
-  ctx.fillText("Nonna's Italian Kitchen", W / 2, 250)
-  ctx.fillStyle = "#CC0000"
-  ctx.font = "italic 34px 'Times New Roman', serif"
-  ctx.fillText("~ Authentic Italian Cuisine Since 1987 ~", W / 2, 310)
-  ctx.fillStyle = "#0000EE"
-  ctx.font = "bold 40px 'Times New Roman', serif"
-  ctx.fillText("CLICK HERE FOR OUR MENU", W / 2, 400)
-  ctx.fillRect(W / 2 - 280, 408, 560, 3)
-  ctx.fillStyle = "#333"
-  ctx.font = "24px 'Times New Roman', serif"
-  ctx.fillText("(PDF, 4.2 MB, requires Adobe Acrobat Reader)", W / 2, 446)
-  ctx.textAlign = "left"
-  // clipart chef
-  ctx.fillStyle = "#fff"
-  ctx.beginPath()
-  ctx.arc(330, 600, 70, 0, Math.PI * 2)
-  ctx.fill()
-  ctx.strokeStyle = "#000"
-  ctx.lineWidth = 4
-  ctx.stroke()
-  ctx.fillStyle = "#FFDAB9"
-  ctx.beginPath()
-  ctx.arc(330, 660, 56, 0, Math.PI * 2)
-  ctx.fill()
-  ctx.stroke()
-  ctx.fillStyle = "#000"
-  ctx.font = "bold 28px 'Comic Sans MS', cursive"
-  ctx.fillText("Mangia!!", 270, 770)
-  // MIDI player
-  ctx.fillStyle = "#C0C0C0"
-  ctx.fillRect(520, 520, 760, 90)
-  ctx.fillStyle = "#000"
-  ctx.font = "26px Tahoma, sans-serif"
-  ctx.fillText("▶  ■  ♫ Now playing: thats_amore.mid", 550, 575)
-  ctx.fillStyle = "#FF0000"
-  ctx.font = "bold 36px 'Comic Sans MS', cursive"
-  ctx.fillText("NOW WITH ONLINE COUPONS!!!", 520, 690)
-  ctx.fillStyle = "#000"
-  ctx.font = "24px 'Times New Roman', serif"
-  ctx.fillText("Directions: take exit 49 and look for the big sign", 520, 750)
-  ctx.fillStyle = "#000"
-  ctx.fillRect(520, 790, 360, 60)
-  ctx.fillStyle = "#00FF41"
-  ctx.font = "bold 30px 'Courier New', monospace"
-  ctx.fillText("VISITORS: 004417", 536, 832)
 }
 
 export function drawRestaurantNew(ctx: CanvasRenderingContext2D, fonts: Fonts) {
@@ -670,7 +612,7 @@ export function drawRestaurantNew(ctx: CanvasRenderingContext2D, fonts: Fonts) {
 }
 
 export const SITE_PAIRS = [
-  { label: "Plumber", year: 2009, old: drawOldSite, next: drawNewSite },
-  { label: "Hair salon", year: 2008, old: drawSalonOld, next: drawSalonNew },
-  { label: "Restaurant", year: 2007, old: drawRestaurantOld, next: drawRestaurantNew },
+  { label: "Plumber", year: 2013, old: drawOldSite, next: drawNewSite },
+  { label: "Hair salon", year: 2012, old: drawSalonOld, next: drawSalonNew },
+  { label: "Restaurant", year: 2014, old: drawRestaurantOld, next: drawRestaurantNew },
 ] as const
