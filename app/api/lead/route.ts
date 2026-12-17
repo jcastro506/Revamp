@@ -18,6 +18,20 @@ type LeadPayload = {
   businessType?: string
   message?: string
   ref?: string
+  /** "contact" for the homepage contact form; absent for preview requests. */
+  kind?: string
+  /** Honeypot: people never see this field. */
+  company_site?: string
+  elapsedMs?: number
+}
+
+const MAX_FIELD = 4000
+
+function clip(value: unknown, max = 300) {
+  if (typeof value !== "string") return ""
+  const text = value.trim().slice(0, max)
+  // Single-line fields must not carry line breaks into an email subject.
+  return max < MAX_FIELD ? text.replace(/[\r\n]+/g, " ") : text
 }
 
 function escapeHtml(value: string) {
@@ -43,8 +57,15 @@ export async function POST(request: Request) {
 
     const data = (await request.json()) as LeadPayload
 
-    const name = (data.name ?? "").trim()
-    const email = (data.email ?? "").trim()
+    // Bots fill the hidden field or submit faster than a person can type.
+    // Tell them it worked and send nothing.
+    if (clip(data.company_site) || (typeof data.elapsedMs === "number" && data.elapsedMs < 2500)) {
+      return NextResponse.json({ ok: true })
+    }
+
+    const isContact = data.kind === "contact"
+    const name = clip(data.name, 120)
+    const email = clip(data.email, 200)
 
     // Minimal server-side validation
     if (!name || !email) {
@@ -61,14 +82,20 @@ export async function POST(request: Request) {
     const preview = ref ? getPreview(ref) : undefined
     const previewLabel = ref ? (preview ? `${ref} — ${preview.businessName}` : ref) : null
 
+    const business = clip(data.businessName, 160)
+    const message = clip(data.message, MAX_FIELD)
+    if (isContact && !message) {
+      return NextResponse.json({ error: "Add a short message." }, { status: 400 })
+    }
+
     const rows: [string, string][] = [
       ["Name", name],
       ["Email", email],
-      ["Phone", data.phone?.trim() || "—"],
-      ["Business", data.businessName?.trim() || "—"],
-      ["Current website", data.websiteUrl?.trim() || "—"],
-      ["Business type", data.businessType?.trim() || "—"],
-      ["What they want", data.message?.trim() || "—"],
+      ["Phone", clip(data.phone, 40) || "—"],
+      ["Business", business || "—"],
+      ["Current website", clip(data.websiteUrl) || "—"],
+      ...(isContact ? [] : ([["Business type", clip(data.businessType, 80) || "—"]] as [string, string][])),
+      [isContact ? "Message" : "What they want", message || "—"],
     ]
 
     if (previewLabel) {
@@ -77,7 +104,7 @@ export async function POST(request: Request) {
 
     const html = `
       <div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;color:#111">
-        <h2 style="margin:0 0 4px">New redesign preview request</h2>
+        <h2 style="margin:0 0 4px">${isContact ? "New message from the website" : "New redesign preview request"}</h2>
         <p style="margin:0 0 20px;color:#666">Submitted from ${escapeHtml(getSiteUrl())}</p>
         <table style="width:100%;border-collapse:collapse">
           ${rows
@@ -101,19 +128,21 @@ export async function POST(request: Request) {
       from: FROM_EMAIL,
       to: TO_EMAIL,
       replyTo: email,
-      subject: `New redesign request — ${data.businessName?.trim() || name}${ref ? ` · preview ${ref}` : ""}`,
+      subject: isContact
+        ? `New message from ${business || name}`
+        : `New redesign request — ${business || name}${ref ? ` · preview ${ref}` : ""}`,
       html,
       text,
     })
 
     if (error) {
-      console.error("[v0] Resend error:", error)
+      console.error("[lead] Resend error:", error)
       return NextResponse.json({ error: "Could not send your request. Please try again." }, { status: 502 })
     }
 
     return NextResponse.json({ ok: true })
   } catch (err) {
-    console.error("[v0] Lead route error:", err)
+    console.error("[lead] route error:", err)
     return NextResponse.json({ error: "Something went wrong." }, { status: 500 })
   }
 }

@@ -1,13 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafaf9;
-  --foreground: #0a0a0b;
-  --card: #ffffff;
-  --muted: #5c5c59;
-  --line: #e5e5e3;
-  --accent: #1e3a8a;
-  --radius-xl: 0px;
+  --background: #000000;
+  --foreground: #f0f0f0;
+  --muted: #a1a1a6;
+  --line: rgba(255, 255, 255, 0.08);
 }
 
 @theme inline {
@@ -17,66 +14,90 @@
   --font-display: var(--font-display);
 }
 
-* {
-  scroll-behavior: smooth;
+html {
+  background: #000;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-body), sans-serif;
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -0.011em;
-  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display), sans-serif;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display), serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
 }
 
-.section {
-  border-top: 1px solid var(--line);
+/* Headline ink: white fading to half white, the way light falls on paper. */
+.text-shine {
+  background-image: linear-gradient(to right bottom, #fff 30%, rgba(255, 255, 255, 0.45));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.glass {
-  background: rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
+.hairline {
+  border-color: var(--line);
 }
 
-.glass-card {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--line);
+  border-radius: 20px;
 }
 
-.glass-card:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.15);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+/* A soft diagonal beam of light across dark sections. */
+.beam {
+  pointer-events: none;
+  position: absolute;
+  inset: -20% -10%;
+  background:
+    linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.06) 46%, rgba(255, 255, 255, 0.11) 49%, rgba(255, 255, 255, 0.04) 53%, transparent 62%);
+  filter: blur(8px);
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
+.grain::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-::-webkit-scrollbar-track {
-  background: var(--background);
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
-::-webkit-scrollbar-thumb {
-  background: #d4d4d1;
+.marquee {
+  animation: marquee 38s linear infinite;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #a3a39e;
+@keyframes beam-sweep {
+  0%, 100% { transform: translateX(-4%); opacity: 0.8; }
+  50% { transform: translateX(4%); opacity: 1; }
+}
+
+.beam-live {
+  animation: beam-sweep 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .beam-live { animation: none; }
+  html { scroll-behavior: auto; }
 }
 
 ::selection {
-  background: #dbe4f5;
-  color: #0a0a0b;
+  background: rgba(255, 255, 255, 0.85);
+  color: #000;
 }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #2a2a2d; border-radius: 8px; }

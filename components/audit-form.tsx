@@ -14,7 +14,7 @@ const BUSINESS_TYPES = [
 ]
 
 const inputClass =
-  "w-full border border-[#E5E5E3] bg-white px-4 py-3 text-[#0A0A0B] outline-none transition-colors placeholder:text-[#A3A39E] focus:border-[#1E3A8A]"
+  "w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-white outline-none transition-colors placeholder:text-white/30 focus:border-white/40"
 
 export function AuditForm({ previewRef = "" }: { previewRef?: string }) {
   const ref = previewRef.trim()
@@ -68,13 +68,13 @@ export function AuditForm({ previewRef = "" }: { previewRef?: string }) {
 
   if (isSubmitted) {
     return (
-      <div className="border border-[#E5E5E3] bg-white px-6 py-16 text-center sm:px-10">
-        <p className="text-[11px] font-medium tracking-[0.18em] text-[#1E3A8A] uppercase">Received</p>
+      <div className="card px-6 py-16 text-center sm:px-10">
+        <p className="text-[11px] font-medium tracking-[0.18em] text-white/60 uppercase">Received</p>
         <h2 className="mt-4 font-display text-4xl font-normal tracking-[-0.03em]">We have it.</h2>
-        <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-[#5C5C59]">
-          The preview goes to <span className="text-[#0A0A0B]">{formData.email}</span>. Expect it within two days.
+        <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-white/55">
+          The preview goes to <span className="text-white">{formData.email}</span>. Expect it within two days.
         </p>
-        <Link href="/" className="mt-8 inline-flex rounded-full bg-[#0A0A0B] px-5 py-3 text-sm font-medium text-white">
+        <Link href="/" className="mt-8 inline-flex rounded-full bg-white px-5 py-3 text-sm font-medium text-black">
           Back home
         </Link>
       </div>
@@ -83,15 +83,15 @@ export function AuditForm({ previewRef = "" }: { previewRef?: string }) {
 
   return (
     <form
-      className="border border-[#E5E5E3] bg-white p-6 sm:p-10"
+      className="card p-6 sm:p-10"
       onSubmit={(event) => {
         event.preventDefault()
         void handleSubmit()
       }}
     >
       {preview ? (
-        <p className="mb-8 border border-[#E5E5E3] bg-[#FAFAF9] px-4 py-3 text-sm leading-relaxed text-[#3F3F3C]">
-          You came from the homepage concept for <span className="font-medium text-[#0A0A0B]">{preview.businessName}</span>.
+        <p className="mb-8 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm leading-relaxed text-white/70">
+          You came from the homepage concept for <span className="font-medium text-white">{preview.businessName}</span>.
           Tell us about yours.
         </p>
       ) : null}
@@ -156,7 +156,7 @@ export function AuditForm({ previewRef = "" }: { previewRef?: string }) {
         </div>
         <div>
           <label htmlFor="lead-website" className="mb-2 block text-sm font-medium">
-            Current website <span className="font-normal text-[#8A8A86]">if you have one</span>
+            Current website <span className="font-normal text-white/40">if you have one</span>
           </label>
           <input
             id="lead-website"
@@ -177,10 +177,10 @@ export function AuditForm({ previewRef = "" }: { previewRef?: string }) {
                   key={type}
                   type="button"
                   onClick={() => updateField("businessType", type)}
-                  className={`border px-3 py-3 text-left text-sm transition-colors ${
+                  className={`rounded-xl border px-3 py-3 text-left text-sm transition-colors ${
                     selected
-                      ? "border-[#0A0A0B] bg-[#0A0A0B] text-white"
-                      : "border-[#E5E5E3] bg-white text-[#0A0A0B] hover:border-[#0A0A0B]"
+                      ? "border-white bg-white text-black"
+                      : "border-white/10 bg-white/[0.02] text-white/80 hover:border-white/40"
                   }`}
                   aria-pressed={selected}
                 >
@@ -192,7 +192,7 @@ export function AuditForm({ previewRef = "" }: { previewRef?: string }) {
         </fieldset>
         <div>
           <label htmlFor="lead-message" className="mb-2 block text-sm font-medium">
-            Anything we should know <span className="font-normal text-[#8A8A86]">optional</span>
+            Anything we should know <span className="font-normal text-white/40">optional</span>
           </label>
           <textarea
             id="lead-message"
@@ -203,15 +203,15 @@ export function AuditForm({ previewRef = "" }: { previewRef?: string }) {
             placeholder="What is wrong with the current site, or what the new one has to do."
           />
         </div>
-        {error ? <p className="text-sm text-[#9F1239]">{error}</p> : null}
+        {error ? <p className="text-sm text-[#ff8a8a]">{error}</p> : null}
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full rounded-full bg-[#0A0A0B] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#1E3A8A] disabled:opacity-50"
+          className="w-full rounded-full bg-white px-6 py-3.5 text-sm font-medium text-black transition-colors hover:bg-white/85 disabled:opacity-50"
         >
           {isSubmitting ? "Sending…" : "Request my preview"}
         </button>
-        <p className="text-center text-xs leading-relaxed text-[#8A8A86]">
+        <p className="text-center text-xs leading-relaxed text-white/40">
           This goes straight to Ryvia. We use it to build your preview, and we do not sell the address.
         </p>
       </div>

@@ -24,18 +24,18 @@ export default async function AuditPage({ searchParams }: AuditPageProps) {
   const raw = Array.isArray(params.ref) ? params.ref[0] : params.ref
 
   return (
-    <div className="min-h-screen bg-[#FAFAF9] text-[#0A0A0B]">
+    <div className="min-h-screen bg-black text-white">
       <SiteHeader showCta={false} />
-      <main className="mx-auto grid max-w-6xl gap-12 px-5 py-14 sm:px-6 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:py-20">
+      <main className="mx-auto grid max-w-6xl gap-12 px-5 pt-32 pb-20 sm:px-6 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:pt-40 md:pb-28">
         <div>
-          <p className="text-[11px] font-medium tracking-[0.18em] text-[#1E3A8A] uppercase">Free preview</p>
-          <h1 className="mt-4 font-display text-4xl leading-[1.08] font-normal tracking-[-0.03em] text-balance sm:text-5xl">
+          <p className="text-[11px] font-medium tracking-[0.18em] text-white/60 uppercase">Free preview</p>
+          <h1 className="mt-4 text-shine font-display text-5xl leading-[1.04] font-normal tracking-[-0.03em] text-balance sm:text-5xl">
             Tell us about the business.
           </h1>
-          <p className="mt-5 text-sm leading-relaxed text-[#5C5C59] sm:text-base">
+          <p className="mt-5 text-sm leading-relaxed text-white/55 sm:text-base">
             Free custom homepage preview • No credit card • Sent straight to your inbox
           </p>
-          <p className="mt-6 max-w-md text-sm leading-relaxed text-[#3F3F3C]">
+          <p className="mt-6 max-w-md text-sm leading-relaxed text-white/70">
             A link to the current site is enough. If there is no site yet, say what the business does and where it works. We reply with a homepage, not a pitch deck.
           </p>
         </div>
