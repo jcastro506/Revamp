@@ -1,9 +1,5 @@
 import { PreviewCredit, SkipToContent, StickyCall } from "@/components/previews/chrome"
-import { plexSans, plexSerif } from "@/components/previews/fonts"
 import { toTelHref, type BusinessPreview } from "@/lib/previews"
-
-const sans = plexSans
-const serif = plexSerif
 
 function CropMarks() {
   const mark = "pointer-events-none absolute h-3.5 w-3.5 border-[#1C2320]"
@@ -22,7 +18,7 @@ export function DbrPreview({ preview }: { preview: BusinessPreview }) {
 
   return (
     <div
-      className={`${sans.className} min-h-dvh bg-[#F2F3F0] pb-24 text-[#1C2320] selection:bg-[#D5E6E0] md:pb-0`}
+      className={`min-h-dvh bg-[#F2F3F0] pb-24 text-[#1C2320] selection:bg-[#D5E6E0] md:pb-0`}
       style={{
         backgroundImage:
           "linear-gradient(to right, rgba(28,35,32,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(28,35,32,0.045) 1px, transparent 1px)",
@@ -53,7 +49,7 @@ export function DbrPreview({ preview }: { preview: BusinessPreview }) {
             <span>{preview.legalName ?? preview.businessName}</span>
             <span>{preview.location}</span>
           </div>
-          <h1 className={`${serif.className} mt-8 max-w-4xl text-[clamp(2.4rem,6.4vw,4.8rem)] leading-[1.02] font-normal tracking-[-0.03em] text-balance`}>
+          <h1 className={`font-display mt-8 max-w-4xl text-[clamp(2.4rem,6.4vw,4.8rem)] leading-[1.02] font-normal tracking-[-0.03em] text-balance`}>
             {preview.tagline}
           </h1>
           <p className="mt-6 text-sm tracking-[0.12em] text-[#4E5A54] uppercase">{preview.businessName}</p>
@@ -86,7 +82,7 @@ export function DbrPreview({ preview }: { preview: BusinessPreview }) {
           {preview.differentiators.map((point, index) => (
             <article key={point} className="bg-[#F7F7F4] px-5 py-5 sm:px-6">
               <p className="font-mono text-[11px] tracking-[0.16em] text-[#143F36] uppercase">Note {String(index + 1).padStart(2, "0")}</p>
-              <p className={`${serif.className} mt-2 text-xl leading-snug`}>{point}</p>
+              <p className={`font-display mt-2 text-xl leading-snug`}>{point}</p>
             </article>
           ))}
         </section>
@@ -100,7 +96,7 @@ export function DbrPreview({ preview }: { preview: BusinessPreview }) {
         </section>
 
         <footer className="mt-8 border border-[#143F36] bg-[#143F36] px-5 py-10 text-[#F2F3F0] sm:px-6">
-          <a href={tel} className={`${serif.className} block text-4xl leading-none tracking-tight sm:text-5xl`}>
+          <a href={tel} className={`font-display block text-4xl leading-none tracking-tight sm:text-5xl`}>
             {preview.phone}
           </a>
           <a href={`mailto:${preview.email}`} className="mt-4 inline-block text-sm text-[#D7E4DE] underline-offset-4 hover:underline">

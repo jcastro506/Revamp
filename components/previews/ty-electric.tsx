@@ -1,16 +1,12 @@
 import { PreviewCredit, SkipToContent, StickyCall } from "@/components/previews/chrome"
-import { newsreader, publicSans } from "@/components/previews/fonts"
 import { previewPhones, toTelHref, type BusinessPreview } from "@/lib/previews"
-
-const display = newsreader
-const sans = publicSans
 
 export function TyElectricPreview({ preview }: { preview: BusinessPreview }) {
   const tel = toTelHref(preview.phone)
   const phones = previewPhones(preview)
 
   return (
-    <div className={`${sans.className} min-h-dvh bg-[#F6F3EE] pb-24 text-[#161616] selection:bg-[#F3D7A1] md:pb-0`}>
+    <div className={`min-h-dvh bg-[#F6F3EE] pb-24 text-[#161616] selection:bg-[#F3D7A1] md:pb-0`}>
       <SkipToContent />
       <StickyCall preview={preview} background="#161616" foreground="#F6F3EE" accent="#C4841D" />
       <div className="h-2 bg-[#161616]" aria-hidden="true" />
@@ -37,7 +33,7 @@ export function TyElectricPreview({ preview }: { preview: BusinessPreview }) {
           <div>
             {preview.foundedYear ? (
               <p
-                className={`${display.className} text-[clamp(5.5rem,18vw,9.5rem)] leading-[0.8] font-medium tracking-[-0.06em] text-[#161616]`}
+                className={`font-display text-[clamp(5.5rem,18vw,9.5rem)] leading-[0.8] font-medium tracking-[-0.06em] text-[#161616]`}
               >
                 {preview.foundedYear}
               </p>
@@ -47,10 +43,10 @@ export function TyElectricPreview({ preview }: { preview: BusinessPreview }) {
             </p>
           </div>
           <div className="border-t-4 border-[#C4841D] pt-6">
-            <h1 className={`${display.className} text-5xl leading-[0.95] font-medium tracking-[-0.04em] md:text-6xl`}>
+            <h1 className={`font-display text-5xl leading-[0.95] font-medium tracking-[-0.04em] md:text-6xl`}>
               {preview.businessName}
             </h1>
-            <p className={`${display.className} mt-4 max-w-md text-xl leading-snug italic md:text-2xl`}>{preview.tagline}</p>
+            <p className={`font-display mt-4 max-w-md text-xl leading-snug italic md:text-2xl`}>{preview.tagline}</p>
             <a
               href={tel}
               className="mt-8 inline-flex min-h-12 w-full items-center justify-center bg-[#161616] px-6 py-3.5 text-center text-sm font-semibold tracking-wide text-[#F6F3EE] sm:w-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C4841D]"
@@ -96,7 +92,7 @@ export function TyElectricPreview({ preview }: { preview: BusinessPreview }) {
               <h2 id="ty-area" className="text-[11px] font-semibold tracking-[0.2em] uppercase">
                 Service area
               </h2>
-              <p className={`${display.className} mt-4 text-4xl leading-none tracking-[-0.03em] md:text-5xl`}>
+              <p className={`font-display mt-4 text-4xl leading-none tracking-[-0.03em] md:text-5xl`}>
                 {preview.serviceArea.join(" · ")}
               </p>
             </div>

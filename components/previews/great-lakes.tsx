@@ -1,18 +1,13 @@
 import { PreviewCredit, SkipToContent, StickyCall } from "@/components/previews/chrome"
-import { barlowCondensed, newsreader, publicSans } from "@/components/previews/fonts"
 import { toTelHref, type BusinessPreview } from "@/lib/previews"
-
-const condensed = barlowCondensed
-const serif = newsreader
-const sans = publicSans
 
 function ServiceCell({ index, service, featured = false }: { index: string; service: string; featured?: boolean }) {
   return (
     <article className={`flex min-h-36 flex-col justify-between p-5 sm:p-7 ${featured ? "bg-[#083544] text-white" : "bg-white"}`}>
-      <span className={`${condensed.className} text-sm tracking-[0.18em] ${featured ? "text-white/70" : "text-[#5C6B73]"}`}>
+      <span className={`font-display text-sm tracking-[0.18em] ${featured ? "text-white/70" : "text-[#5C6B73]"}`}>
         {index}
       </span>
-      <h3 className={`${condensed.className} mt-6 text-2xl leading-tight font-medium tracking-[-0.02em] text-balance sm:text-[1.7rem]`}>{service}</h3>
+      <h3 className={`font-display mt-6 text-2xl leading-tight font-medium tracking-[-0.02em] text-balance sm:text-[1.7rem]`}>{service}</h3>
     </article>
   )
 }
@@ -27,13 +22,13 @@ export function GreatLakesPreview({ preview }: { preview: BusinessPreview }) {
   ].filter((bit): bit is string => Boolean(bit))
 
   return (
-    <div className={`${sans.className} min-h-dvh bg-[#F3F6F7] pb-24 text-[#10202B] selection:bg-[#D5E4EA] md:pb-0`}>
+    <div className={`min-h-dvh bg-[#F3F6F7] pb-24 text-[#10202B] selection:bg-[#D5E4EA] md:pb-0`}>
       <SkipToContent />
       <StickyCall preview={preview} background="#083544" foreground="#F3F6F7" accent="#7EB4C4" />
 
       <header className="border-b border-[#D5DEE3] bg-[#F3F6F7]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <a href="#content" className={`${condensed.className} text-xl font-medium tracking-[0.08em] uppercase`}>
+          <a href="#content" className={`font-display text-xl font-medium tracking-[0.08em] uppercase`}>
             Great Lakes
           </a>
           <a
@@ -53,12 +48,12 @@ export function GreatLakesPreview({ preview }: { preview: BusinessPreview }) {
           </svg>
           <div className="relative mx-auto max-w-6xl px-5 pt-10 pb-12 sm:px-8 md:pt-16 md:pb-16">
             <p className="text-[11px] font-semibold tracking-[0.2em] text-[#0E6E8C] uppercase">{preview.location}</p>
-            <h1 className={`${condensed.className} mt-3 text-[clamp(2.7rem,12vw,6.2rem)] leading-[0.84] font-medium tracking-[-0.03em] uppercase`}>
+            <h1 className={`font-display mt-3 text-[clamp(2.15rem,8.5vw,5.4rem)] leading-[0.84] font-medium tracking-[-0.03em] uppercase`}>
               Great Lakes
               <span className="block">Electrical</span>
-              <span className="block text-[clamp(1.7rem,7.5vw,4.2rem)] text-[#5C6B73]">Contracting, Inc.</span>
+              <span className="block text-[clamp(1.45rem,6vw,3.4rem)] text-[#5C6B73]">Contracting, Inc.</span>
             </h1>
-            <p className={`${serif.className} mt-6 max-w-xl text-2xl leading-snug text-[#243640] md:text-3xl`}>{preview.tagline}</p>
+            <p className={`font-display mt-6 max-w-xl text-2xl leading-snug text-[#243640] md:text-3xl`}>{preview.tagline}</p>
             <a
               href={tel}
               className="mt-8 inline-flex min-h-12 w-full items-center justify-center bg-[#083544] px-6 py-3.5 text-center text-sm font-semibold tracking-wide text-white sm:w-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0E6E8C]"
@@ -111,7 +106,7 @@ export function GreatLakesPreview({ preview }: { preview: BusinessPreview }) {
         <section className="border-t border-[#D5DEE3] bg-white">
           <div className="mx-auto grid max-w-6xl gap-12 px-5 py-14 sm:px-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:py-16">
             <div>
-              <h2 className={`${condensed.className} text-4xl leading-none font-medium tracking-[-0.02em] uppercase`}>
+              <h2 className={`font-display text-4xl leading-none font-medium tracking-[-0.02em] uppercase`}>
                 {preview.serviceArea[0]}
                 {preview.serviceArea[1] ? <span className="mt-2 block text-[#0E6E8C]">{preview.serviceArea[1]}</span> : null}
               </h2>
@@ -132,7 +127,7 @@ export function GreatLakesPreview({ preview }: { preview: BusinessPreview }) {
 
         <footer className="bg-[#083544] text-white">
           <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-            <a href={tel} className={`${condensed.className} block text-5xl leading-none font-medium tracking-tight sm:text-6xl`}>
+            <a href={tel} className={`font-display block text-5xl leading-none font-medium tracking-tight sm:text-6xl`}>
               {preview.phone}
             </a>
             <a href={`mailto:${preview.email}`} className="mt-4 inline-block text-sm text-white/80 underline-offset-4 hover:underline">

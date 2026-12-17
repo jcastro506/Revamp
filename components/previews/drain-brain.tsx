@@ -1,9 +1,5 @@
 import { PreviewCredit, SkipToContent, StickyCall } from "@/components/previews/chrome"
-import { literata, sourceSans } from "@/components/previews/fonts"
 import { previewPhones, toTelHref, type BusinessPreview } from "@/lib/previews"
-
-const display = literata
-const sans = sourceSans
 
 const GROUPS: { title: string; names: string[] }[] = [
   {
@@ -43,13 +39,13 @@ export function DrainBrainPreview({ preview }: { preview: BusinessPreview }) {
   const groups = serviceGroups(preview.services)
 
   return (
-    <div className={`${sans.className} min-h-dvh bg-[#F4F1EA] pb-24 text-[#1B241C] selection:bg-[#E4D3C4] md:pb-0`}>
+    <div className={`min-h-dvh bg-[#F4F1EA] pb-24 text-[#1B241C] selection:bg-[#E4D3C4] md:pb-0`}>
       <SkipToContent />
       <StickyCall preview={preview} background="#1A3328" foreground="#F4F1EA" accent="#C4A48A" />
 
       <header className="border-b border-[#1B241C]/15">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <a href="#content" className={`${display.className} text-lg tracking-[-0.03em]`}>
+          <a href="#content" className={`font-display text-lg tracking-[-0.03em]`}>
             {preview.businessName}
           </a>
           <a
@@ -76,11 +72,11 @@ export function DrainBrainPreview({ preview }: { preview: BusinessPreview }) {
             {preview.legalName ? (
               <p className="mt-1 text-[11px] tracking-[0.14em] text-[#4A564C] uppercase">{preview.legalName}</p>
             ) : null}
-            <h1 className={`${display.className} mt-4 max-w-3xl text-[clamp(3rem,8vw,6rem)] leading-[0.9] font-medium tracking-[-0.04em]`}>
+            <h1 className={`font-display mt-4 max-w-3xl text-[clamp(3rem,8vw,6rem)] leading-[0.9] font-medium tracking-[-0.04em]`}>
               The Drain
               <span className="block italic">Brain</span>
             </h1>
-            <p className={`${display.className} mt-5 max-w-xl text-xl leading-snug text-[#314237] italic md:text-2xl`}>{preview.tagline}</p>
+            <p className={`font-display mt-5 max-w-xl text-xl leading-snug text-[#314237] italic md:text-2xl`}>{preview.tagline}</p>
           </div>
         </section>
 
@@ -91,7 +87,7 @@ export function DrainBrainPreview({ preview }: { preview: BusinessPreview }) {
                 <div className="text-[11px] font-semibold tracking-[0.18em] text-[#7A4630] uppercase">{line.label}</div>
                 <a
                   href={toTelHref(line.phone)}
-                  className={`${display.className} mt-2 block text-2xl leading-none tracking-tight underline-offset-4 hover:underline ${index === 0 ? "text-[#1A3328]" : ""}`}
+                  className={`font-display mt-2 block text-2xl leading-none tracking-tight underline-offset-4 hover:underline ${index === 0 ? "text-[#1A3328]" : ""}`}
                 >
                   {line.phone}
                 </a>
@@ -108,7 +104,7 @@ export function DrainBrainPreview({ preview }: { preview: BusinessPreview }) {
 
         <section aria-labelledby="drain-services" className="border-t border-[#1B241C]/15 bg-[#E7F0EA]/50">
           <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 md:py-16">
-            <h2 id="drain-services" className={`${display.className} text-4xl tracking-[-0.03em]`}>
+            <h2 id="drain-services" className={`font-display text-4xl tracking-[-0.03em]`}>
               In the field
             </h2>
             <div className="mt-8 grid gap-10 md:grid-cols-3">
@@ -134,7 +130,7 @@ export function DrainBrainPreview({ preview }: { preview: BusinessPreview }) {
           </h2>
           <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 md:grid-cols-5">
             {preview.serviceArea.map((place, index) => (
-              <li key={place} className={`${display.className} border-t border-[#1B241C]/15 pt-2 text-lg leading-tight`}>
+              <li key={place} className={`font-display border-t border-[#1B241C]/15 pt-2 text-lg leading-tight`}>
                 <span className="mr-2 font-sans text-[10px] tracking-[0.14em] text-[#7A4630]">{String(index + 1).padStart(2, "0")}</span>
                 {place}
               </li>

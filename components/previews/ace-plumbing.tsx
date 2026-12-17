@@ -1,9 +1,5 @@
 import { PreviewCredit, SkipToContent, StickyCall } from "@/components/previews/chrome"
-import { fraunces, outfit } from "@/components/previews/fonts"
 import { previewPhones, toTelHref, type BusinessPreview } from "@/lib/previews"
-
-const display = fraunces
-const sans = outfit
 
 const ink = "#1C2433"
 const paper = "#F3EEE4"
@@ -14,13 +10,13 @@ export function AcePreview({ preview }: { preview: BusinessPreview }) {
   const phones = previewPhones(preview)
 
   return (
-    <div className={`${sans.className} min-h-dvh bg-[#F3EEE4] pb-24 text-[#1C2433] selection:bg-[#E7D3C4] md:pb-0`}>
+    <div className={`min-h-dvh bg-[#F3EEE4] pb-24 text-[#1C2433] selection:bg-[#E7D3C4] md:pb-0`}>
       <SkipToContent />
       <StickyCall preview={preview} background={ink} foreground={paper} accent={copper} />
 
       <header className="border-b border-[#1C2433]/15">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <a href="#content" className={`${display.className} text-lg tracking-[-0.03em]`}>
+          <a href="#content" className={`font-display text-lg tracking-[-0.03em]`}>
             {preview.businessName}
           </a>
           <a
@@ -49,12 +45,12 @@ export function AcePreview({ preview }: { preview: BusinessPreview }) {
               {preview.trade} · {preview.location}
             </p>
             <h1
-              className={`${display.className} mt-4 max-w-4xl text-[clamp(3.4rem,10vw,7rem)] leading-[0.88] font-medium tracking-[-0.045em]`}
+              className={`font-display mt-4 max-w-4xl text-[clamp(3.4rem,10vw,7rem)] leading-[0.88] font-medium tracking-[-0.045em]`}
             >
               Ace
               <span className="block italic font-normal">Plumbing</span>
             </h1>
-            <p className={`${display.className} mt-6 max-w-xl text-2xl leading-snug font-normal text-[#3E4A63] italic md:text-3xl`}>
+            <p className={`font-display mt-6 max-w-xl text-2xl leading-snug font-normal text-[#3E4A63] italic md:text-3xl`}>
               {preview.tagline}
             </p>
             <div className="mt-8 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center">
@@ -77,7 +73,7 @@ export function AcePreview({ preview }: { preview: BusinessPreview }) {
         <section aria-labelledby="ace-services" className="border-t border-[#1C2433]/15">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:py-20">
             <div>
-              <h2 id="ace-services" className={`${display.className} text-4xl leading-none font-medium tracking-[-0.04em] md:text-5xl`}>
+              <h2 id="ace-services" className={`font-display text-4xl leading-none font-medium tracking-[-0.04em] md:text-5xl`}>
                 The work
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-[#3E4A63]">{preview.location}</p>
@@ -85,7 +81,7 @@ export function AcePreview({ preview }: { preview: BusinessPreview }) {
             <ol className="border-t border-[#1C2433]/15">
               {preview.services.map((service, index) => (
                 <li key={service} className="grid grid-cols-[3.25rem_1fr] items-baseline gap-3 border-b border-[#1C2433]/15 py-4">
-                  <span className={`${display.className} text-xl text-[#8C4E2A]`}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={`font-display text-xl text-[#8C4E2A]`}>{String(index + 1).padStart(2, "0")}</span>
                   <span className="text-lg leading-snug tracking-[-0.02em]">{service}</span>
                 </li>
               ))}
@@ -107,7 +103,7 @@ export function AcePreview({ preview }: { preview: BusinessPreview }) {
           <h2 id="ace-area" className="text-[11px] font-semibold tracking-[0.22em] text-[#8C4E2A] uppercase">
             Service area
           </h2>
-          <p className={`${display.className} mt-4 text-2xl leading-snug tracking-[-0.03em] text-balance md:text-4xl`}>
+          <p className={`font-display mt-4 text-2xl leading-snug tracking-[-0.03em] text-balance md:text-4xl`}>
             {preview.serviceArea.join(" · ")}
           </p>
           {preview.establishedNote ? (
@@ -119,7 +115,7 @@ export function AcePreview({ preview }: { preview: BusinessPreview }) {
 
         <section className="bg-[#1C2433] text-[#F3EEE4]">
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-20">
-            <h2 className={`${display.className} max-w-xl text-4xl leading-tight font-medium tracking-[-0.04em] md:text-6xl`}>
+            <h2 className={`font-display max-w-xl text-4xl leading-tight font-medium tracking-[-0.04em] md:text-6xl`}>
               {preview.primaryCta}
             </h2>
             <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:gap-16">
