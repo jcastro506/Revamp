@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { HomePage } from "@/components/home-page";
 import { pageOpenGraph, SITE_NAME } from "@/lib/site";
 
-const title = `${SITE_NAME} | Website Redesigns for Local Businesses`;
+const title = `${SITE_NAME} | Website redesigns for local businesses`;
 const description =
-  "We redesign outdated local business websites — or build new ones from scratch — so you look as good online as you are in person. Get a free redesign preview.";
+  "Modern website redesigns for local businesses, capped at $500. Ryvia builds a custom homepage preview before you pay anything.";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },

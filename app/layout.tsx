@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Geist, Geist_Mono, Syne } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { getSiteUrl, pageOpenGraph, SITE_NAME } from "@/lib/site";
 import "./globals.css";
 
@@ -14,15 +14,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const syne = Syne({
+const display = Instrument_Serif({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
-const title = `${SITE_NAME} | Website Redesigns for Local Businesses`;
+const title = `${SITE_NAME} | Website redesigns for local businesses`;
 const description =
-  "We redesign outdated local business websites — or build new ones from scratch — so you look as good online as you are in person. Get a free redesign preview.";
+  "Modern website redesigns for local businesses, capped at $500. Ryvia builds a custom homepage preview before you pay anything.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -35,14 +36,12 @@ export const metadata: Metadata = {
   authors: [{ name: SITE_NAME }],
   openGraph: pageOpenGraph({
     title,
-    description:
-      "We redesign outdated local business websites — or build new ones from scratch. See the before-and-after and get a free redesign preview.",
+    description,
   }),
   twitter: {
     card: "summary_large_image",
     title,
-    description:
-      "We redesign outdated local business websites — or build new ones from scratch. See the before-and-after and get a free redesign preview.",
+    description,
   },
   robots: {
     index: true,
@@ -58,7 +57,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${syne.variable} antialiased bg-background text-foreground`}
+        className={`${geistSans.variable} ${geistMono.variable} ${display.variable} antialiased bg-background text-foreground`}
       >
         {children}
         <Analytics />

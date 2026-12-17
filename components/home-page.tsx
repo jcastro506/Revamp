@@ -1,403 +1,290 @@
-"use client";
+import Link from "next/link"
+import { ConceptCompare } from "@/components/concept-compare"
+import { SiteFooter } from "@/components/site-footer"
+import { SiteHeader } from "@/components/site-header"
+import { getPreview } from "@/lib/previews"
+import { getShowcaseHeading, showcaseEntries } from "@/lib/showcase"
 
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import {
-  ArrowRight,
-  ChevronDown,
-  ChevronUp,
-  CheckCircle,
-  Smartphone,
-  Search,
-  MousePointerClick,
-  PenTool,
-  Hammer,
-  Rocket,
-  Gauge,
-  Star,
-} from "lucide-react";
-import Link from "next/link";
-import dynamic from "next/dynamic";
-import { useState } from "react";
-import { RedesignShowcase } from "@/components/redesign-showcase";
-import { getShowcaseHeading } from "@/lib/showcase";
-import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, SITE_NAME } from "@/lib/site";
-
-const Hero3D = dynamic(() => import("@/components/hero-3d"), { ssr: false });
-
-function FadeIn({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.8, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+const GAP = {
+  costs: [
+    {
+      title: "Unreadable on a phone",
+      body: "The page was built for a desktop in 2010. The number they need is a pinch and a zoom away, so they go back to the map.",
+    },
+    {
+      title: "The phone number is buried",
+      body: "If they cannot tap to call in one move, they call the next name. The job goes to whoever was easier to reach.",
+    },
+    {
+      title: "A template that could be anyone",
+      body: "Stock layout, stock phrasing, nothing that says this crew is the one to trust with the house.",
+    },
+  ],
+  builds: [
+    {
+      title: "Tap to call, first",
+      body: "The number is a button, sized for a thumb, on the first screen and the last.",
+    },
+    {
+      title: "Fast, on purpose",
+      body: "Next.js pages that load cleanly on a job-site connection, not a theme stacked with plugins.",
+    },
+    {
+      title: "A clear order of trust",
+      body: "Who you are, where you work, what you do, and how to reach you. Nothing else in the way.",
+    },
+  ],
 }
 
-function Accordion({ question, answer }: { question: string; answer: string }) {
-  const [isOpen, setIsOpen] = useState(false);
+const STEPS = [
+  {
+    n: "01",
+    title: "Send the site you have",
+    body: "The form takes about 30 seconds. A link is enough. If you do not have a site yet, say so.",
+    time: "30 seconds",
+  },
+  {
+    n: "02",
+    title: "Review your homepage",
+    body: "We design a custom preview of your homepage and send it to you. You do not pay to see it.",
+    time: "Before you pay",
+  },
+  {
+    n: "03",
+    title: "Approve, and we launch",
+    body: "If you want it, we build the site and put it live. The price is capped at $500. No agency retainer.",
+    time: "One to three weeks",
+  },
+]
 
-  return (
-    <div className="border-b border-white/10 last:border-0">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full py-6 flex items-center justify-between text-left hover:text-gray-300 transition-colors"
-      >
-        <span className="text-lg font-bold">{question}</span>
-        {isOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
-      </button>
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden"
-          >
-            <p className="pb-6 text-gray-400 leading-relaxed">{answer}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
+const INCLUDED = [
+  "Full mobile-first redesign",
+  "Tap-to-call and lead capture",
+  "Speed and SEO essentials",
+  "Domain and launch setup",
+]
+
+const FAQS = [
+  {
+    q: "Why is it capped at $500?",
+    a: "The work is a focused local-business site, not a six-month brand program. You get a ceiling before we start. The quote will not go above $500.",
+  },
+  {
+    q: "Do I keep my domain?",
+    a: "Yes. We launch on the domain you already own, and your email stays where it is. We do not take the name with us.",
+  },
+  {
+    q: "What if I do not like the free preview?",
+    a: "You keep the preview, and you owe nothing. It is the decision. If it is not right, we stop there.",
+  },
+  {
+    q: "How fast is launch?",
+    a: "After you approve the preview, most sites go live in one to three weeks. You hear from us at each step. The work does not disappear into a queue.",
+  },
+  {
+    q: "Can you handle edits later?",
+    a: "Yes. Small updates after launch are straightforward, and we tell you the cost before we do them. There is no retainer unless you ask for ongoing care.",
+  },
+]
 
 export function HomePage() {
-  const { scrollYProgress } = useScroll();
-  const opacity = useTransform(scrollYProgress, [0, 0.15], [1, 0]);
-
   return (
-    <main className="min-h-screen bg-white text-black selection:bg-black/10 font-sans">
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-6 md:px-12 backdrop-blur-md border-b border-black/5 bg-white/70">
-        <div className="text-xl font-bold tracking-tighter font-display">{SITE_NAME}</div>
-        <Link
-          href="/audit"
-          className="px-5 py-2 text-sm font-medium transition-colors bg-black text-white hover:bg-gray-800 rounded-full"
-        >
-          Get a Free Redesign Preview →
-        </Link>
-      </nav>
-
-      {/* 1. Hero Section — WHITE */}
-      <section className="relative z-10 flex min-h-[92vh] flex-col justify-center overflow-hidden px-6 pt-32 pb-20 md:px-12 md:pt-36 bg-white text-black">
-        {/* 3D animated background */}
-        <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
-          <Hero3D />
-          {/* Fade the 3D into the page edges so text stays legible */}
-          <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-transparent to-white" />
-        </div>
-
-        <motion.div style={{ opacity }} className="relative z-10 max-w-4xl mx-auto text-center">
-          <FadeIn>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter font-display mb-6 md:mb-8 leading-[1.08] md:leading-[1.05] text-balance">
-              Your business deserves a website that actually <span className="text-gray-500 italic">wins customers.</span>
+    <div className="bg-[#FAFAF9] text-[#0A0A0B]">
+      <SiteHeader />
+      <main>
+        <section className="mx-auto grid max-w-6xl items-end gap-12 px-5 pt-14 pb-16 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:gap-14 md:pt-20 md:pb-24">
+          <div>
+            <p className="text-[11px] font-medium tracking-[0.18em] text-[#1E3A8A] uppercase">
+              Website studio for local businesses
+            </p>
+            <h1 className="mt-5 font-display text-[2.6rem] leading-[1.05] font-normal tracking-[-0.03em] text-balance sm:text-5xl lg:text-[3.4rem]">
+              Your business earned a great reputation.{" "}
+              <span className="italic text-[#3F3F3C]">Your website should look like it.</span>
             </h1>
-          </FadeIn>
-
-          <FadeIn delay={0.2}>
-            <p className="max-w-2xl mx-auto text-lg sm:text-xl text-gray-600 md:text-2xl leading-relaxed mb-8 md:mb-10 text-pretty">
-              We redesign outdated local business websites — or build you a brand-new one from scratch — so you look as good online as you are in person.
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#3F3F3C]">
+              Modern website redesigns for local businesses, capped at $500. We build a custom homepage preview before you pay anything.
             </p>
-          </FadeIn>
-
-          <FadeIn delay={0.4} className="flex flex-col items-center gap-4">
-            <Link
-              href="/audit"
-              className="w-full sm:w-auto px-8 py-4 text-base sm:text-lg font-bold bg-black text-white hover:bg-gray-800 rounded-full transition-all hover:scale-105 shadow-[0_0_40px_-10px_rgba(0,0,0,0.4)] flex items-center justify-center gap-2"
-            >
-              Get My Free Redesign Preview <ArrowRight className="w-5 h-5" />
-            </Link>
-            <p className="text-sm text-gray-500">Takes 2 minutes. No sales pitch.</p>
-          </FadeIn>
-        </motion.div>
-      </section>
-
-      {/* 2. THE SIGNATURE: Before / After Showcase — BLACK */}
-      <section className="relative z-10 px-6 py-20 md:py-32 md:px-12 border-t border-white/10 bg-black text-white">
-        <FadeIn className="mb-10 md:mb-12 text-center">
-          <div className="text-sm font-bold tracking-widest text-gray-400 uppercase mb-4">Before &amp; After</div>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tighter font-display max-w-2xl mx-auto text-balance">
-            {getShowcaseHeading()}
-          </h2>
-        </FadeIn>
-        <FadeIn delay={0.15}>
-          <RedesignShowcase />
-        </FadeIn>
-      </section>
-
-      {/* 3. The Problem — WHITE */}
-      <section className="relative z-10 py-20 md:py-32 border-t border-gray-200 px-6 md:px-12 bg-white text-black">
-        <div className="max-w-6xl mx-auto">
-          <FadeIn>
-            <div className="text-sm font-bold tracking-widest text-gray-500 uppercase mb-4">The Problem</div>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tighter font-display mb-16 max-w-3xl text-balance">
-              An outdated website quietly sends your customers to your competitors.
-            </h2>
-          </FadeIn>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              { icon: <Smartphone className="w-6 h-6" />, number: "75%", title: "Judge You By Your Site", desc: "Three out of four people admit they judge a business's credibility based on its website design. A dated site makes even a great business look unreliable." },
-              { icon: <Gauge className="w-6 h-6" />, number: "53%", title: "Leave If It's Slow", desc: "Over half of mobile visitors abandon a site that takes more than 3 seconds to load. Old sites are slow, clunky, and broken on phones." },
-              { icon: <Search className="w-6 h-6" />, number: "#1", title: "Invisible on Google", desc: "If your site isn't fast, mobile-friendly, and modern, Google buries it. Your competitors show up first — and get the call you should have gotten." },
-            ].map((card, i) => (
-              <FadeIn key={i} delay={i * 0.1} className="p-8 bg-gray-50 rounded-2xl border border-gray-100">
-                <div className="w-12 h-12 mb-6 bg-black text-white rounded-lg flex items-center justify-center">{card.icon}</div>
-                <div className="text-5xl font-display font-bold text-black mb-4">{card.number}</div>
-                <h3 className="text-xl font-bold mb-3">{card.title}</h3>
-                <p className="text-gray-600 leading-relaxed">{card.desc}</p>
-              </FadeIn>
-            ))}
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link
+                href="/audit"
+                className="inline-flex items-center justify-center rounded-full bg-[#0A0A0B] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#1E3A8A]"
+              >
+                Get your free preview
+              </Link>
+              <a
+                href="#work"
+                className="inline-flex items-center justify-center rounded-full border border-[#E5E5E3] bg-white px-6 py-3.5 text-sm font-medium text-[#0A0A0B] hover:border-[#0A0A0B]"
+              >
+                See live previews
+              </a>
+            </div>
           </div>
-        </div>
-      </section>
+          <ConceptCompare />
+        </section>
 
-      {/* 4. What We Do — two paths — BLACK */}
-      <section className="relative z-10 py-20 md:py-32 px-6 md:px-12 border-t border-white/10 bg-black text-white">
-        <div className="max-w-6xl mx-auto">
-          <FadeIn>
-            <div className="text-sm font-bold tracking-widest text-gray-400 uppercase mb-4">What We Do</div>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tighter font-display mb-6 max-w-2xl text-balance">
-              Two ways we get you a website you&apos;re proud of.
+        <section className="border-t border-[#E5E5E3]">
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 md:py-28">
+            <p className="text-[11px] font-medium tracking-[0.18em] text-[#8A8A86] uppercase">The gap</p>
+            <h2 className="mt-4 max-w-3xl font-display text-4xl leading-[1.1] font-normal tracking-[-0.03em] text-balance sm:text-5xl">
+              A dated site does not just look old. It sends the call somewhere else.
             </h2>
-            <p className="text-xl text-gray-300 max-w-2xl mb-16 leading-relaxed">
-              Whether you have a tired old site or nothing at all, we meet you where you are.
-            </p>
-          </FadeIn>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {[
-              {
-                icon: <PenTool className="w-6 h-6" />,
-                tag: "Redesign",
-                title: "Rework the site you already have",
-                desc: "We keep what's working, fix what isn't, and rebuild it into a modern, fast, mobile-first site — without losing your Google ranking or your existing content.",
-                points: ["Modern, on-brand redesign", "Mobile-first and lightning fast", "Keep your domain, emails & SEO", "Clear calls-to-action that convert"],
-              },
-              {
-                icon: <Hammer className="w-6 h-6" />,
-                tag: "Build From Scratch",
-                title: "Start fresh with a site built to win",
-                desc: "No website yet? We build you a complete online presence from the ground up — designed to book calls, take reservations, and make your business look established from day one.",
-                points: ["Custom design, no cookie-cutter templates", "Copywriting & professional imagery", "Booking, forms & maps built in", "Set up to grow with your business"],
-              },
-            ].map((card, i) => (
-              <FadeIn key={i} delay={i * 0.15}>
-                <div className="h-full p-8 md:p-10 rounded-3xl bg-white/5 border border-white/10 flex flex-col">
-                  <div className="w-12 h-12 mb-6 bg-white text-black rounded-lg flex items-center justify-center">{card.icon}</div>
-                  <span className="inline-block w-fit px-3 py-1 mb-4 bg-white/10 rounded-full text-xs font-bold tracking-wider uppercase">{card.tag}</span>
-                  <h3 className="text-2xl md:text-3xl font-bold mb-4 font-display tracking-tight">{card.title}</h3>
-                  <p className="text-gray-300 mb-8 leading-relaxed">{card.desc}</p>
-                  <ul className="space-y-3 mt-auto">
-                    {card.points.map((p, j) => (
-                      <li key={j} className="flex items-center gap-3 text-gray-200">
-                        <CheckCircle className="w-5 h-5 flex-shrink-0 text-green-400" />
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </FadeIn>
-            ))}
+            <div className="mt-12 grid border border-[#E5E5E3] bg-[#E5E5E3] md:grid-cols-2 md:gap-px">
+              <article className="bg-[#FAFAF9] p-7 sm:p-10">
+                <h3 className="font-sans text-sm font-medium tracking-[-0.02em]">What costs you the call</h3>
+                <ul className="mt-8 space-y-8">
+                  {GAP.costs.map((item, index) => (
+                    <li key={item.title}>
+                      <div className="font-display text-2xl text-[#8A8A86]">{String(index + 1).padStart(2, "0")}</div>
+                      <h4 className="mt-2 font-sans text-lg font-medium tracking-[-0.02em]">{item.title}</h4>
+                      <p className="mt-2 max-w-md text-sm leading-relaxed text-[#5C5C59]">{item.body}</p>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+              <article className="bg-white p-7 sm:p-10">
+                <h3 className="font-sans text-sm font-medium tracking-[-0.02em] text-[#1E3A8A]">What Ryvia builds</h3>
+                <ul className="mt-8 space-y-8">
+                  {GAP.builds.map((item, index) => (
+                    <li key={item.title}>
+                      <div className="font-display text-2xl text-[#1E3A8A]">{String(index + 1).padStart(2, "0")}</div>
+                      <h4 className="mt-2 font-sans text-lg font-medium tracking-[-0.02em]">{item.title}</h4>
+                      <p className="mt-2 max-w-md text-sm leading-relaxed text-[#5C5C59]">{item.body}</p>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 5. How It Works — WHITE */}
-      <section className="relative z-10 py-20 md:py-32 border-t border-gray-200 px-6 md:px-12 bg-white text-black">
-        <div className="max-w-6xl mx-auto">
-          <FadeIn>
-            <div className="text-sm font-bold tracking-widest text-gray-500 uppercase mb-4">How It Works</div>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tighter font-display mb-14 md:mb-20 max-w-2xl text-balance">
-              Three steps. No jargon. No 47-page proposals.
+        <section id="work" className="scroll-mt-28 border-t border-[#E5E5E3]">
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 md:py-28">
+            <p className="text-[11px] font-medium tracking-[0.18em] text-[#8A8A86] uppercase">Work</p>
+            <h2 className="mt-4 max-w-2xl font-display text-4xl leading-[1.1] font-normal tracking-[-0.03em] sm:text-5xl">
+              Open a homepage.
             </h2>
-          </FadeIn>
-
-          <div className="grid md:grid-cols-3 gap-12 text-center">
-            {[
-              { icon: <MousePointerClick className="w-7 h-7" />, step: "1", title: "Get Your Free Preview", desc: "Tell us about your business in a quick form. We'll mock up a fresh redesign of your homepage — completely free — so you can see the potential before spending a dime.", time: "2 MINUTES" },
-              { icon: <PenTool className="w-7 h-7" />, step: "2", title: "We Design & Build", desc: "Love the direction? We design and build out your full site — every page, on every device — with your feedback at each step. No surprises, no tech headaches.", time: "1–3 WEEKS" },
-              { icon: <Rocket className="w-7 h-7" />, step: "3", title: "We Launch It For You", desc: "We handle the domain, hosting, and go-live so nothing breaks. Your new site goes up, and you start looking like the best option in your area.", time: "LAUNCH DAY" },
-            ].map((item, i) => (
-              <FadeIn key={i} delay={i * 0.2} className="relative">
-                <div className="w-20 h-20 mx-auto bg-black rounded-full flex items-center justify-center mb-6 text-white">
-                  {item.icon}
-                </div>
-                <div className="text-sm font-display font-bold text-gray-500 mb-2">STEP {item.step}</div>
-                <h3 className="text-2xl font-bold mb-4">{item.title}</h3>
-                <p className="text-gray-600 mb-6 leading-relaxed">{item.desc}</p>
-                <span className="inline-block px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs font-bold tracking-wider">{item.time}</span>
-              </FadeIn>
-            ))}
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#5C5C59]">{getShowcaseHeading()}</p>
+            <ul className="mt-12 grid gap-px border border-[#E5E5E3] bg-[#E5E5E3] sm:grid-cols-2">
+              {showcaseEntries.map((entry) => {
+                const preview = getPreview(entry.slug)
+                return (
+                  <li key={entry.id} className="bg-[#FAFAF9]">
+                    <Link href={`/preview/${entry.slug}`} className="group flex h-full flex-col p-7 transition-colors hover:bg-white sm:p-8">
+                      <p className="text-[11px] font-medium tracking-[0.16em] text-[#8A8A86] uppercase">
+                        {entry.trade} · {entry.location}
+                      </p>
+                      <h3 className="mt-6 font-display text-3xl leading-tight font-normal tracking-[-0.03em] text-balance">
+                        {entry.name}
+                      </h3>
+                      {preview ? (
+                        <p className="mt-3 max-w-md text-sm leading-relaxed text-[#5C5C59]">{preview.tagline}</p>
+                      ) : null}
+                      {entry.kind === "concept" ? (
+                        <p className="mt-4 text-[11px] font-medium tracking-[0.14em] text-[#8A8A86] uppercase">
+                          Sample Redesign Concept
+                        </p>
+                      ) : entry.result ? (
+                        <p className="mt-4 text-sm text-[#1E3A8A]">{entry.result}</p>
+                      ) : null}
+                      <span className="mt-auto pt-8 text-sm font-medium text-[#0A0A0B] underline-offset-4 group-hover:underline">
+                        Open preview
+                      </span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 6. Proof / Stats — BLACK */}
-      <section className="relative z-10 py-20 md:py-32 border-t border-white/10 px-6 md:px-12 bg-black text-white">
-        <div className="max-w-6xl mx-auto">
-          <FadeIn className="text-center mb-14 md:mb-20">
-            <div className="text-sm font-bold tracking-widest text-gray-400 uppercase mb-4">The Difference A Redesign Makes</div>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tighter font-display max-w-2xl mx-auto text-balance">
-              A modern site isn&apos;t a vanity project. It&apos;s your hardest-working salesperson.
+        <section id="process" className="scroll-mt-28 border-t border-[#E5E5E3]">
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 md:py-28">
+            <p className="text-[11px] font-medium tracking-[0.18em] text-[#8A8A86] uppercase">Process</p>
+            <h2 className="mt-4 max-w-2xl font-display text-4xl leading-[1.1] font-normal tracking-[-0.03em] sm:text-5xl">
+              Three steps. No proposal deck.
             </h2>
-          </FadeIn>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-12 md:gap-12 text-center">
-            {[
-              { number: "2×", label: "More phone calls and form submissions after a redesign" },
-              { number: "3 sec", label: "The load time we design every site to beat" },
-              { number: "100%", label: "Mobile-responsive on every screen size" },
-              { number: "0", label: "Technical work required from you" },
-            ].map((stat, i) => (
-              <FadeIn key={i} delay={i * 0.1}>
-                <div className="text-5xl md:text-6xl font-display font-bold text-white mb-4">{stat.number}</div>
-                <p className="text-gray-300 text-sm md:text-base leading-relaxed max-w-[160px] mx-auto">{stat.label}</p>
-              </FadeIn>
-            ))}
+            <ol className="mt-12 grid gap-10 md:grid-cols-3">
+              {STEPS.map((step) => (
+                <li key={step.n} className="border-t border-[#0A0A0B] pt-6">
+                  <div className="font-display text-4xl font-normal tracking-[-0.03em]">{step.n}</div>
+                  <h3 className="mt-4 font-sans text-xl font-medium tracking-[-0.03em]">{step.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#5C5C59]">{step.body}</p>
+                  <p className="mt-5 text-[11px] font-medium tracking-[0.16em] text-[#1E3A8A] uppercase">{step.time}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 7. Founding Clients / Pricing — WHITE */}
-      <section className="relative z-10 py-20 md:py-32 border-t border-gray-200 px-6 md:px-12 bg-white text-black">
-        <div className="max-w-5xl mx-auto">
-          <FadeIn>
-            <div className="text-sm font-bold tracking-widest text-gray-500 uppercase mb-4">Simple, Honest Pricing</div>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tighter font-display mb-8 max-w-3xl text-balance">
-              Custom pricing for what you need — and you&apos;ll never pay more than $500.
-            </h2>
-          </FadeIn>
-
-          <FadeIn delay={0.1}>
-            <p className="text-xl text-gray-600 max-w-3xl leading-relaxed mb-16">
-              No agency games, no surprise invoices. Every project is quoted to exactly what your business needs — a quick refresh or a full custom build — with one promise up front: whatever we agree on, the price is capped at $500. That&apos;s the most you&apos;ll ever pay.
-            </p>
-          </FadeIn>
-
-          <FadeIn delay={0.2} className="mb-12">
-            <div className="rounded-3xl bg-black text-white p-10 md:p-14 text-center">
-              <div className="text-sm font-bold tracking-widest text-gray-400 uppercase mb-4">Your Price Is Capped At</div>
-              <div className="text-7xl md:text-8xl font-display font-bold tracking-tighter mb-4">$500</div>
-              <p className="text-lg text-gray-300 max-w-xl mx-auto">
-                One-time, all-in. Most projects come in below this — you get a custom quote before anything starts, and it will never go higher than $500.
+        <section id="pricing" className="scroll-mt-28 border-t border-[#E5E5E3] bg-white">
+          <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:py-28">
+            <div>
+              <p className="text-[11px] font-medium tracking-[0.18em] text-[#8A8A86] uppercase">Pricing</p>
+              <h2 className="mt-4 font-display text-4xl leading-[1.05] font-normal tracking-[-0.03em] sm:text-5xl">
+                One number. It does not move.
+              </h2>
+              <p className="mt-8 font-display text-7xl leading-none font-normal tracking-[-0.04em] sm:text-8xl">$500</p>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#5C5C59]">
+                A flat cap for the redesign. One time. You see the homepage before you agree to it.
               </p>
             </div>
-          </FadeIn>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              { title: "Priced To What You Need", desc: "Whether it's a light refresh or a brand-new site from scratch, we quote it to your actual needs — never a bloated agency package you'll only half-use.", highlight: "Custom, not cookie-cutter" },
-              { title: "A Real Person, Not A Queue", desc: "You work directly with the person designing and building your site. No account managers, no ticket numbers, no being passed around.", highlight: "Direct access, always" },
-              { title: "You Only Pay If You Love It", desc: "Your redesign preview is free. You see the new look before you commit to anything. If it doesn't wow you, you walk away owing nothing.", highlight: "See it before you buy it" },
-            ].map((card, i) => (
-              <FadeIn key={i} delay={i * 0.15}>
-                <div className="p-8 rounded-2xl bg-gray-50 border border-gray-200 h-full flex flex-col">
-                  <h3 className="text-xl font-bold mb-3">{card.title}</h3>
-                  <p className="text-gray-600 leading-relaxed mb-6 flex-1">{card.desc}</p>
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black text-sm font-medium text-white w-fit">
-                    <CheckCircle className="w-4 h-4" />
-                    {card.highlight}
-                  </div>
-                </div>
-              </FadeIn>
-            ))}
+            <div>
+              <p className="text-sm font-medium">Included</p>
+              <ul className="mt-4 border-t border-[#E5E5E3]">
+                {INCLUDED.map((item) => (
+                  <li key={item} className="border-b border-[#E5E5E3] py-4 text-base tracking-[-0.02em]">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 border border-[#E5E5E3] bg-[#FAFAF9] p-6">
+                <p className="text-sm font-medium">Optional care</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#5C5C59]">
+                  Simple updates after launch, scoped when you need them. Not a monthly retainer.
+                </p>
+              </div>
+            </div>
           </div>
+        </section>
 
-          <FadeIn delay={0.5} className="mt-16 text-center">
-            <Link
-              href="/audit"
-              className="inline-flex items-center gap-2 px-8 py-4 text-lg font-bold bg-black text-white hover:bg-gray-800 rounded-full transition-all hover:scale-105"
-            >
-              Get My Free Redesign Preview <ArrowRight className="w-5 h-5" />
-            </Link>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* 8. FAQ — BLACK */}
-      <section className="relative z-10 py-20 md:py-32 px-6 md:px-12 border-t border-white/10 bg-black text-white">
-        <div className="max-w-3xl mx-auto">
-          <FadeIn>
-            <div className="text-sm font-bold tracking-widest text-gray-400 uppercase mb-4">Common Questions</div>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tighter font-display mb-12">Straight answers.</h2>
-          </FadeIn>
-
-          <div className="space-y-2">
-            {[
-              { q: "Is the redesign preview really free?", a: "Yes. You fill out a quick form and we design a fresh concept for your homepage at no cost. You see exactly what your business could look like before you spend anything. If you love it, we build the rest. If not, no hard feelings — the preview is yours to keep." },
-              { q: "Will I lose my Google ranking or existing content?", a: "No. When we redesign an existing site, we carry over your content, keep your domain, and follow SEO best practices so you keep (and usually improve) your ranking. We never make you start from zero unless you want a totally fresh brand." },
-              { q: "I don't have a website at all. Can you still help?", a: "Absolutely — that's a big part of what we do. We build complete websites from scratch, including the design, copywriting, images, booking forms, and Google Maps. You'll go from having nothing to looking like the most established business in your area." },
-              { q: "Do I need to be technical or manage anything?", a: "Not at all. You fill out a 2-minute form and we handle everything else — design, build, domain, hosting, and launch. If you can send a text message, you can work with us. Nothing to install, nothing to maintain." },
-              { q: "How much does it cost?", a: "Pricing is custom to what your business actually needs — but with a hard cap: you'll never pay more than $500, one-time and all-in. Most projects land below that. You'll always get a clear quote before anything starts, and it will never go higher than the $500 ceiling." },
-              { q: "How long does it take?", a: "Most redesigns go live in 1–3 weeks depending on how many pages you need. We move fast, keep you updated at every step, and never disappear mid-project." },
-            ].map((faq, i) => (
-              <FadeIn key={i} delay={i * 0.05}>
-                <Accordion question={faq.q} answer={faq.a} />
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 9. Final CTA — WHITE */}
-      <section id="audit" className="relative z-10 py-24 md:py-40 px-6 md:px-12 bg-white text-black text-center border-t border-gray-200">
-        <div className="max-w-4xl mx-auto">
-          <FadeIn>
-            <div className="flex justify-center gap-1 mb-8">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-5 h-5 fill-black text-black" />
+        <section id="faq" className="scroll-mt-28 border-t border-[#E5E5E3]">
+          <div className="mx-auto max-w-3xl px-5 py-20 sm:px-6 md:py-28">
+            <p className="text-[11px] font-medium tracking-[0.18em] text-[#8A8A86] uppercase">FAQ</p>
+            <h2 className="mt-4 font-display text-4xl font-normal tracking-[-0.03em] sm:text-5xl">Practical answers.</h2>
+            <div className="mt-10 border-b border-[#E5E5E3]">
+              {FAQS.map((item) => (
+                <details key={item.q} className="group border-t border-[#E5E5E3]">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-base font-medium tracking-[-0.02em] [&::-webkit-details-marker]:hidden">
+                    {item.q}
+                    <span className="font-display text-2xl leading-none font-normal text-[#8A8A86] transition-transform group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <p className="max-w-2xl pb-6 text-sm leading-relaxed text-[#5C5C59]">{item.a}</p>
+                </details>
               ))}
             </div>
-            <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tighter font-display mb-8 leading-tight text-balance">
-              Your competitors already look better online.
+          </div>
+        </section>
+
+        <section className="bg-[#0A0A0B] text-white">
+          <div className="mx-auto max-w-6xl px-5 py-24 sm:px-6 md:py-32">
+            <h2 className="max-w-3xl font-display text-4xl leading-[1.08] font-normal tracking-[-0.03em] text-balance sm:text-6xl">
+              Send the site you have. We will show you the one you should have.
             </h2>
-            <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
-              Let&apos;s fix that. Get a free redesign preview of your homepage — it takes 2 minutes, costs nothing, and shows you exactly what your business could look like.
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70">
+              Free custom homepage preview. No card. No follow-up sequence.
             </p>
             <Link
               href="/audit"
-              className="inline-flex items-center gap-2 px-10 py-5 text-xl font-bold bg-black text-white hover:bg-gray-800 rounded-full transition-all hover:scale-105 shadow-[0_0_40px_-10px_rgba(0,0,0,0.3)]"
+              className="mt-10 inline-flex rounded-full bg-white px-6 py-3.5 text-sm font-medium text-[#0A0A0B] transition-colors hover:bg-[#E7E5E4]"
             >
-              Get My Free Redesign Preview <ArrowRight className="w-5 h-5" />
+              Get your free preview
             </Link>
-            <p className="mt-6 text-sm text-gray-500 font-medium">No credit card. No commitment. Just clarity.</p>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="py-16 border-t border-white/10 px-6 md:px-12 bg-black text-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-12">
-            <div>
-              <div className="text-lg font-bold tracking-tighter font-display mb-3">{SITE_NAME}</div>
-              <p className="text-sm text-gray-400 max-w-xs">Website redesigns and new builds for local businesses that want to look as good online as they are in person.</p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-8">
-              <div>
-                <div className="text-xs font-bold tracking-widest text-gray-400 uppercase mb-3">Contact</div>
-                <div className="space-y-2">
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="block text-sm text-gray-400 hover:text-white transition-colors">{CONTACT_EMAIL}</a>
-                  <a href={CONTACT_PHONE_HREF} className="block text-sm text-gray-400 hover:text-white transition-colors">{CONTACT_PHONE_DISPLAY}</a>
-                </div>
-              </div>
-              <div>
-                <div className="text-xs font-bold tracking-widest text-gray-400 uppercase mb-3">Legal</div>
-                <Link href="/privacy" className="block text-sm text-gray-400 hover:text-white transition-colors">Privacy Policy</Link>
-              </div>
-            </div>
           </div>
-          <div className="pt-8 border-t border-white/5 text-center">
-            <span className="text-sm text-gray-400">&copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved.</span>
-          </div>
-        </div>
-      </footer>
-    </main>
-  );
+        </section>
+      </main>
+      <SiteFooter />
+    </div>
+  )
 }

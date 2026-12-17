@@ -1,176 +1,206 @@
-export type PreviewNiche = "home-services" | "restaurant" | "dental" | "general"
-
-export type PreviewService = {
-  title: string
-  description: string
-}
-
-export type PreviewHighlight = {
-  quote: string
-  name: string
-  detail: string
-}
-
-export type PreviewContact = {
-  phone: string
-  email: string
-  address: string
-  hours: string
-}
-
 export type BusinessPreview = {
   slug: string
   businessName: string
-  niche: PreviewNiche
-  city: string
-  area: string
+  trade: string
+  location: string
   tagline: string
-  description: string
-  services: PreviewService[]
-  highlights: PreviewHighlight[]
-  contact: PreviewContact
-  /** Dark or mid hex used for buttons and highlights, e.g. "#0c4a6e". */
-  accent: string
-  trustPoints: string[]
-}
-
-export type NicheCopy = {
-  label: string
-  navCta: string
+  phone: string
+  emergencyPhone?: string
+  email: string
+  address?: string
+  services: string[]
+  serviceArea: string[]
+  /** Verified points only. The preview template renders these and nothing else as trust copy. */
+  differentiators: string[]
   primaryCta: string
-  secondaryCta: string
-  servicesEyebrow: string
-  servicesTitle: string
-  highlightsEyebrow: string
-  highlightsTitle: string
-  contactEyebrow: string
-  contactTitle: string
-  callout: string
-}
-
-const nicheCopy: Record<PreviewNiche, NicheCopy> = {
-  "home-services": {
-    label: "Home services",
-    navCta: "Call now",
-    primaryCta: "Request service",
-    secondaryCta: "See services",
-    servicesEyebrow: "Services",
-    servicesTitle: "The jobs we show up for",
-    highlightsEyebrow: "Reviews",
-    highlightsTitle: "Neighbors who called us",
-    contactEyebrow: "Service area",
-    contactTitle: "Need someone today?",
-    callout: "Most repairs are scheduled the same day you call.",
-  },
-  restaurant: {
-    label: "Restaurant",
-    navCta: "Reserve",
-    primaryCta: "Reserve a table",
-    secondaryCta: "See the menu",
-    servicesEyebrow: "The menu",
-    servicesTitle: "What people come back for",
-    highlightsEyebrow: "Guests",
-    highlightsTitle: "From the dining room",
-    contactEyebrow: "Visit",
-    contactTitle: "Come hungry",
-    callout: "Walk-ins are welcome. Weekends go faster with a reservation.",
-  },
-  dental: {
-    label: "Dental",
-    navCta: "Book",
-    primaryCta: "Book a visit",
-    secondaryCta: "Our care",
-    servicesEyebrow: "Care",
-    servicesTitle: "Dentistry that feels calm",
-    highlightsEyebrow: "Patients",
-    highlightsTitle: "From the people we treat",
-    contactEyebrow: "The practice",
-    contactTitle: "New patients are welcome",
-    callout: "New patients are usually seen within a week.",
-  },
-  general: {
-    label: "Local business",
-    navCta: "Contact",
-    primaryCta: "Get in touch",
-    secondaryCta: "What we do",
-    servicesEyebrow: "Services",
-    servicesTitle: "How we can help",
-    highlightsEyebrow: "Reviews",
-    highlightsTitle: "What locals say",
-    contactEyebrow: "Contact",
-    contactTitle: "Let’s talk",
-    callout: "Locally owned, and easy to reach.",
-  },
+  /** Dark hex for buttons. White text sits on it. */
+  accent: string
+  /** Fictional demonstration. Real pilot previews omit this. */
+  sample?: boolean
 }
 
 const previews: BusinessPreview[] = [
   {
     slug: "sample-plumbing",
     businessName: "Harbor & Main Plumbing",
-    niche: "home-services",
-    city: "Port Jefferson, NY",
-    area: "the North Shore of Long Island",
+    trade: "Plumbing",
+    location: "Port Jefferson, NY",
     tagline: "Same-day plumbing for homes that can’t wait.",
-    description:
-      "Leaks, water heaters, slow drains, and the Saturday-night surprises. A licensed crew that shows up, explains the price before the work starts, and leaves the place cleaner than we found it.",
+    phone: "(631) 555-0142",
+    email: "hello@harborandmain.example",
+    services: ["Emergency repairs", "Water heaters", "Drain cleaning", "Fixtures and remodels"],
+    serviceArea: ["Port Jefferson", "Setauket", "Stony Brook", "North Shore of Long Island"],
+    differentiators: ["Licensed and insured", "Same-day visits", "Upfront pricing"],
+    primaryCta: "Call for a same-day visit",
+    accent: "#0C4A6E",
+    sample: true,
+  },
+  {
+    slug: "ace-plumbing-toledo-oh",
+    businessName: "Ace Plumbing",
+    trade: "Plumbing",
+    location: "Toledo, OH",
+    tagline: "Your plumber of choice in Northwest Ohio & Southeast Michigan",
+    phone: "419.461.1944",
+    email: "sales@aceplumbingusa.com",
     services: [
-      {
-        title: "Emergency repairs",
-        description:
-          "Burst pipes, overflowing fixtures, and no-hot-water calls. We answer and roll a truck the same day.",
-      },
-      {
-        title: "Water heaters",
-        description:
-          "Repair or replacement for tank and tankless units, sized for the house you actually live in.",
-      },
-      {
-        title: "Drain cleaning",
-        description:
-          "Kitchen stacks, main lines, and the slow tub that has been “fine” for a year.",
-      },
-      {
-        title: "Fixtures and remodels",
-        description:
-          "Faucets, toilets, showers, and the rough-in before the tile goes up.",
-      },
+      "Drain & sewer cleaning",
+      "Water heaters",
+      "Sump pumps & backup sump pumps",
+      "Bathroom remodeling",
+      "Faucets, fixtures & toilets",
+      "Pipe thawing",
+      "Gas line repairs",
     ],
-    highlights: [
-      {
-        quote:
-          "They were here two hours after I called about a leaking water heater. Clear price, no mess left behind.",
-        name: "Denise P.",
-        detail: "Port Jefferson",
-      },
-      {
-        quote:
-          "We booked them for a kitchen remodel. They coordinated with our contractor and hit every date.",
-        name: "Andre L.",
-        detail: "Setauket",
-      },
-      {
-        quote:
-          "Finally someone who explained the options instead of pushing the most expensive one.",
-        name: "Chris M.",
-        detail: "Stony Brook",
-      },
+    serviceArea: [
+      "Toledo",
+      "Sylvania",
+      "Perrysburg",
+      "Maumee",
+      "Oregon",
+      "Point Place",
+      "Rossford",
+      "Bowling Green",
+      "Southeast Michigan",
     ],
-    contact: {
-      phone: "(631) 555-0142",
-      email: "hello@harborandmain.example",
-      address: "Serving Port Jefferson, Setauket, and the North Shore",
-      hours: "Mon–Sat, 7am–7pm · Emergencies 24/7",
-    },
-    accent: "#0c4a6e",
-    trustPoints: ["Licensed and insured", "Same-day visits", "Upfront pricing"],
+    differentiators: [
+      "Master plumber-led",
+      "Free estimates before any work",
+      "Residential and commercial",
+      "BBB accredited",
+      "100% satisfaction commitment",
+    ],
+    primaryCta: "Call for a free, no-hassle quote",
+    accent: "#0E3A4C",
+  },
+  {
+    slug: "ty-electric-rochester-ny",
+    businessName: "TY Electric Corp.",
+    trade: "Electrical",
+    location: "Rochester, NY",
+    tagline: "Family owned and operated since 1970. Master electrician.",
+    phone: "(585) 423-6300",
+    emergencyPhone: "(585) 277-5259",
+    email: "vickid@tyelectric.com",
+    address: "1465 Mt. Read Blvd., Rochester, NY 14606",
+    services: [
+      "Electrical repairs (wiring, outlets, switches, panels)",
+      "Residential, commercial & industrial electrical",
+      "Interior wiring & rewiring",
+      "Lighting installation, maintenance & retrofits",
+      "Generators",
+      "24/7 emergency service",
+      "Certificate of occupancy inspections",
+    ],
+    serviceArea: ["Rochester, NY area"],
+    differentiators: [
+      "Family owned since 1970",
+      "Master electrician",
+      "Free estimates",
+      "Same day service",
+      "Fully insured and bonded",
+      "All work guaranteed",
+    ],
+    primaryCta: "Call for a free estimate",
+    accent: "#1C2744",
+  },
+  {
+    slug: "great-lakes-electrical-toledo-oh",
+    businessName: "Great Lakes Electrical Contracting, Inc.",
+    trade: "Electrical",
+    location: "Toledo, OH",
+    tagline: "Quality residential, commercial & generator electrical services since 1987",
+    phone: "419-480-1235",
+    email: "greg@glecinc.com",
+    address: "440 Arco Dr, Toledo, OH 43607",
+    services: [
+      "Residential electrical services",
+      "Commercial electrical services",
+      "Generator installation & service (authorized Generac PowerPro dealer)",
+      "24/7 emergency electrical service",
+      "Interior & exterior electrical",
+    ],
+    serviceArea: ["Northwestern Ohio", "Southeastern Michigan"],
+    differentiators: [
+      "Family owned since 1987",
+      "Licensed & insured in Ohio (#16434) and Michigan (#6107835)",
+      "Authorized Generac PowerPro dealer",
+      "Free estimates",
+      "24/7 emergency service",
+    ],
+    primaryCta: "Call 24/7 for an estimate",
+    accent: "#16324F",
+  },
+  {
+    slug: "dbr-plumbing-syracuse-ny",
+    businessName: "DBR Plumbing & Mechanical",
+    trade: "Plumbing",
+    location: "Syracuse, NY",
+    tagline: "Locally owned plumbing & mechanical experts for over 35 years",
+    phone: "(315) 474-8554",
+    email: "info@dbrplumbing.com",
+    address: "1516 Erie Blvd E, Syracuse, NY 13210",
+    services: [
+      "Plumbing repair",
+      "Water heaters & sump pumps",
+      "Sewer & drain",
+      "Construction plumbing",
+      "Excavation",
+      "Same day & emergency service",
+    ],
+    serviceArea: ["Syracuse, NY", "Onondaga and surrounding counties"],
+    differentiators: [
+      "Locally owned for over 35 years",
+      "Same day service",
+      "Emergency service 7 days a week (call by 10:00 PM)",
+      "Master Plumber's License #403",
+    ],
+    primaryCta: "Call (315) 474-8554 today",
+    accent: "#1A3330",
+  },
+  {
+    slug: "drain-brain-ithaca-ny",
+    businessName: "The Drain Brain",
+    trade: "Plumbing, Drain & Septic",
+    location: "Ithaca, NY",
+    tagline: "Locally owned & operated, serving Ithaca and Tompkins County since 1991",
+    phone: "(607) 273-8311",
+    email: "info@thedrainbrain.com",
+    services: [
+      "Sewer & drain cleaning",
+      "Plumbing",
+      "Septic tank locating & certification",
+      "Septic system maintenance",
+      "Video pipe inspection",
+      "Grease trap cleaning",
+      "Frozen pipe service",
+      "Hydro-jetting",
+    ],
+    serviceArea: [
+      "Ithaca",
+      "Cortland",
+      "Tully",
+      "Elmira",
+      "Corning",
+      "Bath",
+      "Trumansburg",
+      "Seneca Falls",
+      "Waverly",
+      "Watkins Glen",
+    ],
+    differentiators: [
+      "Serving the Finger Lakes since 1991",
+      "24/7 emergency service",
+      "Free estimates",
+      "Senior discounts",
+      "Written warranty on drain and plumbing work",
+    ],
+    primaryCta: "Call (607) 273-8311 for a free estimate",
+    accent: "#243044",
   },
 ]
 
 const previewsBySlug = new Map(previews.map((preview) => [preview.slug, preview]))
-
-export function getNicheCopy(niche: PreviewNiche): NicheCopy {
-  return nicheCopy[niche]
-}
 
 export function getPreview(slug: string): BusinessPreview | undefined {
   return previewsBySlug.get(slug.trim().toLowerCase())
@@ -178,6 +208,13 @@ export function getPreview(slug: string): BusinessPreview | undefined {
 
 export function getPreviewSlugs(): string[] {
   return previews.map((preview) => preview.slug)
+}
+
+export function toTelHref(phone: string): string {
+  const digits = phone.replace(/\D/g, "")
+  if (digits.length === 10) return `tel:+1${digits}`
+  if (digits.length === 11 && digits.startsWith("1")) return `tel:+${digits}`
+  return `tel:+${digits}`
 }
 
 /** Keep preview attribution to a plain slug before it lands in a lead email. */

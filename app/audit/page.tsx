@@ -1,10 +1,12 @@
 import type { Metadata } from "next"
 import { AuditForm } from "@/components/audit-form"
+import { SiteFooter } from "@/components/site-footer"
+import { SiteHeader } from "@/components/site-header"
 import { pageOpenGraph, SITE_NAME } from "@/lib/site"
 
-const title = `Free Redesign Preview | ${SITE_NAME}`
+const title = `Free preview | ${SITE_NAME}`
 const description =
-  "Tell us about your business and get a free homepage redesign preview from Ryvia. No cost, no obligation."
+  "Tell us about your business. Ryvia sends a free custom homepage preview. No credit card."
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -20,5 +22,26 @@ type AuditPageProps = {
 export default async function AuditPage({ searchParams }: AuditPageProps) {
   const params = await searchParams
   const raw = Array.isArray(params.ref) ? params.ref[0] : params.ref
-  return <AuditForm previewRef={raw?.trim() ?? ""} />
+
+  return (
+    <div className="min-h-screen bg-[#FAFAF9] text-[#0A0A0B]">
+      <SiteHeader showCta={false} />
+      <main className="mx-auto grid max-w-6xl gap-12 px-5 py-14 sm:px-6 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:py-20">
+        <div>
+          <p className="text-[11px] font-medium tracking-[0.18em] text-[#1E3A8A] uppercase">Free preview</p>
+          <h1 className="mt-4 font-display text-4xl leading-[1.08] font-normal tracking-[-0.03em] text-balance sm:text-5xl">
+            Tell us about the business.
+          </h1>
+          <p className="mt-5 text-sm leading-relaxed text-[#5C5C59] sm:text-base">
+            Free custom homepage preview • No credit card • Sent straight to your inbox
+          </p>
+          <p className="mt-6 max-w-md text-sm leading-relaxed text-[#3F3F3C]">
+            A link to the current site is enough. If there is no site yet, say what the business does and where it works. We reply with a homepage, not a pitch deck.
+          </p>
+        </div>
+        <AuditForm previewRef={raw?.trim() ?? ""} />
+      </main>
+      <SiteFooter />
+    </div>
+  )
 }
