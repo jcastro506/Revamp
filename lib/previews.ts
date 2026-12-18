@@ -1,3 +1,5 @@
+import { leadPreviews } from "@/lib/preview-leads"
+
 export type BusinessPreview = {
   slug: string
   businessName: string
@@ -200,14 +202,15 @@ const previews: BusinessPreview[] = [
   },
 ]
 
-const previewsBySlug = new Map(previews.map((preview) => [preview.slug, preview]))
+const catalog = [...previews, ...leadPreviews]
+const previewsBySlug = new Map(catalog.map((preview) => [preview.slug, preview]))
 
 export function getPreview(slug: string): BusinessPreview | undefined {
   return previewsBySlug.get(slug.trim().toLowerCase())
 }
 
 export function getPreviewSlugs(): string[] {
-  return previews.map((preview) => preview.slug)
+  return catalog.map((preview) => preview.slug)
 }
 
 export function toTelHref(phone: string): string {
