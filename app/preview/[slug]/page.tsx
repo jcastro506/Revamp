@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { BusinessPreviewSite } from "@/components/business-preview"
+import { LeadPreviewSite } from "@/components/previews/lead-site"
 import { getPreview, getPreviewSlugs } from "@/lib/previews"
+import { getLeadPreview } from "@/lib/preview-leads"
 import { pageOpenGraph, SITE_NAME } from "@/lib/site"
 
 type PreviewPageProps = {
@@ -28,6 +30,12 @@ export async function generateMetadata({ params }: PreviewPageProps): Promise<Me
     robots: {
       index: false,
       follow: false,
+      nocache: true,
+      googleBot: {
+        index: false,
+        follow: false,
+        noimageindex: true,
+      },
     },
     openGraph: pageOpenGraph({ title, description }),
   }
@@ -35,11 +43,11 @@ export async function generateMetadata({ params }: PreviewPageProps): Promise<Me
 
 export default async function PreviewPage({ params }: PreviewPageProps) {
   const { slug } = await params
-  const preview = getPreview(slug)
+  const lead = getLeadPreview(slug)
+  if (lead) return <LeadPreviewSite lead={lead} />
 
-  if (!preview) {
-    notFound()
-  }
+  const preview = getPreview(slug)
+  if (!preview) notFound()
 
   return <BusinessPreviewSite preview={preview} />
 }
