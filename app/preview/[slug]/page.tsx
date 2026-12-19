@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { BusinessPreviewSite } from "@/components/business-preview"
 import { LeadPreviewSite } from "@/components/previews/lead-site"
+import { isPilotPreviewSlug, PilotPreviewSite } from "@/components/previews/pilot-site"
 import { getPreview, getPreviewSlugs } from "@/lib/previews"
 import { getLeadPreview } from "@/lib/preview-leads"
 import { pageOpenGraph, SITE_NAME } from "@/lib/site"
@@ -48,6 +49,8 @@ export default async function PreviewPage({ params }: PreviewPageProps) {
 
   const preview = getPreview(slug)
   if (!preview) notFound()
+
+  if (isPilotPreviewSlug(preview.slug)) return <PilotPreviewSite preview={preview} />
 
   return <BusinessPreviewSite preview={preview} />
 }
