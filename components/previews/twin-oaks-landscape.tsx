@@ -1,143 +1,346 @@
-import { PhoneLink, PreviewCredit, SkipToContent, StickyCall } from "@/components/previews/lead-chrome"
-import { groupLeadServices, type LeadPreview } from "@/lib/preview-leads"
+"use client"
 
-const GROUPS = [
-  {
-    title: "Design",
-    names: ["Landscape design and installation", "Ongoing landscape maintenance and seasonal color"],
-  },
-  {
-    title: "Hardscape",
-    names: ["Block and timber retaining walls", "Irrigation service and installation"],
-  },
-  {
-    title: "Grounds",
-    names: [
-      "Pine straw, wheat straw, and natural/colored mulch installation",
-      "Core aeration, overseeding, and power washing",
-    ],
-  },
-]
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
+import { PreviewCredit, SkipToContent, StickyCall } from "@/components/previews/lead-chrome"
+import { PreviewConsultDrawer, PreviewConsultForm, type ConsultTheme } from "@/components/previews/preview-consult"
+import { PreviewMotionCss, Reveal, useParallax, usePrefersReducedMotion, useScrollProgress } from "@/components/previews/preview-motion"
+import { toTelHref } from "@/lib/previews"
+import type { LeadPreview } from "@/lib/preview-leads"
+
+const display = "[font-family:var(--font-preview),Georgia,serif]"
+const SCOPE = "twinoaks-page"
+
+const THEME: ConsultTheme = {
+  ink: "#243024",
+  paper: "#F3F1E8",
+  accent: "#8A5A32",
+  muted: "#314033",
+  surface: "#FFFcf6",
+  field: "#F3F1E8",
+  displayClass: display,
+}
+
+const CATEGORIES = [
+  { id: "all", label: "All work" },
+  { id: "design", label: "Design" },
+  { id: "hardscape", label: "Hardscape" },
+  { id: "grounds", label: "Grounds" },
+] as const
+
+type CategoryId = (typeof CATEGORIES)[number]["id"]
+
+const SERVICE_META: Record<string, { category: Exclude<CategoryId, "all">; icon: IconName }> = {
+  "Landscape design and installation": { category: "design", icon: "design" },
+  "Ongoing landscape maintenance and seasonal color": { category: "design", icon: "color" },
+  "Block and timber retaining walls": { category: "hardscape", icon: "wall" },
+  "Irrigation service and installation": { category: "hardscape", icon: "water" },
+  "Pine straw, wheat straw, and natural/colored mulch installation": { category: "grounds", icon: "mulch" },
+  "Core aeration, overseeding, and power washing": { category: "grounds", icon: "lawn" },
+}
+
+type IconName = "design" | "color" | "wall" | "water" | "mulch" | "lawn"
 
 export function TwinOaksLandscapePreview({ lead }: { lead: LeadPreview }) {
-  const groups = groupLeadServices(lead.services, GROUPS)
+  const reduced = usePrefersReducedMotion()
+  const progress = useScrollProgress(!reduced)
+  const parallaxRef = useRef<HTMLDivElement>(null)
+  useParallax(parallaxRef, !reduced, 18)
+
+  const [category, setCategory] = useState<CategoryId>("all")
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [motionReady, setMotionReady] = useState(false)
+  const tel = toTelHref(lead.phone)
+
+  useEffect(() => {
+    setMotionReady(!reduced)
+  }, [reduced])
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 18)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  const services = useMemo(
+    () =>
+      lead.services.map((name) => ({
+        name,
+        ...(SERVICE_META[name] ?? { category: "grounds" as const, icon: "lawn" as const }),
+      })),
+    [lead.services],
+  )
+  const visible = services.filter((service) => category === "all" || service.category === category)
 
   return (
-    <div className="min-h-dvh bg-[#F3F1E8] text-[#243024] selection:bg-[#DCC9A4]">
+    <div className={`${SCOPE} min-h-dvh overflow-x-clip bg-[#F3F1E8] text-[#243024] selection:bg-[#DCC9A4] ${motionReady ? "pv-on" : ""}`}>
+      <PreviewMotionCss scope={SCOPE} />
+      <style>{PAGE_CSS}</style>
       <SkipToContent />
+      <div
+        className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[3px] origin-left bg-[#8A5A32]"
+        style={{ transform: `scaleX(${reduced ? 0 : progress})` }}
+        aria-hidden
+      />
       <StickyCall phone={lead.phone} name={lead.businessName} background="#243024" foreground="#F3F1E8" accent="#8A5A32" />
 
-      <header className="border-b border-[#243024]/15">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <a href="#content" className="text-[13px] font-semibold tracking-[0.16em] uppercase">
-            Twin Oaks
+      <header
+        className={`sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-300 ${
+          scrolled ? "border-[#8A5A32]/25 bg-[#243024]/94 shadow-[0_12px_40px_rgba(24,32,24,0.28)] backdrop-blur-md" : "border-white/10 bg-[#243024]"
+        }`}
+      >
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+          <a href="#content" className="min-w-0">
+            <p className={`${display} truncate text-[1.2rem] leading-none tracking-[-0.03em] text-[#F3F1E8]`}>Twin Oaks</p>
+            <p className="mt-1 text-[10px] font-semibold tracking-[0.2em] text-[#DCC9A4] uppercase">Landscape · Woodstock</p>
           </a>
-          <PhoneLink
-            phone={lead.phone}
-            className="hidden text-lg font-medium tracking-tight underline-offset-4 hover:underline md:inline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8A5A32]"
-          >
-            {lead.phone}
-          </PhoneLink>
+          <nav className="hidden items-center gap-6 text-[13px] text-[#F3F1E8]/78 lg:flex" aria-label="Preview sections">
+            <a href="#services" className="hover:text-[#DCC9A4]">
+              Work
+            </a>
+            <a href="#grounds" className="hover:text-[#DCC9A4]">
+              Grounds
+            </a>
+            <a href="#contact" className="hover:text-[#DCC9A4]">
+              Contact
+            </a>
+          </nav>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              className="inline-flex min-h-11 items-center border border-[#DCC9A4]/50 px-3 text-[11px] font-semibold tracking-[0.12em] text-[#F3F1E8] uppercase"
+            >
+              Request
+            </button>
+            <a href={tel} className="hidden min-h-11 items-center bg-[#DCC9A4] px-3.5 text-[13px] font-semibold text-[#243024] sm:inline-flex">
+              {lead.phone}
+            </a>
+          </div>
         </div>
       </header>
 
       <main id="content">
-        <section className="mx-auto grid max-w-6xl items-end gap-10 px-5 pt-10 pb-8 sm:px-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] md:pt-16">
-          <div>
-            <p className="text-[11px] font-semibold tracking-[0.2em] text-[#243024]/65 uppercase">Woodstock, Georgia</p>
-            <h1 className="mt-4 text-[clamp(3.2rem,14vw,6.8rem)] leading-[0.84] tracking-[-0.045em]">
-              Twin Oaks
-              <span className="mt-1 block italic">Landscape</span>
-            </h1>
-            <p className="mt-6 max-w-md text-xl leading-snug text-[#314033] italic md:text-2xl">{lead.tagline}</p>
-            <PhoneLink
-              phone={lead.phone}
-              className="mt-8 flex min-h-14 w-full items-center justify-between bg-[#243024] px-5 text-[#F3F1E8] sm:max-w-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8A5A32]"
-            >
-              <span>
-                <span className="block text-[11px] font-semibold tracking-[0.16em] text-[#F3F1E8]/70 uppercase">
-                  {lead.primaryCta}
-                </span>
-                <span className="mt-1 block text-2xl font-semibold tracking-tight">{lead.phone}</span>
-              </span>
-            </PhoneLink>
+        <section className="relative isolate overflow-hidden bg-[#243024] text-[#F3F1E8]">
+          <div className="twinoaks-leaf pointer-events-none absolute inset-0 opacity-50" aria-hidden />
+          <div className="twinoaks-grain pointer-events-none absolute inset-0" aria-hidden />
+          <div ref={parallaxRef} className="pointer-events-none absolute -top-10 -right-8 hidden h-[32rem] w-[32rem] will-change-transform md:block" aria-hidden>
+            <OakPairMark />
           </div>
-          <aside className="border-t border-[#243024]/20 pt-5 md:border-t-0 md:border-l md:pt-0 md:pl-8">
-            <p className="text-[11px] font-semibold tracking-[0.18em] text-[#243024]/55 uppercase">Mailing address</p>
-            {lead.address ? <p className="mt-2 text-lg leading-snug">{lead.address}</p> : null}
-            <p className="mt-4 text-sm leading-relaxed text-[#314033]">{lead.businessName}</p>
-          </aside>
+          <div className="relative mx-auto grid max-w-6xl gap-10 px-5 pt-12 pb-14 sm:px-8 md:grid-cols-[minmax(0,1.25fr)_minmax(16rem,0.75fr)] md:items-end md:pt-16">
+            <div>
+              <p className="pv-hero-in text-[11px] font-semibold tracking-[0.24em] text-[#DCC9A4] uppercase">Woodstock, Georgia</p>
+              <h1 className={`${display} pv-hero-in pv-hero-in-2 mt-4 text-[clamp(3.2rem,12vw,6.4rem)] leading-[0.84] tracking-[-0.045em]`}>
+                Twin Oaks
+                <span className="mt-1 block italic">Landscape</span>
+              </h1>
+              <p className="pv-hero-in pv-hero-in-3 mt-6 max-w-lg text-lg leading-relaxed text-[#F3F1E8]/78">{lead.tagline}</p>
+              <div className="pv-hero-in pv-hero-in-4 mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href={tel} className="inline-flex min-h-14 items-center justify-center bg-[#DCC9A4] px-6 text-base font-semibold text-[#243024]">
+                  Call {lead.phone}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setDrawerOpen(true)}
+                  className="inline-flex min-h-14 items-center justify-center border border-[#F3F1E8]/30 px-6 text-base font-semibold"
+                >
+                  Prepare a landscape note
+                </button>
+              </div>
+            </div>
+            <aside className="pv-hero-in pv-hero-in-5 border border-[#DCC9A4]/35 bg-[#2C3A2C]/80 p-6">
+              <p className="text-[11px] font-semibold tracking-[0.2em] text-[#DCC9A4] uppercase">Mailing address</p>
+              <p className={`${display} mt-3 text-2xl leading-snug`}>{lead.address}</p>
+              <p className="mt-4 text-sm text-[#F3F1E8]/70">{lead.businessName}</p>
+            </aside>
+          </div>
         </section>
 
-        <section aria-labelledby="twinoaks-work" className="border-t border-[#243024]/15 bg-[#E6E0D0]/70">
-          <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 md:py-16">
-            <h2 id="twinoaks-work" className="text-4xl leading-none tracking-[-0.03em] md:text-5xl">
-              The work
-            </h2>
-            <div className="mt-8 grid gap-10 md:grid-cols-3">
-              {groups.map((group) => (
-                <div key={group.title}>
-                  <h3 className="text-[11px] font-semibold tracking-[0.18em] text-[#8A5A32] uppercase">{group.title}</h3>
-                  <ul className="mt-3 space-y-3 border-t border-[#243024]/15 pt-3">
-                    {group.items.map((service) => (
-                      <li key={service} className="text-base leading-snug">
-                        {service}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+        <section id="services" aria-labelledby="twinoaks-services">
+          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+            <Reveal>
+              <p className="text-[11px] font-semibold tracking-[0.22em] text-[#8A5A32] uppercase">The work</p>
+              <h2 id="twinoaks-services" className={`${display} mt-3 text-[clamp(2.2rem,5vw,3.5rem)] leading-[0.95] tracking-[-0.04em]`}>
+                Design, hardscape, and grounds.
+              </h2>
+            </Reveal>
+            <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Service categories">
+              {CATEGORIES.map((tab) => {
+                const selected = category === tab.id
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    id={`twinoaks-tab-${tab.id}`}
+                    aria-controls="twinoaks-panel"
+                    onClick={() => setCategory(tab.id)}
+                    className={`min-h-11 px-4 text-[13px] font-semibold tracking-[0.08em] uppercase transition ${
+                      selected ? "bg-[#243024] text-[#F3F1E8]" : "border border-[#243024]/15 bg-white hover:border-[#8A5A32]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                )
+              })}
+            </div>
+            <div id="twinoaks-panel" role="tabpanel" aria-labelledby={`twinoaks-tab-${category}`} className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {visible.map((service, index) => (
+                <Reveal
+                  key={`${category}-${service.name}`}
+                  delay={reduced ? 0 : index * 60}
+                  as="article"
+                  className="h-full border border-[#243024]/10 bg-white p-5 transition hover:-translate-y-1 hover:border-[#8A5A32]/60"
+                >
+                  <span className="flex h-12 w-12 items-center justify-center border border-[#8A5A32]/35 bg-[#F3F1E8] text-[#8A5A32]">
+                    <ServiceIcon name={service.icon} />
+                  </span>
+                  <h3 className={`${display} mt-5 text-[1.3rem] leading-snug tracking-[-0.03em]`}>{service.name}</h3>
+                </Reveal>
               ))}
             </div>
           </div>
         </section>
 
-        <section aria-label="The company" className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
-          <ul className="grid gap-6 sm:grid-cols-2">
-            {lead.differentiators.map((point) => (
-              <li key={point} className="border-t border-[#243024]/20 pt-4 text-base leading-relaxed">
-                {point}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="twinoaks-area" className="border-t border-[#243024]/15">
-          <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 md:py-20">
-            <h2 id="twinoaks-area" className="text-[11px] font-semibold tracking-[0.2em] text-[#243024]/55 uppercase">
-              Service area
-            </h2>
-            <p className="mt-3 max-w-4xl text-[clamp(2.3rem,8vw,4.4rem)] leading-[0.95] tracking-[-0.035em]">
-              {lead.serviceArea.join(" · ")}
-            </p>
+        <section id="grounds" aria-labelledby="twinoaks-grounds" className="bg-[#243024] text-[#F3F1E8]">
+          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+            <Reveal>
+              <h2 id="twinoaks-grounds" className={`${display} text-[clamp(2.1rem,5vw,3.3rem)] leading-[0.95] tracking-[-0.04em]`}>
+                Design through ongoing maintenance.
+              </h2>
+            </Reveal>
+            <ul className="mt-8 grid gap-3 md:grid-cols-2">
+              {lead.differentiators.map((point, index) => (
+                <Reveal key={point} delay={reduced ? 0 : index * 70} as="li" className="border border-white/10 p-5 text-sm leading-relaxed">
+                  {point}
+                </Reveal>
+              ))}
+            </ul>
           </div>
         </section>
 
-        <footer className="bg-[#243024] text-[#F3F1E8]">
-          <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:px-8 md:grid-cols-3">
-            <div>
-              <p className="text-[11px] font-semibold tracking-[0.16em] text-[#F3F1E8]/60 uppercase">Phone</p>
-              <PhoneLink phone={lead.phone} className="mt-2 inline-flex min-h-11 items-center text-2xl tracking-tight underline-offset-4 hover:underline">
-                {lead.phone}
-              </PhoneLink>
-            </div>
-            {lead.fax ? (
-              <div>
-                <p className="text-[11px] font-semibold tracking-[0.16em] text-[#F3F1E8]/60 uppercase">Fax</p>
-                <p className="mt-2 text-2xl tracking-tight">{lead.fax}</p>
-              </div>
-            ) : null}
-            <div>
-              <p className="text-[11px] font-semibold tracking-[0.16em] text-[#F3F1E8]/60 uppercase">Email</p>
-              <a href={`mailto:${lead.email}`} className="mt-2 inline-block text-sm break-all text-[#F3F1E8]/85 underline-offset-4 hover:underline">
-                {lead.email}
-              </a>
+        <section aria-labelledby="twinoaks-consult" className="bg-[#F3F1E8]">
+          <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 sm:px-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+            <Reveal>
+              <p className="text-[11px] font-semibold tracking-[0.22em] text-[#8A5A32] uppercase">Request</p>
+              <h2 id="twinoaks-consult" className={`${display} mt-3 text-[clamp(2.1rem,4.5vw,3.2rem)] leading-[0.96] tracking-[-0.04em]`}>
+                Call Twin Oaks, or prepare a note.
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-[#314033]">
+                This preview form does not send a request to a server. Use it to prepare a call or email, or tap the main
+                number to speak with Twin Oaks Landscape Group, Inc. directly.
+              </p>
+            </Reveal>
+            <Reveal delay={reduced ? 0 : 80}>
+              <PreviewConsultForm lead={lead} theme={THEME} compact />
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="contact" aria-labelledby="twinoaks-contact" className="border-t border-[#243024]/10 bg-white">
+          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+            <Reveal>
+              <h2 id="twinoaks-contact" className={`${display} text-[clamp(2.1rem,5vw,3.3rem)] leading-[0.95] tracking-[-0.04em]`}>
+                Phone, fax, and email.
+              </h2>
+              <p className="mt-4 text-lg">{lead.serviceArea.join(" · ")}</p>
+            </Reveal>
+            <div className="mt-10 grid gap-4 md:grid-cols-3">
+              <Reveal>
+                <article className="h-full bg-[#243024] p-6 text-[#F3F1E8]">
+                  <p className="text-[11px] font-semibold tracking-[0.16em] text-[#DCC9A4] uppercase">Phone</p>
+                  <a href={tel} className="mt-3 inline-flex min-h-11 items-center text-2xl font-semibold hover:text-[#DCC9A4]">
+                    {lead.phone}
+                  </a>
+                </article>
+              </Reveal>
+              <Reveal delay={reduced ? 0 : 70}>
+                <article className="h-full border border-[#243024]/10 bg-[#F3F1E8] p-6">
+                  <p className="text-[11px] font-semibold tracking-[0.16em] text-[#8A5A32] uppercase">Fax</p>
+                  {lead.fax ? <p className="mt-3 text-2xl font-semibold tracking-tight">{lead.fax}</p> : null}
+                </article>
+              </Reveal>
+              <Reveal delay={reduced ? 0 : 140}>
+                <article className="h-full border border-[#243024]/10 bg-[#F3F1E8] p-6">
+                  <p className="text-[11px] font-semibold tracking-[0.16em] text-[#8A5A32] uppercase">Email</p>
+                  <a href={`mailto:${lead.email}`} className="mt-3 inline-flex min-h-11 items-center break-all underline-offset-4 hover:underline">
+                    {lead.email}
+                  </a>
+                </article>
+              </Reveal>
             </div>
           </div>
-          <div className="mx-auto max-w-6xl px-5 pb-28 sm:px-8 md:pb-10">
-            <PreviewCredit slug={lead.slug} className="max-w-md text-xs leading-relaxed text-[#F3F1E8]/65" />
-          </div>
-        </footer>
+        </section>
       </main>
+
+      <footer className="bg-[#243024] text-[#F3F1E8]">
+        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className={`${display} text-2xl tracking-[-0.03em]`}>Twin Oaks Landscape Group, Inc.</p>
+            <p className="mt-2 text-sm text-[#F3F1E8]/65">Woodstock, GA</p>
+          </div>
+          <PreviewCredit slug={lead.slug} className="max-w-md text-xs leading-7 text-[#F3F1E8]/60 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center" />
+        </div>
+        <div className="h-24 md:hidden" aria-hidden />
+      </footer>
+
+      <PreviewConsultDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} lead={lead} theme={THEME} title="Landscape request" />
     </div>
   )
 }
+
+function OakPairMark() {
+  return (
+    <svg viewBox="0 0 420 420" className="h-full w-full text-[#DCC9A4]/28" fill="none" aria-hidden>
+      <path d="M150 330V150" stroke="currentColor" strokeWidth="2" />
+      <path d="M270 330V170" stroke="currentColor" strokeWidth="2" />
+      <path d="M150 170c-40-12-62-46-58-80 36 6 58 30 58 80Z" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M150 170c40-12 62-46 58-80-36 6-58 30-58 80Z" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M270 190c-36-10-56-42-52-74 32 6 52 28 52 74Z" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M270 190c36-10 56-42 52-74-32 6-52 28-52 74Z" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  )
+}
+
+function ServiceIcon({ name }: { name: IconName }) {
+  const paths: Record<IconName, ReactNode> = {
+    design: <path d="M4 18h16M7 18V9l5-4 5 4v9" />,
+    color: (
+      <>
+        <path d="M12 20V10" />
+        <path d="M12 12c-4-1-6-4-6-7 4 0 6 2 6 7Z" />
+        <path d="M12 11c4-1 6-4 6-7-4 0-6 2-6 7Z" />
+      </>
+    ),
+    wall: <path d="M4 18h16M6 18V8h12v10M6 13h12" />,
+    water: <path d="M12 4c4 6 6 8 6 11a6 6 0 1 1-12 0c0-3 2-5 6-11Z" />,
+    mulch: <path d="M4 16c4-6 12-6 16 0M6 16v3h12v-3" />,
+    lawn: <path d="M4 17c2-6 4-6 6 0 2-6 4-6 6 0 2-6 4-6 4 0" />,
+  }
+  return (
+    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+      {paths[name]}
+    </svg>
+  )
+}
+
+const PAGE_CSS = `
+.twinoaks-page { color-scheme: light; }
+.twinoaks-leaf {
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(220,201,164,0.12), transparent 28%),
+    linear-gradient(rgba(220,201,164,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220,201,164,0.07) 1px, transparent 1px);
+  background-size: auto, 46px 46px, 46px 46px;
+}
+.twinoaks-grain::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+`
