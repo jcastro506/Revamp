@@ -2,19 +2,33 @@ import type { ComponentType } from "react"
 import { AlternativePlumbingPreview } from "@/components/previews/alternative-plumbing"
 import { AtAllenPreview } from "@/components/previews/at-allen"
 import { BanddAutoPreview } from "@/components/previews/bandd-auto"
+import { BotkinsElectricPlumbingPreview } from "@/components/previews/botkins-electric-plumbing"
 import { CarefreeLandscapePreview } from "@/components/previews/carefree-landscape"
 import { CoffeyPlumbingPreview } from "@/components/previews/coffey-plumbing"
 import { CollisonsBodyPreview } from "@/components/previews/collisons-body"
+import { CuttingEdgeHairSalonPreview } from "@/components/previews/cutting-edge-hair-salon"
+import { DaveTaylorAppliancePreview } from "@/components/previews/dave-taylor-appliance"
+import { DelsAutomotivePreview } from "@/components/previews/dels-automotive"
 import { DetailedByBakerPreview } from "@/components/previews/detailed-by-baker"
 import { DtailsPetSalonPreview } from "@/components/previews/dtails-pet-salon"
 import { ElectricAndPlumbingPreview } from "@/components/previews/electric-and-plumbing"
 import { HairAndNailDepotPreview } from "@/components/previews/hair-and-nail-depot"
 import { JimThePlumberPreview } from "@/components/previews/jim-the-plumber"
+import { LakewoodLawncarePreview } from "@/components/previews/lakewood-lawncare"
 import { LanierPlumbingPreview } from "@/components/previews/lanier-plumbing"
 import { LandscapeDesignsPreview } from "@/components/previews/landscape-designs"
+import { LippmanAssociatesPreview } from "@/components/previews/lippman-associates"
+import { MySistersDoughnutShopPreview } from "@/components/previews/my-sisters-doughnut-shop"
 import { NationalBakeryPreview } from "@/components/previews/national-bakery"
+import { PlumbingSystemsPreview } from "@/components/previews/plumbing-systems"
 import { PotomacBakeryPreview } from "@/components/previews/potomac-bakery"
+import { PrestigeMonumentPreview } from "@/components/previews/prestige-monument"
+import { RheinheimerAssociatesPreview } from "@/components/previews/rheinheimer-associates"
+import { RockyaadJamaicanPreview } from "@/components/previews/rockyaad-jamaican"
+import { SagesMeatMarketPreview } from "@/components/previews/sages-meat-market"
+import { SantanaConcretePreview } from "@/components/previews/santana-concrete"
 import { StevensonContractingPreview } from "@/components/previews/stevenson-contracting"
+import { StoneLakesInsurancePreview } from "@/components/previews/stone-lakes-insurance"
 import { StudioBSalonPreview } from "@/components/previews/studio-b-salon"
 import { SymphonyCleanersPreview } from "@/components/previews/symphony-cleaners"
 import { TarletonOakPreview } from "@/components/previews/tarleton-oak"
@@ -22,6 +36,7 @@ import { TomsAutoPreview } from "@/components/previews/toms-auto"
 import { TomTaylorElectricPreview } from "@/components/previews/tom-taylor-electric"
 import { TriCountyPlumbingPreview } from "@/components/previews/tri-county-plumbing"
 import { TwinOaksLandscapePreview } from "@/components/previews/twin-oaks-landscape"
+import { WhiteRiverInsurancePreview } from "@/components/previews/white-river-insurance"
 import type { LeadPreview } from "@/lib/preview-leads"
 
 const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
@@ -48,6 +63,21 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "electric-and-plumbing-services-honesdale-pa": ElectricAndPlumbingPreview,
   "b-and-d-auto-repair-hopkinsville-ky": BanddAutoPreview,
   "detailed-by-baker-douglassville-pa": DetailedByBakerPreview,
+  "plumbing-systems-inc-lexington-ky": PlumbingSystemsPreview,
+  "white-river-insurance-agency-batesville-ar": WhiteRiverInsurancePreview,
+  "lakewood-lawncare-inc-lakewood-oh": LakewoodLawncarePreview,
+  "prestige-monument-vault-co-jacksonville-fl": PrestigeMonumentPreview,
+  "botkins-electric-plumbing-co-inc-botkins-oh": BotkinsElectricPlumbingPreview,
+  "rheinheimer-associates-oakland-ca": RheinheimerAssociatesPreview,
+  "lippman-associates-cpas-walnut-creek-ca": LippmanAssociatesPreview,
+  "stone-lakes-insurance-associates-elk-grove-ca": StoneLakesInsurancePreview,
+  "santana-concrete-inc-riverside-ca": SantanaConcretePreview,
+  "dels-automotive-service-suquamish-wa": DelsAutomotivePreview,
+  "cutting-edge-hair-salon-carson-city-nv": CuttingEdgeHairSalonPreview,
+  "dave-taylor-appliance-service-gardnerville-nv": DaveTaylorAppliancePreview,
+  "rockyaad-jamaican-restaurant-carmichael-ca": RockyaadJamaicanPreview,
+  "my-sisters-lil-doughnut-shop-oswego-il": MySistersDoughnutShopPreview,
+  "sages-meat-market-oswego-il": SagesMeatMarketPreview,
 }
 
 export function LeadPreviewSite({ lead }: { lead: LeadPreview }) {
