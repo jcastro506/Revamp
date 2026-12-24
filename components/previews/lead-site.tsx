@@ -2,6 +2,7 @@ import type { ComponentType } from "react"
 import { AlternativePlumbingPreview } from "@/components/previews/alternative-plumbing"
 import { AtAllenPreview } from "@/components/previews/at-allen"
 import { BanddAutoPreview } from "@/components/previews/bandd-auto"
+import { BennysPlacePreview } from "@/components/previews/bennys-place"
 import { BotkinsElectricPlumbingPreview } from "@/components/previews/botkins-electric-plumbing"
 import { CarefreeLandscapePreview } from "@/components/previews/carefree-landscape"
 import { ClemAirHeatingCoolingPreview } from "@/components/previews/clemair-heating-cooling"
@@ -12,18 +13,21 @@ import { CuttingEdgeHairSalonPreview } from "@/components/previews/cutting-edge-
 import { DaveTaylorAppliancePreview } from "@/components/previews/dave-taylor-appliance"
 import { DelsAutomotivePreview } from "@/components/previews/dels-automotive"
 import { DetailedByBakerPreview } from "@/components/previews/detailed-by-baker"
+import { DoughBoyDonutsPreview } from "@/components/previews/dough-boy-donuts"
 import { DtailsPetSalonPreview } from "@/components/previews/dtails-pet-salon"
 import { ElectricAndPlumbingPreview } from "@/components/previews/electric-and-plumbing"
 import { GreenThumbServicesPreview } from "@/components/previews/green-thumb-services"
 import { HairAndNailDepotPreview } from "@/components/previews/hair-and-nail-depot"
 import { JimThePlumberPreview } from "@/components/previews/jim-the-plumber"
 import { JustMeatsPreview } from "@/components/previews/just-meats"
+import { KatyCertifiedAutoRepairPreview } from "@/components/previews/katy-certified-auto-repair"
 import { LakewoodLawncarePreview } from "@/components/previews/lakewood-lawncare"
 import { LanierPlumbingPreview } from "@/components/previews/lanier-plumbing"
 import { LandscapeDesignsPreview } from "@/components/previews/landscape-designs"
 import { LippmanAssociatesPreview } from "@/components/previews/lippman-associates"
 import { MySistersDoughnutShopPreview } from "@/components/previews/my-sisters-doughnut-shop"
 import { NationalBakeryPreview } from "@/components/previews/national-bakery"
+import { NikiBsPizzeriaPreview } from "@/components/previews/niki-bs-pizzeria"
 import { PlumbingSystemsPreview } from "@/components/previews/plumbing-systems"
 import { PotomacBakeryPreview } from "@/components/previews/potomac-bakery"
 import { PrestigeMonumentPreview } from "@/components/previews/prestige-monument"
@@ -42,6 +46,7 @@ import { TomTaylorElectricPreview } from "@/components/previews/tom-taylor-elect
 import { TriCountyPlumbingPreview } from "@/components/previews/tri-county-plumbing"
 import { TwinOaksLandscapePreview } from "@/components/previews/twin-oaks-landscape"
 import { WhiteRiverInsurancePreview } from "@/components/previews/white-river-insurance"
+import { YeagersAutoBodyPreview } from "@/components/previews/yeagers-auto-body"
 import type { LeadPreview } from "@/lib/preview-leads"
 
 const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
@@ -88,6 +93,11 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "green-thumb-services-huntingdon-pa": GreenThumbServicesPreview,
   "just-meats-lake-havasu-city-az": JustMeatsPreview,
   "rob-and-nicoles-barber-shop-901-wyoming-pa": RobAndNicolesBarberShopPreview,
+  "yeagers-auto-body-green-river-wy": YeagersAutoBodyPreview,
+  "niki-bs-pizzeria-whitehouse-oh": NikiBsPizzeriaPreview,
+  "dough-boy-donuts-limerick-me": DoughBoyDonutsPreview,
+  "katy-certified-auto-repair-katy-tx": KatyCertifiedAutoRepairPreview,
+  "bennys-place-oswego-il": BennysPlacePreview,
 }
 
 export function LeadPreviewSite({ lead }: { lead: LeadPreview }) {
