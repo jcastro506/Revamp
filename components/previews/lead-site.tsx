@@ -1,10 +1,13 @@
 import type { ComponentType } from "react"
 import { AlternativePlumbingPreview } from "@/components/previews/alternative-plumbing"
+import { AndrewsMobileShopWeldingPreview } from "@/components/previews/andrews-mobile-shop-welding"
 import { AtAllenPreview } from "@/components/previews/at-allen"
+import { AzzaSalonAndDaySpaPreview } from "@/components/previews/azza-salon-and-day-spa"
 import { BanddAutoPreview } from "@/components/previews/bandd-auto"
 import { BennysPlacePreview } from "@/components/previews/bennys-place"
 import { BotkinsElectricPlumbingPreview } from "@/components/previews/botkins-electric-plumbing"
 import { CarefreeLandscapePreview } from "@/components/previews/carefree-landscape"
+import { ChapalaBakeryPreview } from "@/components/previews/chapala-bakery"
 import { ClemAirHeatingCoolingPreview } from "@/components/previews/clemair-heating-cooling"
 import { CompleteAutoRepairPreview } from "@/components/previews/complete-auto-repair"
 import { CoffeyPlumbingPreview } from "@/components/previews/coffey-plumbing"
@@ -19,6 +22,7 @@ import { ElectricAndPlumbingPreview } from "@/components/previews/electric-and-p
 import { GreenThumbServicesPreview } from "@/components/previews/green-thumb-services"
 import { HairAndNailDepotPreview } from "@/components/previews/hair-and-nail-depot"
 import { JimThePlumberPreview } from "@/components/previews/jim-the-plumber"
+import { KirchnerChiropracticPreview } from "@/components/previews/kirchner-chiropractic"
 import { JustMeatsPreview } from "@/components/previews/just-meats"
 import { KatyCertifiedAutoRepairPreview } from "@/components/previews/katy-certified-auto-repair"
 import { LakewoodLawncarePreview } from "@/components/previews/lakewood-lawncare"
@@ -41,6 +45,7 @@ import { StoneLakesInsurancePreview } from "@/components/previews/stone-lakes-in
 import { StudioBSalonPreview } from "@/components/previews/studio-b-salon"
 import { SymphonyCleanersPreview } from "@/components/previews/symphony-cleaners"
 import { TarletonOakPreview } from "@/components/previews/tarleton-oak"
+import { TastylandPreview } from "@/components/previews/tastyland"
 import { TomsAutoPreview } from "@/components/previews/toms-auto"
 import { TomTaylorElectricPreview } from "@/components/previews/tom-taylor-electric"
 import { TriCountyPlumbingPreview } from "@/components/previews/tri-county-plumbing"
@@ -98,6 +103,11 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "dough-boy-donuts-limerick-me": DoughBoyDonutsPreview,
   "katy-certified-auto-repair-katy-tx": KatyCertifiedAutoRepairPreview,
   "bennys-place-oswego-il": BennysPlacePreview,
+  "tastyland-greensburg-pa": TastylandPreview,
+  "andrews-mobile-shop-welding-memphis-tn": AndrewsMobileShopWeldingPreview,
+  "kirchner-chiropractic-burlington-ks": KirchnerChiropracticPreview,
+  "chapala-bakery-montebello-ca": ChapalaBakeryPreview,
+  "azza-salon-and-day-spa-oswego-il": AzzaSalonAndDaySpaPreview,
 }
 
 export function LeadPreviewSite({ lead }: { lead: LeadPreview }) {
