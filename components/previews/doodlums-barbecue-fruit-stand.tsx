@@ -208,7 +208,7 @@ export function DoodlumsBarbecueFruitStandPreview({ lead }: { lead: LeadPreview 
                 Barbecue in the dining room. Produce in the open air.
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5A4638]">
-                Switch between the smokehouse list and the fruit-stand market. Every item here is a verified offering.
+                Switch between the smokehouse list and the fruit-stand market on Main Street.
               </p>
             </Reveal>
             <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Barbecue and fruit stand">

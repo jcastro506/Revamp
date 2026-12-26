@@ -206,8 +206,8 @@ export function CassinelliLandscapingConstructionPreview({ lead }: { lead: LeadP
                 Landscaping on one side. Construction on the other.
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-[#3E4638]">
-                Filter the published services. Landscape installation, stone, water, and lighting sit with the outdoor
-                living work; decks, excavation, and snow plowing sit with construction.
+                Landscape installation, stone, water, and lighting sit with the outdoor living work. Decks, excavation, and
+                snow plowing sit with construction.
               </p>
             </Reveal>
             <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Landscaping and construction">
