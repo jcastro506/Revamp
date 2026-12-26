@@ -7,15 +7,19 @@ import { BanddAutoPreview } from "@/components/previews/bandd-auto"
 import { BennysPlacePreview } from "@/components/previews/bennys-place"
 import { BotkinsElectricPlumbingPreview } from "@/components/previews/botkins-electric-plumbing"
 import { CarefreeLandscapePreview } from "@/components/previews/carefree-landscape"
+import { CassinelliLandscapingConstructionPreview } from "@/components/previews/cassinelli-landscaping-construction"
+import { CentralBakeryPreview } from "@/components/previews/central-bakery"
 import { ChapalaBakeryPreview } from "@/components/previews/chapala-bakery"
 import { ClemAirHeatingCoolingPreview } from "@/components/previews/clemair-heating-cooling"
 import { CompleteAutoRepairPreview } from "@/components/previews/complete-auto-repair"
+import { CowetaPoolFireplacePreview } from "@/components/previews/coweta-pool-fireplace"
 import { CoffeyPlumbingPreview } from "@/components/previews/coffey-plumbing"
 import { CollisonsBodyPreview } from "@/components/previews/collisons-body"
 import { CuttingEdgeHairSalonPreview } from "@/components/previews/cutting-edge-hair-salon"
 import { DaveTaylorAppliancePreview } from "@/components/previews/dave-taylor-appliance"
 import { DelsAutomotivePreview } from "@/components/previews/dels-automotive"
 import { DetailedByBakerPreview } from "@/components/previews/detailed-by-baker"
+import { DoodlumsBarbecueFruitStandPreview } from "@/components/previews/doodlums-barbecue-fruit-stand"
 import { DoughBoyDonutsPreview } from "@/components/previews/dough-boy-donuts"
 import { DtailsPetSalonPreview } from "@/components/previews/dtails-pet-salon"
 import { ElectricAndPlumbingPreview } from "@/components/previews/electric-and-plumbing"
@@ -33,6 +37,7 @@ import { MySistersDoughnutShopPreview } from "@/components/previews/my-sisters-d
 import { NationalBakeryPreview } from "@/components/previews/national-bakery"
 import { NikiBsPizzeriaPreview } from "@/components/previews/niki-bs-pizzeria"
 import { PlumbingSystemsPreview } from "@/components/previews/plumbing-systems"
+import { PremierAccountingTaxPreview } from "@/components/previews/premier-accounting-tax"
 import { PotomacBakeryPreview } from "@/components/previews/potomac-bakery"
 import { PrestigeMonumentPreview } from "@/components/previews/prestige-monument"
 import { RheinheimerAssociatesPreview } from "@/components/previews/rheinheimer-associates"
@@ -108,6 +113,11 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "kirchner-chiropractic-burlington-ks": KirchnerChiropracticPreview,
   "chapala-bakery-montebello-ca": ChapalaBakeryPreview,
   "azza-salon-and-day-spa-oswego-il": AzzaSalonAndDaySpaPreview,
+  "doodlums-barbecue-fruit-stand-woodbury-ga": DoodlumsBarbecueFruitStandPreview,
+  "cassinelli-landscaping-construction-dayton-nv": CassinelliLandscapingConstructionPreview,
+  "central-bakery-asheboro-nc": CentralBakeryPreview,
+  "premier-accounting-tax-newnan-ga": PremierAccountingTaxPreview,
+  "coweta-pool-fireplace-newnan-ga": CowetaPoolFireplacePreview,
 }
 
 export function LeadPreviewSite({ lead }: { lead: LeadPreview }) {
