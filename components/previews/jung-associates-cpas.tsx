@@ -32,7 +32,7 @@ const SERVICE_META: Record<string, { audiences: CategoryId[]; icon: IconName }> 
   "Tax preparation and planning": { audiences: ["individuals", "businesses", "nonprofits"], icon: "tax" },
   "IRS problem resolution": { audiences: ["individuals", "businesses", "nonprofits"], icon: "irs" },
   "Small business accounting": { audiences: ["businesses", "nonprofits"], icon: "books" },
-  "QuickBooks services": { audiences: ["businesses", "nonprofits"], icon: "books" },
+  "QuickBooks services": { audiences: ["businesses"], icon: "books" },
   Payroll: { audiences: ["businesses", "nonprofits"], icon: "payroll" },
   "Personal financial planning": { audiences: ["individuals"], icon: "plan" },
   "Estate planning": { audiences: ["individuals"], icon: "estate" },
@@ -171,7 +171,7 @@ export function JungAssociatesCpasPreview({ lead }: { lead: LeadPreview }) {
                 Individuals, businesses, and nonprofits.
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-center text-base leading-relaxed text-[#3E463C]">
-                Switch the audience. Services listed here are the firm’s published work, including QuickBooks services in plain text.
+                Switch the audience. Services listed here are the firm’s published work.
               </p>
             </Reveal>
             <div className="mt-8 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Client audiences">
@@ -196,8 +196,22 @@ export function JungAssociatesCpasPreview({ lead }: { lead: LeadPreview }) {
               })}
             </div>
             {category === "nonprofits" ? (
+              <div className="mx-auto mt-8 max-w-3xl border border-[#1C3A2E]/15 bg-[#1C3A2E] p-6 text-center text-[#F4F0E6] md:p-8">
+                <p className="text-[11px] font-semibold tracking-[0.2em] text-[#B08D57] uppercase">Nonprofit clients</p>
+                <p className={`${display} mt-3 text-3xl tracking-[-0.03em]`}>Services for nonprofits, from the Avon office.</p>
+                <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#F4F0E6]/78">
+                  Jung & Associates, CPAs, LLC serves individuals, businesses, and nonprofits. Call for a free initial consultation.
+                </p>
+              </div>
+            ) : null}
+            {category === "businesses" ? (
               <p className="mx-auto mt-6 max-w-xl text-center text-sm leading-relaxed text-[#3E463C]">
-                Jung & Associates, CPAs, LLC provides services for individuals, businesses, and nonprofits. The work below is the firm’s published service list.
+                Business work includes accounting, payroll, QuickBooks services, tax, IRS problem resolution, and business formation.
+              </p>
+            ) : null}
+            {category === "individuals" ? (
+              <p className="mx-auto mt-6 max-w-xl text-center text-sm leading-relaxed text-[#3E463C]">
+                Individual work includes tax preparation and planning, IRS problem resolution, personal financial planning, and estate planning.
               </p>
             ) : null}
             <div id="jung-panel" role="tabpanel" aria-labelledby={`jung-tab-${category}`} className="mt-8 grid gap-4 sm:grid-cols-2">

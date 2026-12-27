@@ -158,7 +158,7 @@ export function RosiesFarmhouseKitchenPreview({ lead }: { lead: LeadPreview }) {
               <span className="mt-2 block italic text-[#D8C4A0]">home-cooked Southern meals.</span>
             </h1>
             <p className="pv-hero-in pv-hero-in-3 mt-6 max-w-xl text-lg leading-relaxed text-[#EDE4D4]/78">
-              {lead.tagline} Family owned, with daily specials. Member of the South Cumberland Chamber of Commerce.
+              Family owned. Daily specials. Member of the South Cumberland Chamber of Commerce.
             </p>
             <p className="pv-hero-in pv-hero-in-4 mt-4 max-w-xl text-sm leading-relaxed text-[#D8C4A0]">{HOURS_NOTE}</p>
             <div className="pv-hero-in pv-hero-in-5 mt-8 flex flex-col gap-3 sm:flex-row">
