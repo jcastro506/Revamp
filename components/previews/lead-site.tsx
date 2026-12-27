@@ -4,6 +4,7 @@ import { AndrewsMobileShopWeldingPreview } from "@/components/previews/andrews-m
 import { AtAllenPreview } from "@/components/previews/at-allen"
 import { AzzaSalonAndDaySpaPreview } from "@/components/previews/azza-salon-and-day-spa"
 import { BanddAutoPreview } from "@/components/previews/bandd-auto"
+import { BergActivewearPreview } from "@/components/previews/berg-activewear"
 import { BennysPlacePreview } from "@/components/previews/bennys-place"
 import { BotkinsElectricPlumbingPreview } from "@/components/previews/botkins-electric-plumbing"
 import { CarefreeLandscapePreview } from "@/components/previews/carefree-landscape"
@@ -21,12 +22,15 @@ import { DelsAutomotivePreview } from "@/components/previews/dels-automotive"
 import { DetailedByBakerPreview } from "@/components/previews/detailed-by-baker"
 import { DoodlumsBarbecueFruitStandPreview } from "@/components/previews/doodlums-barbecue-fruit-stand"
 import { DoughBoyDonutsPreview } from "@/components/previews/dough-boy-donuts"
+import { DonaldLLoweAndSonsPreview } from "@/components/previews/donald-l-lowe-and-sons"
 import { DtailsPetSalonPreview } from "@/components/previews/dtails-pet-salon"
 import { ElectricAndPlumbingPreview } from "@/components/previews/electric-and-plumbing"
 import { GreenThumbServicesPreview } from "@/components/previews/green-thumb-services"
 import { HairAndNailDepotPreview } from "@/components/previews/hair-and-nail-depot"
+import { HollawaysBakeryPreview } from "@/components/previews/hollaways-bakery"
 import { JimThePlumberPreview } from "@/components/previews/jim-the-plumber"
 import { KirchnerChiropracticPreview } from "@/components/previews/kirchner-chiropractic"
+import { JungAssociatesCpasPreview } from "@/components/previews/jung-associates-cpas"
 import { JustMeatsPreview } from "@/components/previews/just-meats"
 import { KatyCertifiedAutoRepairPreview } from "@/components/previews/katy-certified-auto-repair"
 import { LakewoodLawncarePreview } from "@/components/previews/lakewood-lawncare"
@@ -41,6 +45,7 @@ import { PremierAccountingTaxPreview } from "@/components/previews/premier-accou
 import { PotomacBakeryPreview } from "@/components/previews/potomac-bakery"
 import { PrestigeMonumentPreview } from "@/components/previews/prestige-monument"
 import { RheinheimerAssociatesPreview } from "@/components/previews/rheinheimer-associates"
+import { RosiesFarmhouseKitchenPreview } from "@/components/previews/rosies-farmhouse-kitchen"
 import { RobAndNicolesBarberShopPreview } from "@/components/previews/rob-and-nicoles-barber-shop"
 import { RockyaadJamaicanPreview } from "@/components/previews/rockyaad-jamaican"
 import { SagesMeatMarketPreview } from "@/components/previews/sages-meat-market"
@@ -118,6 +123,11 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "central-bakery-asheboro-nc": CentralBakeryPreview,
   "premier-accounting-tax-newnan-ga": PremierAccountingTaxPreview,
   "coweta-pool-fireplace-newnan-ga": CowetaPoolFireplacePreview,
+  "donald-l-lowe-and-sons-monrovia-md": DonaldLLoweAndSonsPreview,
+  "berg-activewear-corinna-me": BergActivewearPreview,
+  "jung-associates-cpas-avon-ct": JungAssociatesCpasPreview,
+  "hollaways-bakery-brunswick-ga": HollawaysBakeryPreview,
+  "rosies-farmhouse-kitchen-tracy-city-tn": RosiesFarmhouseKitchenPreview,
 }
 
 export function LeadPreviewSite({ lead }: { lead: LeadPreview }) {

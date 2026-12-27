@@ -88,8 +88,8 @@ export function PreviewConsultDrawer({
           This drawer is part of the homepage preview. It does not submit to a live booking system. Call{" "}
           <a href={toTelHref(lead.phone)} className="font-semibold underline-offset-4 hover:underline">
             {lead.phone}
-          </a>{" "}
-          or email {lead.legalName ?? lead.businessName} directly.
+          </a>
+          {lead.email ? <> or email {lead.legalName ?? lead.businessName} directly.</> : <> to reach {lead.legalName ?? lead.businessName} directly.</>}
         </p>
         <div className="mt-6 min-w-0">
           <PreviewConsultForm lead={lead} theme={theme} />
@@ -193,7 +193,7 @@ export function PreviewConsultForm({
         className="mt-4 inline-flex min-h-12 w-full items-center justify-center px-4 text-sm font-semibold"
         style={{ backgroundColor: theme.ink, color: theme.paper }}
       >
-        Prepare call or email
+        {lead.email ? "Prepare call or email" : "Prepare a call"}
       </button>
       {ready ? (
         <div
@@ -201,14 +201,16 @@ export function PreviewConsultForm({
           style={{ borderColor: `${theme.accent}66`, backgroundColor: theme.field }}
           role="status"
         >
-          <p>This preview does not send the form. Continue with a direct call or email.</p>
+          <p>This preview does not send the form. Continue with a direct call{lead.email ? " or email" : ""}.</p>
           <div className="mt-3 flex flex-col gap-2">
             <a href={toTelHref(lead.phone)} className="inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:underline">
               Call {lead.phone}
             </a>
-            <a href={mailto} className="inline-flex min-h-11 items-center break-all underline-offset-4 hover:underline">
-              Email {lead.email}
-            </a>
+            {lead.email ? (
+              <a href={mailto} className="inline-flex min-h-11 items-center break-all underline-offset-4 hover:underline">
+                Email {lead.email}
+              </a>
+            ) : null}
           </div>
         </div>
       ) : null}
