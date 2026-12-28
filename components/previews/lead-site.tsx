@@ -45,11 +45,14 @@ import { PremierAccountingTaxPreview } from "@/components/previews/premier-accou
 import { PotomacBakeryPreview } from "@/components/previews/potomac-bakery"
 import { PrestigeMonumentPreview } from "@/components/previews/prestige-monument"
 import { RheinheimerAssociatesPreview } from "@/components/previews/rheinheimer-associates"
+import { RiverCitySepticAndExcavatingPreview } from "@/components/previews/river-city-septic-and-excavating"
 import { RosiesFarmhouseKitchenPreview } from "@/components/previews/rosies-farmhouse-kitchen"
 import { RobAndNicolesBarberShopPreview } from "@/components/previews/rob-and-nicoles-barber-shop"
 import { RockyaadJamaicanPreview } from "@/components/previews/rockyaad-jamaican"
 import { SagesMeatMarketPreview } from "@/components/previews/sages-meat-market"
 import { SantanaConcretePreview } from "@/components/previews/santana-concrete"
+import { ShySimonsPizzaPreview } from "@/components/previews/shy-simons-pizza"
+import { SignsAndLinesByStretchPreview } from "@/components/previews/signs-and-lines-by-stretch"
 import { StevensonContractingPreview } from "@/components/previews/stevenson-contracting"
 import { StoneLakesInsurancePreview } from "@/components/previews/stone-lakes-insurance"
 import { StudioBSalonPreview } from "@/components/previews/studio-b-salon"
@@ -61,6 +64,8 @@ import { TomTaylorElectricPreview } from "@/components/previews/tom-taylor-elect
 import { TriCountyPlumbingPreview } from "@/components/previews/tri-county-plumbing"
 import { TwinOaksLandscapePreview } from "@/components/previews/twin-oaks-landscape"
 import { WhiteRiverInsurancePreview } from "@/components/previews/white-river-insurance"
+import { WholeInTheWallHerbShoppePreview } from "@/components/previews/whole-in-the-wall-herb-shoppe"
+import { WrightsAutoServicePreview } from "@/components/previews/wrights-auto-service"
 import { YeagersAutoBodyPreview } from "@/components/previews/yeagers-auto-body"
 import type { LeadPreview } from "@/lib/preview-leads"
 
@@ -128,6 +133,11 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "jung-associates-cpas-avon-ct": JungAssociatesCpasPreview,
   "hollaways-bakery-brunswick-ga": HollawaysBakeryPreview,
   "rosies-farmhouse-kitchen-tracy-city-tn": RosiesFarmhouseKitchenPreview,
+  "signs-and-lines-by-stretch-waukesha-wi": SignsAndLinesByStretchPreview,
+  "whole-in-the-wall-herb-shoppe-woodland-park-co": WholeInTheWallHerbShoppePreview,
+  "river-city-septic-and-excavating-chillicothe-il": RiverCitySepticAndExcavatingPreview,
+  "shy-simons-pizza-council-id": ShySimonsPizzaPreview,
+  "wrights-auto-service-madison-wi": WrightsAutoServicePreview,
 }
 
 export function LeadPreviewSite({ lead }: { lead: LeadPreview }) {
