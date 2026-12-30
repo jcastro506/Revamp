@@ -54,6 +54,10 @@ import { PremierAccountingTaxPreview } from "@/components/previews/premier-accou
 import { PotomacBakeryPreview } from "@/components/previews/potomac-bakery"
 import { PrestigeMonumentPreview } from "@/components/previews/prestige-monument"
 import { RheinheimerAssociatesPreview } from "@/components/previews/rheinheimer-associates"
+import { BunkiePizzaShackPreview } from "@/components/previews/bunkie-pizza-shack"
+import { MainStreetMarketPreview } from "@/components/previews/main-street-market"
+import { ThePlantParkPreview } from "@/components/previews/the-plant-park"
+import { WascoTitlePreview } from "@/components/previews/wasco-title"
 import { RiverCitySepticAndExcavatingPreview } from "@/components/previews/river-city-septic-and-excavating"
 import { RosiesFarmhouseKitchenPreview } from "@/components/previews/rosies-farmhouse-kitchen"
 import { RobAndNicolesBarberShopPreview } from "@/components/previews/rob-and-nicoles-barber-shop"
@@ -153,6 +157,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "rosies-farmhouse-kitchen-tracy-city-tn": RosiesFarmhouseKitchenPreview,
   "signs-and-lines-by-stretch-waukesha-wi": SignsAndLinesByStretchPreview,
   "whole-in-the-wall-herb-shoppe-woodland-park-co": WholeInTheWallHerbShoppePreview,
+  "main-street-market-panama-ia": MainStreetMarketPreview,
+  "wasco-title-the-dalles-or": WascoTitlePreview,
+  "bunkie-pizza-shack-bunkie-la": BunkiePizzaShackPreview,
+  "the-plant-park-elizabeth-city-nc": ThePlantParkPreview,
   "river-city-septic-and-excavating-chillicothe-il": RiverCitySepticAndExcavatingPreview,
   "shy-simons-pizza-council-id": ShySimonsPizzaPreview,
   "wrights-auto-service-madison-wi": WrightsAutoServicePreview,
