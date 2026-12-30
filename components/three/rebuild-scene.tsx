@@ -5,7 +5,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import { Sparkles } from "@react-three/drei"
 import * as THREE from "three"
 import type { MotionValue } from "framer-motion"
-import { SITE_PAIRS, TEX_H, TEX_W } from "@/lib/site-textures"
+import { loadSitePhotos, SITE_PAIRS, TEX_H, TEX_W } from "@/lib/site-textures"
 
 const PANEL_W = 8
 const PANEL_H = PANEL_W * (TEX_H / TEX_W)
@@ -61,7 +61,7 @@ function useSiteTextures() {
       made.push(tex)
       return tex
     }
-    document.fonts.ready.then(() => {
+    Promise.all([document.fonts.ready, loadSitePhotos()]).then(() => {
       if (cancelled) return
       const fonts = {
         serif: cssFont("--font-display", "'Times New Roman', serif"),

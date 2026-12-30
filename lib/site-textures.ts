@@ -512,6 +512,21 @@ export function drawSalonNew(ctx: CanvasRenderingContext2D, fonts: Fonts) {
   })
 }
 
+let restaurantPhoto: HTMLImageElement | null = null
+
+/** Photos the canvases draw. Call before drawing; a failed load just leaves them out. */
+export function loadSitePhotos() {
+  return new Promise<void>((resolve) => {
+    const image = new Image()
+    image.onload = () => {
+      restaurantPhoto = image
+      resolve()
+    }
+    image.onerror = () => resolve()
+    image.src = "/demos/restaurant/hero.jpg"
+  })
+}
+
 export function drawRestaurantNew(ctx: CanvasRenderingContext2D, fonts: Fonts) {
   const W = TEX_W
   const { serif, sans } = fonts
@@ -532,49 +547,22 @@ export function drawRestaurantNew(ctx: CanvasRenderingContext2D, fonts: Fonts) {
   ctx.font = `600 21px ${sans}`
   ctx.fillText("Reserve a table", W - 268, 135)
 
-  // plate
-  const cx = 1130
-  const cy = 500
-  const glow = ctx.createRadialGradient(cx, cy, 40, cx, cy, 430)
-  glow.addColorStop(0, "rgba(228,87,46,0.35)")
-  glow.addColorStop(1, "rgba(228,87,46,0)")
-  ctx.fillStyle = glow
-  ctx.fillRect(cx - 450, cy - 450, 900, 900)
-  ctx.fillStyle = "#EFE6D8"
-  ctx.beginPath()
-  ctx.arc(cx, cy, 270, 0, Math.PI * 2)
-  ctx.fill()
-  ctx.fillStyle = "#E2D6C4"
-  ctx.beginPath()
-  ctx.arc(cx, cy, 200, 0, Math.PI * 2)
-  ctx.fill()
-  // pasta swirl
-  ctx.strokeStyle = "#E8B04B"
-  ctx.lineWidth = 9
-  ctx.lineCap = "round"
-  for (let r = 30; r < 170; r += 14) {
-    ctx.beginPath()
-    ctx.arc(cx + Math.sin(r) * 6, cy + Math.cos(r) * 6, r, r * 0.05, Math.PI * 1.7 + r * 0.05)
-    ctx.stroke()
+  // the dish, faded into the page on its left edge
+  if (restaurantPhoto) {
+    const py = 182
+    const ph = 580
+    const pw = (ph * restaurantPhoto.width) / restaurantPhoto.height
+    ctx.drawImage(restaurantPhoto, W - pw, py, pw, ph)
+    const fade = ctx.createLinearGradient(W - pw, 0, W - pw + 420, 0)
+    fade.addColorStop(0, "#17110D")
+    fade.addColorStop(1, "rgba(23,17,13,0)")
+    ctx.fillStyle = fade
+    ctx.fillRect(W - pw - 2, py, 424, ph)
   }
-  ctx.fillStyle = "#B8321F"
-  ctx.beginPath()
-  ctx.arc(cx - 20, cy - 10, 74, 0, Math.PI * 2)
-  ctx.fill()
-  ctx.fillStyle = "#4E8A3E"
-  ;[
-    [-40, -40],
-    [10, -30],
-    [-10, 20],
-  ].forEach(([dx, dy]) => {
-    ctx.beginPath()
-    ctx.ellipse(cx + dx, cy + dy, 22, 12, 0.6, 0, Math.PI * 2)
-    ctx.fill()
-  })
 
   ctx.fillStyle = "#E4572E"
   ctx.font = `600 18px ${sans}`
-  ctx.fillText("FAMILY KITCHEN · SINCE 1987", 80, 262)
+  ctx.fillText("FAMILY KITCHEN · SINCE 2011", 80, 262)
   ctx.fillStyle = cream
   ctx.font = `112px ${serif}`
   ctx.fillText("Sunday sauce,", 72, 380)
