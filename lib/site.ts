@@ -8,7 +8,7 @@
  */
 export const SITE_NAME = "Ryvia"
 
-export const CONTACT_EMAIL = "ryvia.ai@outlook.com"
+export const CONTACT_EMAIL = "josh@ryvia.ai"
 
 /** Live Stripe checkout links. Customers pay after they approve their preview. */
 export const STRIPE_REDESIGN_URL = "https://buy.stripe.com/dRm28rfpW7YF8FD4H04F202"
@@ -50,5 +50,14 @@ export function pageOpenGraph(input: { title: string; description: string; path?
     type: "website" as const,
     locale: "en_US",
     ...(input.path ? { url: input.path } : {}),
+  }
+}
+
+/** Twitter card fields that stay intact when a page adds its own title. */
+export function pageTwitter(input: { title: string; description: string }) {
+  return {
+    card: "summary_large_image" as const,
+    title: input.title,
+    description: input.description,
   }
 }
