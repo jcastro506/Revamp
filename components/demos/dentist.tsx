@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { Reveal } from "@/components/home/reveal"
 import { MadeBy, MobileBar, PhoneIcon, telHref } from "@/components/demos/shared"
 
@@ -17,6 +18,8 @@ function ToothIcon({ className = "h-6 w-6", color = "#fff" }: { className?: stri
     </svg>
   )
 }
+
+const IMG = "/demos/dentist"
 
 const SERVICES = [
   ["Cleanings & checkups", "Gentle, thorough, and done in under an hour."],
@@ -42,8 +45,8 @@ const VISIT = [
 const PLANS = ["Delta Dental", "MetLife", "Cigna", "Aetna", "Guardian", "United Concordia", "Humana", "Ameritas"]
 
 const DOCTORS = [
-  ["Dr. Priya Nair", "DDS, general & cosmetic", "Calm hands, clear explanations, and a soft spot for nervous patients.", ["#7FD6C2", TEAL]],
-  ["Dr. Sam Okafor", "DMD, family & implants", "Father of three. Great with kids, and with grown-ups who haven’t been in a while.", ["#A9D8F5", "#2F6E9E"]],
+  ["Dr. Priya Nair", "DDS, general & cosmetic", "Calm hands, clear explanations, and a soft spot for nervous patients.", "nair"],
+  ["Dr. Sam Okafor", "DMD, family & implants", "Father of three. Great with kids, and with grown-ups who haven’t been in a while.", "okafor"],
 ] as const
 
 const FAQ = [
@@ -110,8 +113,8 @@ export function DentistDemo() {
           <Reveal delay={0.1}>
             <div className="relative mx-auto aspect-square w-full max-w-[460px]">
               <div className="blob absolute inset-6 opacity-50" style={{ background: MINT, animationDelay: "-4s" }} />
-              <div className="blob relative flex h-full w-full items-center justify-center" style={{ background: `linear-gradient(140deg, #7FD6C2, ${TEAL})` }}>
-                <ToothIcon className="h-1/2 w-1/2 drop-shadow-[0_20px_30px_rgba(0,0,0,0.18)]" />
+              <div className="blob relative h-full w-full overflow-hidden" style={{ background: MINT }}>
+                <Image src={`${IMG}/family.jpg`} alt="A mother and daughter laughing together" fill priority sizes="(min-width: 768px) 460px, 100vw" className="object-cover" />
               </div>
               <div className="absolute bottom-2 -left-2 rounded-2xl bg-white p-4 shadow-xl sm:-left-10">
                 <p className="text-sm font-semibold">Open evenings</p>
@@ -126,13 +129,34 @@ export function DentistDemo() {
         </div>
       </section>
 
+      {/* Office */}
+      <section className="px-4 pb-4">
+        <div className="relative mx-auto aspect-[4/3] max-w-7xl overflow-hidden rounded-[40px] md:aspect-[21/9]">
+          <Image src={`${IMG}/office.jpg`} alt="A bright treatment room looking out on a garden" fill sizes="(min-width: 1280px) 1280px, 100vw" className="object-cover" />
+          <p className="absolute bottom-4 left-4 max-w-[16rem] rounded-2xl bg-white/95 p-4 text-[15px] font-medium shadow-lg sm:bottom-8 sm:left-8">
+            A garden view from the chair. Headphones and a blanket if you want them.
+          </p>
+        </div>
+      </section>
+
       {/* Services */}
       <section id="services" className="scroll-mt-24" style={{ background: SOFT }}>
         <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28">
           <Reveal>
             <h2 className="max-w-xl text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Everything your smile needs, in one place.</h2>
           </Reveal>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid items-center gap-8 md:grid-cols-2">
+            <Reveal>
+              <div className="relative aspect-square overflow-hidden rounded-[32px] md:aspect-[5/4]">
+                <Image src={`${IMG}/kids.jpg`} alt="A boy giving a thumbs up from the dental chair" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-[center_35%]" />
+              </div>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <h3 className="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">Kids leave giving a thumbs up.</h3>
+              <p className="mt-4 max-w-md text-lg opacity-70">We show them every tool before we use it, go at their pace, and there’s a sticker drawer at the end.</p>
+            </Reveal>
+          </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map(([t, d], i) => (
               <Reveal key={t} delay={(i % 3) * 0.06}>
                 <div className="h-full rounded-[28px] bg-white p-7 shadow-[0_10px_40px_-24px_rgba(14,124,107,0.5)] transition hover:-translate-y-1">
@@ -154,6 +178,9 @@ export function DentistDemo() {
           <Reveal>
             <h2 className="text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Modern tools, so visits are shorter.</h2>
             <p className="mt-5 max-w-sm text-lg opacity-70">Less waiting, less discomfort, fewer return trips.</p>
+            <div className="relative mt-8 aspect-square max-w-md overflow-hidden rounded-[32px]">
+              <Image src={`${IMG}/scan.jpg`} alt="A handheld 3D scanner beside a scan of a full set of teeth" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+            </div>
           </Reveal>
           <div className="grid gap-4">
             {TECH.map(([t, d], i) => (
@@ -234,13 +261,13 @@ export function DentistDemo() {
             <h2 className="text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">Meet your dentists</h2>
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {DOCTORS.map(([n, r, b, [a, c]], i) => (
+            {DOCTORS.map(([n, r, b, img], i) => (
               <Reveal key={n} delay={i * 0.08}>
-                <div className="flex h-full flex-col gap-6 rounded-[32px] bg-white p-8 sm:flex-row sm:items-center">
-                  <div className="blob flex h-32 w-32 shrink-0 items-center justify-center text-4xl font-semibold text-white" style={{ background: `linear-gradient(140deg, ${a}, ${c})` }}>
-                    {n.split(" ").slice(-1)[0][0]}
+                <div className="h-full overflow-hidden rounded-[32px] bg-white">
+                  <div className="relative aspect-square sm:aspect-[4/3]">
+                    <Image src={`${IMG}/${img}.jpg`} alt={n} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-[center_20%]" />
                   </div>
-                  <div>
+                  <div className="p-8">
                     <h3 className="text-2xl font-semibold">{n}</h3>
                     <p className="font-medium" style={{ color: TEAL }}>{r}</p>
                     <p className="mt-2 opacity-70">{b}</p>
@@ -331,7 +358,7 @@ export function DentistDemo() {
           <p className="mt-2">Forms · Insurance · Membership</p>
         </div>
         <p className="flex justify-between text-sm opacity-60 md:col-span-4">
-          <span>© {new Date().getFullYear()} Northshore Family Dental</span>
+          <span>© {new Date().getFullYear()} Northshore Family Dental · Demo site · AI-generated imagery</span>
           <MadeBy />
         </p>
       </footer>
@@ -351,8 +378,8 @@ export function DentistPoster() {
       <span className="relative mx-4 mt-4 w-fit rounded-full px-3 py-1.5 text-[10px] font-semibold text-white" style={{ background: TEAL }}>
         Book your first visit
       </span>
-      <div className="blob absolute -right-6 -bottom-8 flex h-36 w-36 items-center justify-center" style={{ background: `linear-gradient(140deg, #7FD6C2, ${TEAL})` }}>
-        <ToothIcon className="h-1/2 w-1/2" />
+      <div className="blob absolute -right-6 -bottom-8 h-40 w-40 overflow-hidden">
+        <Image src={`${IMG}/family.jpg`} alt="" fill sizes="200px" className="object-cover" />
       </div>
     </div>
   )
