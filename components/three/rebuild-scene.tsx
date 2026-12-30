@@ -15,7 +15,7 @@ const PANEL_H = PANEL_W * (TEX_H / TEX_W)
 const HOLD_OLD = 1.5
 const BUILD = 2.6
 const HOLD_NEW = 3.0
-const WIPE = 1.1
+const WIPE = 0.5
 const CYCLE = HOLD_OLD + BUILD + HOLD_NEW + WIPE
 const NOW_YEAR = 2026
 
