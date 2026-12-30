@@ -22,6 +22,11 @@ import { DelsAutomotivePreview } from "@/components/previews/dels-automotive"
 import { DetailedByBakerPreview } from "@/components/previews/detailed-by-baker"
 import { DoodlumsBarbecueFruitStandPreview } from "@/components/previews/doodlums-barbecue-fruit-stand"
 import { DoughBoyDonutsPreview } from "@/components/previews/dough-boy-donuts"
+import { TheChickenHutPreview } from "@/components/previews/the-chicken-hut"
+import { SummitRestorationPreview } from "@/components/previews/summit-restoration"
+import { SnydersLockAndKeyPreview } from "@/components/previews/snyders-lock-and-key"
+import { TraditionalOkinawanKarateOfKinnelonPreview } from "@/components/previews/traditional-okinawan-karate-of-kinnelon"
+import { AbcSalonPreview } from "@/components/previews/abc-salon"
 import { DonaldLLoweAndSonsPreview } from "@/components/previews/donald-l-lowe-and-sons"
 import { DtailsPetSalonPreview } from "@/components/previews/dtails-pet-salon"
 import { ElectricAndPlumbingPreview } from "@/components/previews/electric-and-plumbing"
@@ -128,6 +133,11 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "central-bakery-asheboro-nc": CentralBakeryPreview,
   "premier-accounting-tax-newnan-ga": PremierAccountingTaxPreview,
   "coweta-pool-fireplace-newnan-ga": CowetaPoolFireplacePreview,
+  "the-chicken-hut-durham-nc": TheChickenHutPreview,
+  "summit-restoration-las-vegas-nv": SummitRestorationPreview,
+  "snyders-lock-and-key-kendallville-in": SnydersLockAndKeyPreview,
+  "traditional-okinawan-karate-of-kinnelon-butler-nj": TraditionalOkinawanKarateOfKinnelonPreview,
+  "abc-salon-wagoner-ok": AbcSalonPreview,
   "donald-l-lowe-and-sons-monrovia-md": DonaldLLoweAndSonsPreview,
   "berg-activewear-corinna-me": BergActivewearPreview,
   "jung-associates-cpas-avon-ct": JungAssociatesCpasPreview,
