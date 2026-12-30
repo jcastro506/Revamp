@@ -71,11 +71,21 @@ import { SantanaConcretePreview } from "@/components/previews/santana-concrete"
 import { ShySimonsPizzaPreview } from "@/components/previews/shy-simons-pizza"
 import { SignsAndLinesByStretchPreview } from "@/components/previews/signs-and-lines-by-stretch"
 import { StevensonContractingPreview } from "@/components/previews/stevenson-contracting"
+import { PencareTotalOfficePreview } from "@/components/previews/pencare-total-office"
+import { FinnConstructionCabinetryPreview } from "@/components/previews/finn-construction-cabinetry"
+import { MayberryInsurancePreview } from "@/components/previews/mayberry-insurance"
+import { WestHennepinAutoTirePreview } from "@/components/previews/west-hennepin-auto-tire"
+import { HeyenTaxAccountingPreview } from "@/components/previews/heyen-tax-accounting"
 import { StoneLakesInsurancePreview } from "@/components/previews/stone-lakes-insurance"
 import { StudioBSalonPreview } from "@/components/previews/studio-b-salon"
 import { SymphonyCleanersPreview } from "@/components/previews/symphony-cleaners"
 import { TarletonOakPreview } from "@/components/previews/tarleton-oak"
 import { TastylandPreview } from "@/components/previews/tastyland"
+import { AndysLawnLandscapePreview } from "@/components/previews/andys-lawn-landscape"
+import { EmergencyPestControlPreview } from "@/components/previews/emergency-pest-control"
+import { HometownFurniturePreview } from "@/components/previews/hometown-furniture"
+import { ThompsonMovingStoragePreview } from "@/components/previews/thompson-moving-storage"
+import { WinnsboroSmilesPreview } from "@/components/previews/winnsboro-smiles"
 import { TomsAutoPreview } from "@/components/previews/toms-auto"
 import { TomTaylorElectricPreview } from "@/components/previews/tom-taylor-electric"
 import { TriCountyPlumbingPreview } from "@/components/previews/tri-county-plumbing"
@@ -97,6 +107,11 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "national-bakery-deli-milwaukee-wi": NationalBakeryPreview,
   "potomac-bakery-pittsburgh-pa": PotomacBakeryPreview,
   "lanier-plumbing-austin-tx": LanierPlumbingPreview,
+  "winnsboro-smiles-winnsboro-sc": WinnsboroSmilesPreview,
+  "andys-lawn-landscape-kirksville-mo": AndysLawnLandscapePreview,
+  "hometown-furniture-west-jefferson-nc": HometownFurniturePreview,
+  "emergency-pest-control-hayes-va": EmergencyPestControlPreview,
+  "thompson-moving-storage-orland-park-il": ThompsonMovingStoragePreview,
   "toms-auto-service-apollo-pa": TomsAutoPreview,
   "symphony-cleaners-new-york-ny": SymphonyCleanersPreview,
   "tri-county-plumbing-gresham-or": TriCountyPlumbingPreview,
@@ -117,6 +132,11 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "botkins-electric-plumbing-co-inc-botkins-oh": BotkinsElectricPlumbingPreview,
   "rheinheimer-associates-oakland-ca": RheinheimerAssociatesPreview,
   "lippman-associates-cpas-walnut-creek-ca": LippmanAssociatesPreview,
+  "pencare-total-office-north-wilkesboro-nc": PencareTotalOfficePreview,
+  "finn-construction-cabinetry-philomath-or": FinnConstructionCabinetryPreview,
+  "mayberry-insurance-vernal-ut": MayberryInsurancePreview,
+  "west-hennepin-auto-tire-rockford-mn": WestHennepinAutoTirePreview,
+  "heyen-tax-accounting-milford-ne": HeyenTaxAccountingPreview,
   "stone-lakes-insurance-associates-elk-grove-ca": StoneLakesInsurancePreview,
   "santana-concrete-inc-riverside-ca": SantanaConcretePreview,
   "dels-automotive-service-suquamish-wa": DelsAutomotivePreview,
