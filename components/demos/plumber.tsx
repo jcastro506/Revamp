@@ -1,17 +1,30 @@
 "use client"
 
-import dynamic from "next/dynamic"
+import { useState } from "react"
+import Image from "next/image"
 import { Reveal } from "@/components/home/reveal"
-import { TradeArt } from "@/components/preview/trade-art"
 import { MadeBy, MobileBar, PhoneIcon, telHref } from "@/components/demos/shared"
-import { use3D } from "@/components/demos/three/use-3d"
-
-const PipesScene = dynamic(() => import("@/components/demos/three/pipes"), { ssr: false })
 
 const PHONE = "(631) 555-0142"
 const NAVY = "#0B1F33"
 const YELLOW = "#FFD23F"
 const g = "[font-family:var(--f-grotesk),sans-serif]"
+
+const IMG = "/demos/plumber"
+
+const TRIAGE = [
+  ["Burst or leaking pipe", "Shut the main valve now, clockwise until it stops.", "Usually there within the hour", "leak"],
+  ["No hot water", "Check the breaker or pilot light. Don’t keep relighting it.", "Same-day repair or replacement", "heater"],
+  ["Clogged or backed-up drain", "Stop running water, and skip the chemical cleaner.", "Camera on the line the same day", "drain"],
+  ["Basement taking on water", "Stay out if water is near outlets. Call us first.", "Priority dispatch, day or night", "sump"],
+]
+
+const SHOWCASE = [
+  ["drain", "Camera before we dig", "You watch the inside of your own pipe on screen, so you know what’s wrong before you pay to fix it."],
+  ["heater", "Installs that look right", "Level, labeled shut-offs, and copper run straight. The next person to see it will notice."],
+  ["bath", "Bathrooms, start to finish", "Tile, glass, fixtures and the plumbing behind them, with one crew and one price."],
+  ["sump", "Dry when the power’s out", "A new pump with battery backup, tested in front of you before we leave."],
+]
 
 const SERVICES = [
   ["Leaks & burst pipes", "Found fast with thermal and acoustic tools, fixed right, and the wall patched clean."],
@@ -74,13 +87,45 @@ function Section({ id, children, className = "" }: { id?: string; children: Reac
   )
 }
 
+function Triage({ tel }: { tel: string }) {
+  const [i, setI] = useState(0)
+  const [, todo, eta] = TRIAGE[i]
+  return (
+    <div className="rounded-[28px] bg-white p-5 text-[#0B1F33] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.6)] sm:p-7">
+      <p className="text-xl font-bold tracking-[-0.02em]">What’s going on?</p>
+      <div className="mt-4 grid grid-cols-2 gap-2">
+        {TRIAGE.map(([label], n) => (
+          <button
+            key={label}
+            type="button"
+            aria-pressed={i === n}
+            onClick={() => setI(n)}
+            className={`rounded-xl border-2 px-3 py-3 text-left text-sm leading-tight font-bold transition ${i === n ? "border-[#0B1F33] bg-[#FFD23F]" : "border-black/10 hover:border-black/30"}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite" className="mt-4 rounded-2xl bg-[#F3F6F9] p-4">
+        <p className="text-[11px] font-bold tracking-[0.18em] text-black/50 uppercase">Do this now</p>
+        <p className="mt-1.5 min-h-[3rem] font-medium">{todo}</p>
+        <p className="mt-3 flex items-center gap-2 border-t border-black/10 pt-3 text-sm font-bold">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" /> {eta}
+        </p>
+      </div>
+      <a href={tel} className="mt-4 flex items-center justify-center gap-2.5 rounded-2xl py-4 text-lg font-bold text-white" style={{ background: NAVY }}>
+        <PhoneIcon className="h-5 w-5" /> Call {PHONE}
+      </a>
+    </div>
+  )
+}
+
 function H2({ children }: { children: React.ReactNode }) {
   return <h2 className="max-w-3xl text-5xl leading-[0.95] font-bold tracking-[-0.045em] sm:text-6xl">{children}</h2>
 }
 
 export function PlumberDemo() {
   const tel = telHref(PHONE)
-  const can3D = use3D()
   return (
     <div className={`min-h-screen bg-white pb-24 text-[#0B1F33] md:pb-0 ${g}`} style={{ "--font-display": "var(--f-grotesk)" } as React.CSSProperties}>
       <div className="px-4 py-2.5 text-center text-sm font-medium" style={{ background: YELLOW }}>
@@ -102,6 +147,7 @@ export function PlumberDemo() {
             </span>
           </a>
           <nav className="hidden gap-7 text-[15px] font-medium text-black/70 lg:flex">
+            <a href="#work" className="hover:text-black">Our work</a>
             <a href="#services" className="hover:text-black">Services</a>
             <a href="#pricing" className="hover:text-black">Pricing</a>
             <a href="#care" className="hover:text-black">Care Club</a>
@@ -115,62 +161,56 @@ export function PlumberDemo() {
       </header>
 
       {/* Hero */}
-      <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pt-12 pb-16 sm:px-8 md:grid-cols-[1.1fr_0.9fr] md:pt-20 md:pb-24">
-        <div>
+      <section className="relative overflow-hidden text-white" style={{ background: NAVY }}>
+        <div className="relative h-[46svh] min-h-[320px] md:absolute md:inset-0 md:h-auto">
+          <Image src={`${IMG}/hero.jpg`} alt="A Harbor & Main plumber tightening a copper fitting under a kitchen sink" fill priority sizes="100vw" className="object-cover object-[76%_center] md:object-center" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F33] via-transparent to-transparent md:bg-gradient-to-r md:from-[#0B1F33] md:via-[#0B1F33]/70 md:to-transparent" />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-5 pb-32 sm:px-8 md:flex md:min-h-[640px] md:flex-col md:justify-center md:pt-20 md:pb-44 lg:min-h-[720px]">
           <Reveal>
-            <p className="inline-flex items-center gap-2 rounded-full bg-[#0B1F33]/[0.06] px-3.5 py-1.5 text-sm font-medium">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" /> Plumbers on call now · Port Jefferson, NY
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-medium backdrop-blur">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" /> Plumbers on call now · Port Jefferson, NY
             </p>
           </Reveal>
           <Reveal delay={0.06}>
-            <h1 className="mt-6 text-[3.2rem] leading-[0.92] font-bold tracking-[-0.05em] sm:text-7xl lg:text-[6.2rem]">
+            <h1 className="mt-6 text-[3.4rem] leading-[0.9] font-bold tracking-[-0.055em] sm:text-7xl lg:text-[6.6rem]">
               Water where
               <br />
-              it{" "}
-              <span className="relative isolate inline-block">
-                belongs.
-                <span className="absolute -bottom-1 left-0 -z-10 h-5 w-full sm:h-7" style={{ background: YELLOW }} />
-              </span>
+              it <span style={{ color: YELLOW }}>belongs.</span>
             </h1>
           </Reveal>
           <Reveal delay={0.12}>
-            <p className="mt-7 max-w-md text-lg leading-relaxed text-black/70">
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-white/80">
               Licensed plumbers for the North Shore. Upfront prices, clean boots, and most jobs fixed on the first visit.
             </p>
           </Reveal>
           <Reveal delay={0.18}>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a href={tel} className="inline-flex items-center justify-center gap-2.5 rounded-2xl px-7 py-5 text-lg font-bold shadow-[0_14px_40px_-12px_rgba(255,210,63,0.9)] transition hover:-translate-y-0.5" style={{ background: YELLOW }}>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href={tel} className="inline-flex items-center justify-center gap-2.5 rounded-2xl px-7 py-5 text-lg font-bold text-[#0B1F33] transition hover:-translate-y-0.5" style={{ background: YELLOW }}>
                 <PhoneIcon className="h-5 w-5" /> Call {PHONE}
               </a>
-              <a href="#services" className="inline-flex items-center justify-center rounded-2xl border-2 border-[#0B1F33] px-7 py-5 text-lg font-bold transition hover:bg-[#0B1F33] hover:text-white">
-                What we fix
+              <a href="#work" className="inline-flex items-center justify-center rounded-2xl border-2 border-white/40 px-7 py-5 text-lg font-bold transition hover:bg-white hover:text-[#0B1F33]">
+                See our work
               </a>
             </div>
           </Reveal>
         </div>
-        <Reveal delay={0.1}>
-          <div className="relative overflow-hidden rounded-[32px] p-6" style={{ background: `radial-gradient(80% 70% at 70% 30%, #1E4A75, ${NAVY})` }}>
-            {can3D ? (
-              <div className="mx-auto aspect-square w-full max-w-[460px]">
-                <PipesScene />
-              </div>
-            ) : (
-              <TradeArt kind="plumbing" glow="#7FD8FF" className="mx-auto w-full max-w-[440px]" />
-            )}
-            <div className="absolute right-5 bottom-5 left-5 rounded-2xl bg-white/95 p-4 backdrop-blur sm:right-auto sm:w-72">
-              {STEPS.map(([t], i) => (
-                <div key={t} className="flex items-center gap-3 py-1.5 text-[15px] font-medium">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold" style={{ background: YELLOW }}>
-                    {i + 1}
-                  </span>
-                  {t}
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
       </section>
+
+      <div className="relative z-10 mx-auto -mt-24 grid max-w-7xl items-end gap-8 px-5 sm:px-8 md:-mt-32 lg:grid-cols-[1fr_440px]">
+        <ul className="order-2 grid grid-cols-3 gap-4 pb-2 lg:order-1">
+          {[["38 min", "typical arrival"], ["4.9★", "612 reviews"], ["2009", "family-run since"]].map(([n, l]) => (
+            <li key={l} className="border-t-2 border-[#0B1F33] pt-3">
+              <span className="block text-3xl font-bold tracking-[-0.04em] sm:text-5xl">{n}</span>
+              <span className="text-sm text-black/60">{l}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="order-1 lg:order-2">
+          <Triage tel={tel} />
+        </div>
+      </div>
+      <div className="h-16" />
 
       {/* Trust bar */}
       <section style={{ background: NAVY }} className="text-white">
@@ -182,6 +222,29 @@ export function PlumberDemo() {
           ))}
         </div>
       </section>
+
+      {/* Work */}
+      <Section id="work">
+        <Reveal>
+          <H2>Work you’d be happy to show the neighbors.</H2>
+        </Reveal>
+        <div className="mt-14 space-y-16 md:space-y-28">
+          {SHOWCASE.map(([img, t, d], i) => (
+            <Reveal key={t}>
+              <div className="grid items-center gap-6 md:grid-cols-2 md:gap-14">
+                <div className={`relative aspect-square overflow-hidden rounded-[32px] sm:aspect-[5/4] ${i % 2 ? "md:order-2" : ""}`}>
+                  <Image src={`${IMG}/${img}.jpg`} alt={t} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition duration-700 hover:scale-105" />
+                </div>
+                <div>
+                  <span className="inline-block rounded-lg px-3 py-1 text-sm font-bold" style={{ background: YELLOW }}>0{i + 1}</span>
+                  <h3 className="mt-5 text-4xl leading-[0.95] font-bold tracking-[-0.04em] sm:text-5xl">{t}</h3>
+                  <p className="mt-4 max-w-md text-lg text-black/65">{d}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
 
       {/* Services */}
       <Section id="services">
@@ -212,6 +275,9 @@ export function PlumberDemo() {
               <a href={tel} className="mt-8 inline-flex items-center gap-2 rounded-xl px-6 py-4 font-bold text-[#0B1F33]" style={{ background: YELLOW }}>
                 <PhoneIcon /> Then call {PHONE}
               </a>
+              <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-3xl">
+                <Image src={`${IMG}/leak.jpg`} alt="A hand closing a shut-off valve beside a burst copper pipe" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+              </div>
             </Reveal>
             <ol className="grid gap-4">
               {NOW.map(([t, d], i) => (
@@ -315,19 +381,8 @@ export function PlumberDemo() {
       <Section>
         <div className="grid items-center gap-12 md:grid-cols-2">
           <Reveal>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[32px]" style={{ background: `linear-gradient(150deg, #1E4A75, ${NAVY})` }}>
-              <svg viewBox="0 0 400 300" className="absolute inset-0 h-full w-full" aria-hidden>
-                <rect x="70" y="150" width="240" height="90" rx="16" fill="#fff" />
-                <rect x="250" y="120" width="80" height="70" rx="12" fill="#fff" />
-                <rect x="262" y="132" width="56" height="34" rx="6" fill="#B9D3EA" />
-                <rect x="90" y="175" width="140" height="22" rx="6" fill={YELLOW} />
-                <text x="98" y="191" fontSize="14" fontWeight="700" fill={NAVY} fontFamily="sans-serif">HARBOR &amp; MAIN</text>
-                <circle cx="130" cy="245" r="24" fill="#1a1a1a" />
-                <circle cx="270" cy="245" r="24" fill="#1a1a1a" />
-                <circle cx="130" cy="245" r="10" fill="#888" />
-                <circle cx="270" cy="245" r="10" fill="#888" />
-                <path d="M0 270 H400" stroke="#ffffff33" strokeWidth="2" strokeDasharray="20 14" />
-              </svg>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[32px]">
+              <Image src={`${IMG}/brothers.jpg`} alt="Mike and Danny Harbor beside their van" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
             </div>
           </Reveal>
           <Reveal delay={0.08}>
@@ -433,7 +488,7 @@ export function PlumberDemo() {
         </div>
         <div className="border-t border-white/10">
           <p className="mx-auto flex max-w-7xl justify-between px-5 py-5 text-sm text-white/55 sm:px-8">
-            <span>© {new Date().getFullYear()} Harbor &amp; Main Plumbing</span>
+            <span>© {new Date().getFullYear()} Harbor &amp; Main Plumbing · Demo site · AI-generated imagery</span>
             <MadeBy />
           </p>
         </div>
@@ -445,20 +500,19 @@ export function PlumberDemo() {
 
 export function PlumberPoster() {
   return (
-    <div className={`flex h-full flex-col overflow-hidden bg-white text-[#0B1F33] ${g}`}>
-      <div className="py-1 text-center text-[8px] font-semibold" style={{ background: YELLOW }}>We pick up 24/7</div>
-      <div className="flex items-center justify-between px-4 py-2.5 text-[10px] font-bold">
-        <span>Harbor &amp; Main</span>
-        <span className="rounded-md px-2 py-1 text-white" style={{ background: NAVY }}>Call now</span>
+    <div className={`relative h-full overflow-hidden text-white ${g}`} style={{ background: NAVY }}>
+      <Image src={`${IMG}/hero.jpg`} alt="" fill sizes="400px" className="object-cover object-[76%_center]" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F33] via-[#0B1F33]/30 to-transparent" />
+      <div className="absolute inset-x-0 top-0 py-1 text-center text-[8px] font-semibold text-[#0B1F33]" style={{ background: YELLOW }}>We pick up 24/7</div>
+      <div className="absolute inset-x-0 top-5 flex items-center justify-between px-4 text-[10px] font-bold">
+        <span className="rounded-md bg-[#0B1F33]/80 px-2 py-1">Harbor &amp; Main</span>
+        <span className="rounded-md px-2 py-1 text-[#0B1F33]" style={{ background: YELLOW }}>Call now</span>
       </div>
-      <div className="px-4">
-        <p className="text-[30px] leading-[0.9] font-bold tracking-[-0.05em]">
-          Water where it <span style={{ background: YELLOW }}>belongs.</span>
-        </p>
-      </div>
-      <div className="m-3 mt-auto overflow-hidden rounded-2xl p-2" style={{ background: NAVY }}>
-        <TradeArt kind="plumbing" glow="#7FD8FF" className="mx-auto h-28 w-auto" />
-      </div>
+      <p className="absolute bottom-3 left-4 text-[30px] leading-[0.9] font-bold tracking-[-0.05em]">
+        Water where it
+        <br />
+        <span style={{ color: YELLOW }}>belongs.</span>
+      </p>
     </div>
   )
 }

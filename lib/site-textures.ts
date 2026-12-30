@@ -107,26 +107,33 @@ export function drawNewSite(
   g.addColorStop(1, "#0D1117")
   ctx.fillStyle = g
   ctx.fillRect(gx, gy, gw, gh)
-  // pipes
-  ctx.strokeStyle = "#C9A27A"
-  ctx.lineCap = "round"
-  ctx.lineWidth = 34
-  ctx.beginPath()
-  ctx.moveTo(gx - 20, gy + 380)
-  ctx.lineTo(gx + 300, gy + 380)
-  ctx.arcTo(gx + 380, gy + 380, gx + 380, gy + 300, 80)
-  ctx.lineTo(gx + 380, gy + 140)
-  ctx.arcTo(gx + 380, gy + 60, gx + 460, gy + 60, 80)
-  ctx.lineTo(gx + gw + 20, gy + 60)
-  ctx.stroke()
-  ctx.strokeStyle = "#E8C49C"
-  ctx.lineWidth = 8
-  ctx.stroke()
-  const glow = ctx.createRadialGradient(gx + 520, gy + 330, 10, gx + 520, gy + 330, 300)
-  glow.addColorStop(0, "rgba(255,90,31,0.55)")
-  glow.addColorStop(1, "rgba(255,90,31,0)")
-  ctx.fillStyle = glow
-  ctx.fillRect(gx, gy, gw, gh)
+  const plumberPhoto = photos.plumber
+  if (plumberPhoto) {
+    // fill the panel, keeping the plumber (right side of the shot) in frame
+    const pw = (gh * plumberPhoto.width) / plumberPhoto.height
+    ctx.drawImage(plumberPhoto, gx + gw - pw + 40, gy, pw, gh)
+  } else {
+    // pipes
+    ctx.strokeStyle = "#C9A27A"
+    ctx.lineCap = "round"
+    ctx.lineWidth = 34
+    ctx.beginPath()
+    ctx.moveTo(gx - 20, gy + 380)
+    ctx.lineTo(gx + 300, gy + 380)
+    ctx.arcTo(gx + 380, gy + 380, gx + 380, gy + 300, 80)
+    ctx.lineTo(gx + 380, gy + 140)
+    ctx.arcTo(gx + 380, gy + 60, gx + 460, gy + 60, 80)
+    ctx.lineTo(gx + gw + 20, gy + 60)
+    ctx.stroke()
+    ctx.strokeStyle = "#E8C49C"
+    ctx.lineWidth = 8
+    ctx.stroke()
+    const glow = ctx.createRadialGradient(gx + 520, gy + 330, 10, gx + 520, gy + 330, 300)
+    glow.addColorStop(0, "rgba(255,90,31,0.55)")
+    glow.addColorStop(1, "rgba(255,90,31,0)")
+    ctx.fillStyle = glow
+    ctx.fillRect(gx, gy, gw, gh)
+  }
   ctx.restore()
 
   // Trust chips
@@ -512,19 +519,29 @@ export function drawSalonNew(ctx: CanvasRenderingContext2D, fonts: Fonts) {
   })
 }
 
-let restaurantPhoto: HTMLImageElement | null = null
+const photos: Record<string, HTMLImageElement | undefined> = {}
+
+const PHOTO_SOURCES = {
+  plumber: "/demos/plumber/hero.jpg",
+  restaurant: "/demos/restaurant/hero.jpg",
+}
 
 /** Photos the canvases draw. Call before drawing; a failed load just leaves them out. */
 export function loadSitePhotos() {
-  return new Promise<void>((resolve) => {
-    const image = new Image()
-    image.onload = () => {
-      restaurantPhoto = image
-      resolve()
-    }
-    image.onerror = () => resolve()
-    image.src = "/demos/restaurant/hero.jpg"
-  })
+  return Promise.all(
+    Object.entries(PHOTO_SOURCES).map(
+      ([key, src]) =>
+        new Promise<void>((resolve) => {
+          const image = new Image()
+          image.onload = () => {
+            photos[key] = image
+            resolve()
+          }
+          image.onerror = () => resolve()
+          image.src = src
+        }),
+    ),
+  )
 }
 
 export function drawRestaurantNew(ctx: CanvasRenderingContext2D, fonts: Fonts) {
@@ -548,6 +565,7 @@ export function drawRestaurantNew(ctx: CanvasRenderingContext2D, fonts: Fonts) {
   ctx.fillText("Reserve a table", W - 268, 135)
 
   // the dish, faded into the page on its left edge
+  const restaurantPhoto = photos.restaurant
   if (restaurantPhoto) {
     const py = 182
     const ph = 580
