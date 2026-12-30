@@ -114,8 +114,8 @@ export function TraditionalOkinawanKarateOfKinnelonPreview({ lead }: { lead: Lea
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
           <a href="#content" className="min-w-0">
-            <p className={`${display} truncate text-[1.05rem] leading-none tracking-[-0.03em] text-[#F3EDE2] sm:text-[1.25rem]`}>
-              Okinawan Karate of Kinnelon
+            <p className={`${display} text-[0.98rem] leading-tight tracking-[-0.03em] text-[#F3EDE2] sm:text-[1.15rem]`}>
+              Traditional Okinawan Karate of Kinnelon
             </p>
             <p className="mt-1 text-[10px] font-semibold tracking-[0.2em] text-[#E07064] uppercase">Butler · Route 23</p>
           </a>
@@ -194,7 +194,7 @@ export function TraditionalOkinawanKarateOfKinnelonPreview({ lead }: { lead: Lea
                 <div>
                   <dt className="text-[11px] tracking-[0.16em] text-[#F3EDE2]/55 uppercase">Phone</dt>
                   <dd className="mt-1">
-                    <a href={TEL} className="text-lg font-semibold tracking-tight hover:text-[#E07064]">
+                    <a href={TEL} className="inline-flex min-h-11 items-center text-lg font-semibold tracking-tight hover:text-[#E07064]">
                       {lead.phone}
                     </a>
                   </dd>

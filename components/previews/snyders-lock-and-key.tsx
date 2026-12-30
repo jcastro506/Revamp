@@ -204,7 +204,7 @@ export function SnydersLockAndKeyPreview({ lead }: { lead: LeadPreview }) {
                 <div>
                   <dt className="text-[11px] tracking-[0.16em] text-[#F1EBE0]/55 uppercase">Phone</dt>
                   <dd className="mt-1">
-                    <a href={TEL} className="text-lg font-semibold tracking-tight hover:text-[#B0893E]">
+                    <a href={TEL} className="inline-flex min-h-11 items-center text-lg font-semibold tracking-tight hover:text-[#B0893E]">
                       {lead.phone}
                     </a>
                   </dd>

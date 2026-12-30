@@ -186,7 +186,7 @@ export function TheChickenHutPreview({ lead }: { lead: LeadPreview }) {
                 <div>
                   <dt className="text-[11px] tracking-[0.16em] text-[#F6E6C8]/55 uppercase">Phone</dt>
                   <dd className="mt-1">
-                    <a href={TEL} className="text-lg font-semibold tracking-tight hover:text-[#E8B84A]">
+                    <a href={TEL} className="inline-flex min-h-11 items-center text-lg font-semibold tracking-tight hover:text-[#E8B84A]">
                       {lead.phone}
                     </a>
                   </dd>

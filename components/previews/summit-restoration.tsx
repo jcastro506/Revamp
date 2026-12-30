@@ -187,7 +187,7 @@ export function SummitRestorationPreview({ lead }: { lead: LeadPreview }) {
                 <div>
                   <dt className="text-[11px] tracking-[0.16em] text-[#E7E0D4]/55 uppercase">Emergency line</dt>
                   <dd className="mt-1">
-                    <a href={TEL} className="text-lg font-semibold tracking-tight hover:text-[#C46A2C]">
+                    <a href={TEL} className="inline-flex min-h-11 items-center text-lg font-semibold tracking-tight hover:text-[#C46A2C]">
                       {lead.phone}
                     </a>
                   </dd>
