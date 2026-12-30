@@ -1,6 +1,6 @@
 /**
  * The two websites the hero rebuilds, drawn on a canvas so the 3D scene needs
- * no image downloads. Both are fictional: "Miller Plumbing" is a sample.
+ * no image downloads. Both are fictional: "Harbor & Main Plumbing" is a sample.
  */
 
 export const TEX_W = 1600
@@ -46,16 +46,17 @@ export function drawNewSite(
   ctx.fillStyle = "#6B6B66"
   ctx.font = `18px ${sans}`
   ctx.textAlign = "center"
-  ctx.fillText("millerplumbing.com", W / 2, 38)
+  ctx.fillText("harborandmain.example", W / 2, 38)
   ctx.textAlign = "left"
 
   // Nav
   ctx.fillStyle = ink
   ctx.font = `600 30px ${sans}`
-  ctx.fillText("Miller", 80, 132)
+  ctx.fillText("Harbor & Main", 80, 132)
+  const markEnd = 80 + ctx.measureText("Harbor & Main").width
   ctx.fillStyle = ember
   ctx.beginPath()
-  ctx.arc(182, 122, 6, 0, Math.PI * 2)
+  ctx.arc(markEnd + 12, 122, 6, 0, Math.PI * 2)
   ctx.fill()
   ctx.fillStyle = "#55554F"
   ctx.font = `22px ${sans}`
@@ -65,7 +66,7 @@ export function drawNewSite(
   ctx.fill()
   ctx.fillStyle = "#fff"
   ctx.font = `600 21px ${sans}`
-  ctx.fillText("Call (555) 014-0198", W - 302, 131)
+  ctx.fillText("Call (631) 555-0142", W - 302, 131)
 
   // Hero copy
   ctx.fillStyle = ember
@@ -349,10 +350,10 @@ function drawDatedSite(ctx: CanvasRenderingContext2D, site: DatedSite) {
 
 export function drawOldSite(ctx: CanvasRenderingContext2D) {
   drawDatedSite(ctx, {
-    name: "Miller Plumbing & Heating",
+    name: "Harbor & Main Plumbing",
     tagline: "Serving the North Shore since 1998",
-    phone: "(555) 014-0198",
-    url: "http://www.millerplumbingandheating.com/index.php",
+    phone: "(631) 555-0142",
+    url: "http://www.harborandmain.example/index.php",
     header: ["#2B6CB0", "#1A4A80"],
     nav: ["#3B3B3B", "#1E1E1E"],
     accent: "#1F5FA8",
@@ -365,8 +366,8 @@ export function drawOldSite(ctx: CanvasRenderingContext2D) {
       ["Emergency", "Plumbing emergencies can happen at any time. Please call our office during business hours for emergency service."],
     ],
     sideTitle: "Contact Us Today!",
-    sideBody: ["Office hours: Mon–Fri 8–4", "Phone: (555) 014-0198", "Fax: (555) 014-0199", "Email: info@millerph.com", "", "Print this page for", "$25 off your next visit!"],
-    footer: "© 2013 Miller Plumbing & Heating. All Rights Reserved.  Powered by WordPress",
+    sideBody: ["Office hours: Mon–Fri 8–4", "Phone: (631) 555-0142", "Fax: (631) 555-0143", "Email: info@harborandmain.example", "", "Print this page for", "$25 off your next visit!"],
+    footer: "© 2013 Harbor & Main Plumbing. All Rights Reserved.  Powered by WordPress",
   })
 }
 

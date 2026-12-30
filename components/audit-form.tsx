@@ -151,7 +151,7 @@ export function AuditForm({ previewRef = "" }: { previewRef?: string }) {
             className={inputClass}
             value={formData.businessName}
             onChange={(event) => updateField("businessName", event.target.value)}
-            placeholder="Miller Plumbing"
+            placeholder="Harbor & Main Plumbing"
           />
         </div>
         <div>

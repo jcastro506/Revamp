@@ -86,7 +86,7 @@ function BeforeMock() {
       <div className="absolute inset-y-0 left-0 flex w-[46%] flex-col overflow-hidden bg-[#e8e8e8] [font-family:Georgia,'Times_New_Roman',serif]">
         <div className="bg-[#003399] px-[7%] py-[6%] text-white">
           <div className="text-[0.62em] tracking-wide">WELCOME TO OUR WEBSITE</div>
-          <div className="mt-1 text-[1.05em] leading-tight font-bold">MILLER PLUMBING &amp; HEAT</div>
+          <div className="mt-1 text-[1.05em] leading-tight font-bold">HARBOR &amp; MAIN PLUMBING</div>
           <div className="mt-1 text-[0.58em]">Best viewed at 800×600</div>
         </div>
         <div className="flex flex-wrap gap-x-[0.6em] bg-[#000080] px-[7%] py-[0.45em] text-[0.62em] text-[#9cf] underline">
@@ -130,13 +130,13 @@ function AfterMock() {
       </div>
       <div className="flex w-[54%] flex-col justify-between p-[7%]">
         <div>
-          <div className="text-[0.68em] font-medium tracking-[0.16em] text-[#1E3A8A] uppercase">Miller Plumbing</div>
+          <div className="text-[0.68em] font-medium tracking-[0.16em] text-[#1E3A8A] uppercase">Harbor &amp; Main</div>
           <div className="mt-[0.45em] font-display text-[2em] leading-[1.02] tracking-[-0.03em]">
             On site the same day.
           </div>
         </div>
         <div className="rounded-full bg-[#0A0A0B] px-[0.8em] py-[0.7em] text-center text-[0.85em] font-medium text-white">
-          (555) 014-0198
+          (631) 555-0142
         </div>
       </div>
     </div>
