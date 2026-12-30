@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion"
 import { useRef } from "react"
+import Image from "next/image"
 import { Reveal } from "@/components/home/reveal"
 import { MadeBy, MobileBar, telHref } from "@/components/demos/shared"
 
@@ -13,6 +14,8 @@ const BLUSH = "#F2DCCF"
 const serif = "[font-family:var(--f-cormorant),serif]"
 const sans = "[font-family:var(--f-dm),sans-serif]"
 
+const IMG = "/demos/salon"
+
 const MENU: [string, [string, string][]][] = [
   ["Cut & style", [["Signature cut", "$65"], ["Cut for short hair", "$45"], ["Blowout", "$45"], ["Children (under 12)", "$30"], ["Bridal trial", "$120"]]],
   ["Color", [["Single process", "$85"], ["Balayage", "from $180"], ["Full highlights", "from $150"], ["Gloss", "$50"], ["Root touch-up", "$70"]]],
@@ -20,15 +23,15 @@ const MENU: [string, [string, string][]][] = [
 ]
 
 const SIGNATURE = [
-  ["Lived-in balayage", "Hand-painted color that grows out softly. Most clients come back every four months, not four weeks.", ["#E9C1AE", "#8C5A4A"]],
-  ["The bridal morning", "A trial, the day-of styling, and a calm room for you and the people you love. We come to you, or you come to us.", ["#EFD3C6", "#B78A7A"]],
-  ["Keratin smoothing", "Frizz gone for three months. Formaldehyde-free, and still swingy, not flat.", ["#D9C3B0", "#7D6556"]],
+  ["Lived-in balayage", "Hand-painted color that grows out softly. Most clients come back every four months, not four weeks.", "color"],
+  ["The bridal morning", "A trial, the day-of styling, and a calm room for you and the people you love. We come to you, or you come to us.", "bridal"],
+  ["Gel nails that last", "Careful prep, two weeks without a chip, and time to sit still with a coffee.", "nails"],
 ] as const
 
 const TEAM = [
-  ["Isabella", "Owner · Color", "Twelve years of color, trained in London. Ask her about grey blending.", ["#E9C1AE", "#A9705C"]],
-  ["Maya", "Cuts & texture", "Curly cuts, dry cuts, and the best blowout on the North Shore.", ["#D9C3B0", "#7D6556"]],
-  ["Renée", "Nails", "Clean, long-wearing gel and quiet, careful nail art.", ["#EFD3C6", "#B78A7A"]],
+  ["Isabella", "Owner · Color", "Twelve years of color, trained in London. Ask her about grey blending."],
+  ["Maya", "Cuts & texture", "Curly cuts, dry cuts, and the best blowout on the North Shore."],
+  ["Renée", "Nails", "Clean, long-wearing gel and quiet, careful nail art."],
 ] as const
 
 const VISIT = [
@@ -37,23 +40,10 @@ const VISIT = [
   ["Parking", "Free two-hour parking behind the studio on Wall Street."],
 ]
 
-function Arch({ from, to, className = "", children }: { from: string; to: string; className?: string; children?: React.ReactNode }) {
+function Arch({ img, alt, className = "", priority }: { img: string; alt: string; className?: string; priority?: boolean }) {
   return (
-    <div className={`relative overflow-hidden rounded-t-full ${className}`} style={{ background: `linear-gradient(160deg, ${from}, ${to})` }}>
-      <svg viewBox="0 0 200 300" className="absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden>
-        {Array.from({ length: 9 }).map((_, i) => (
-          <path
-            key={i}
-            d={`M${40 + i * 14} 300 C ${20 + i * 18} 210, ${110 + i * 8} 150, ${80 + i * 12} 40`}
-            fill="none"
-            stroke="rgba(255,245,238,0.45)"
-            strokeWidth="2"
-            className="salon-hair"
-            style={{ animationDelay: `${i * -0.6}s` }}
-          />
-        ))}
-      </svg>
-      {children}
+    <div className={`relative overflow-hidden rounded-t-full ${className}`}>
+      <Image src={`${IMG}/${img}.jpg`} alt={alt} fill priority={priority} sizes="(min-width: 640px) 33vw, 40vw" className="object-cover" />
     </div>
   )
 }
@@ -67,7 +57,7 @@ export function SalonDemo() {
   return (
     <div className={`min-h-screen pb-24 md:pb-0 ${sans}`} style={{ background: CREAM, color: INK, "--font-display": "var(--f-cormorant)" } as React.CSSProperties}>
       <div className="py-2 text-center text-[12px] tracking-[0.2em] uppercase" style={{ background: INK, color: CREAM }}>
-        Now booking holiday blowouts · Gift cards in the studio
+        New clients welcome · Gift cards in the studio
       </div>
       <header className="sticky top-0 z-40 backdrop-blur-xl" style={{ background: `${CREAM}E6` }}>
         <div className="mx-auto grid max-w-7xl grid-cols-3 items-center px-5 py-5 sm:px-8">
@@ -79,7 +69,7 @@ export function SalonDemo() {
           <a href="#" className={`col-start-1 text-4xl italic md:col-start-2 md:text-center ${serif}`}>
             Bella
           </a>
-          <div className="flex justify-end">
+          <div className="col-start-3 flex justify-end">
             <a href="#book" className="rounded-full px-5 py-2.5 text-[13px] tracking-[0.14em] text-white uppercase" style={{ background: INK }}>
               Book
             </a>
@@ -88,14 +78,14 @@ export function SalonDemo() {
       </header>
 
       {/* Hero */}
-      <section ref={ref} className="relative mx-auto max-w-7xl overflow-hidden px-5 pt-10 pb-20 text-center sm:px-8 md:pt-16">
+      <section ref={ref} className="relative mx-auto max-w-7xl overflow-hidden px-5 pt-10 pb-20 text-center sm:px-8 md:pt-10">
         <Reveal>
           <p className="text-[12px] tracking-[0.3em] uppercase" style={{ color: GOLD }}>
             Hair · Color · Nails — Huntington Village
           </p>
         </Reveal>
         <Reveal delay={0.06}>
-          <h1 className={`mx-auto mt-6 max-w-4xl text-[3.6rem] leading-[0.9] sm:text-8xl lg:text-[8.5rem] ${serif}`}>
+          <h1 className={`mx-auto mt-6 max-w-4xl text-[3.6rem] leading-[0.9] sm:text-8xl lg:text-[6.8rem] ${serif}`}>
             Hair that feels
             <br />
             <em>like you.</em>
@@ -107,13 +97,13 @@ export function SalonDemo() {
             Book a chair
           </a>
         </Reveal>
-        <div className="mt-16 grid grid-cols-3 items-end gap-3 sm:gap-6">
+        <div className="mt-12 grid grid-cols-[1fr_1.5fr_1fr] md:mt-8 items-end gap-2 sm:gap-6">
           <motion.div style={{ y: left }}>
-            <Arch from="#EFD3C6" to="#B78A7A" className="h-48 sm:h-80" />
+            <Arch img="curls" alt="Defined copper curls" className="h-48 sm:h-96" priority />
           </motion.div>
-          <Arch from="#E9C1AE" to="#8C5A4A" className="h-64 sm:h-[30rem]" />
+          <Arch img="balayage" alt="Long lived-in balayage waves" className="h-72 sm:h-[38rem]" priority />
           <motion.div style={{ y: right }}>
-            <Arch from="#D9C3B0" to="#7D6556" className="h-56 sm:h-96" />
+            <Arch img="bob" alt="A glossy chin-length bob" className="h-56 sm:h-[28rem]" priority />
           </motion.div>
         </div>
       </section>
@@ -137,12 +127,12 @@ export function SalonDemo() {
           </h2>
         </Reveal>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {SIGNATURE.map(([t, d, [a, b]], i) => (
+          {SIGNATURE.map(([t, d, img], i) => (
             <Reveal key={t} delay={i * 0.08}>
               <div className="group">
-                <div className="relative h-72 overflow-hidden rounded-[28px] sm:h-96">
-                  <div className="absolute inset-0 transition duration-700 group-hover:scale-105" style={{ background: `linear-gradient(170deg, ${a}, ${b})` }} />
-                  <span className={`absolute bottom-5 left-6 text-7xl text-white/80 italic ${serif}`}>0{i + 1}</span>
+                <div className="relative h-80 overflow-hidden rounded-[28px] sm:h-[28rem]">
+                  <Image src={`${IMG}/${img}.jpg`} alt={t} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                  <span className={`absolute bottom-5 left-6 text-7xl text-white italic drop-shadow-lg ${serif}`}>0{i + 1}</span>
                 </div>
                 <h3 className={`mt-6 text-3xl ${serif}`}>{t}</h3>
                 <p className="mt-2 opacity-75">{d}</p>
@@ -189,13 +179,15 @@ export function SalonDemo() {
             Your <em>stylists</em>
           </h2>
         </Reveal>
-        <div className="mt-12 grid gap-10 sm:grid-cols-3">
-          {TEAM.map(([name, role, bio, [a, b]], i) => (
+        <Reveal>
+          <div className="relative mt-12 aspect-[4/3] overflow-hidden rounded-[32px] sm:aspect-video">
+            <Image src={`${IMG}/team.jpg`} alt="Isabella, Maya and Renée laughing together in the studio" fill sizes="(min-width: 1280px) 1216px, 100vw" className="object-cover" />
+          </div>
+        </Reveal>
+        <div className="mt-8 grid gap-8 sm:grid-cols-3">
+          {TEAM.map(([name, role, bio], i) => (
             <Reveal key={name} delay={i * 0.08}>
-              <Arch from={a} to={b} className="h-80 sm:h-[26rem]">
-                <span className={`absolute inset-0 flex items-center justify-center text-[9rem] text-white/40 italic ${serif}`}>{name[0]}</span>
-              </Arch>
-              <p className={`mt-5 text-3xl ${serif}`}>{name}</p>
+              <p className={`text-3xl ${serif}`}>{name}</p>
               <p className="text-[13px] tracking-[0.16em] uppercase opacity-60">{role}</p>
               <p className="mt-3 opacity-75">{bio}</p>
             </Reveal>
@@ -211,15 +203,16 @@ export function SalonDemo() {
               The <em>studio</em>
             </h2>
           </Reveal>
-          <div className="mt-10 grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[220px] md:grid-cols-4">
+          <div className="mt-10 grid auto-rows-[180px] grid-cols-2 gap-3 sm:auto-rows-[260px] md:grid-cols-4">
             {[
-              ["#EADBCB", "#C9A88F", "md:row-span-2", "Four chairs, big windows"],
-              ["#F2DCCF", "#D7A99A", "", "Wash station"],
-              ["#D9C3B0", "#9C7E69", "", "Color bar"],
-              ["#E9C1AE", "#A9705C", "md:col-span-2", "The nail corner"],
-            ].map(([a, b, span, label], i) => (
+              ["studio", "col-span-2 row-span-2", "Four chairs, big windows"],
+              ["color", "", "Color bar"],
+              ["nails", "", "The nail corner"],
+              ["bridal", "col-span-2", "Wedding mornings"],
+            ].map(([img, span, label], i) => (
               <Reveal key={label} delay={i * 0.06} className={`relative overflow-hidden rounded-[24px] ${span}`}>
-                <div className="absolute inset-0" style={{ background: `linear-gradient(150deg, ${a}, ${b})` }} />
+                <Image src={`${IMG}/${img}.jpg`} alt={label} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+                <span className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent to-50%" />
                 <span className={`absolute bottom-4 left-5 text-2xl text-white italic ${serif}`}>{label}</span>
               </Reveal>
             ))}
@@ -293,7 +286,7 @@ export function SalonDemo() {
           <p className="mt-2">@bellastudio.huntington</p>
         </div>
         <p className="flex justify-between text-sm opacity-60 md:col-span-4">
-          <span>© {new Date().getFullYear()} Bella Studio</span>
+          <span>© {new Date().getFullYear()} Bella Studio · Demo site · AI-generated imagery</span>
           <MadeBy />
         </p>
       </footer>
@@ -309,10 +302,10 @@ export function SalonPoster() {
       <p className={`mt-3 px-3 text-[34px] leading-[0.9] ${serif}`}>
         Hair that feels <em>like you.</em>
       </p>
-      <div className="mt-auto grid grid-cols-3 items-end gap-2 px-3">
-        <Arch from="#EFD3C6" to="#B78A7A" className="h-20" />
-        <Arch from="#E9C1AE" to="#8C5A4A" className="h-32" />
-        <Arch from="#D9C3B0" to="#7D6556" className="h-24" />
+      <div className="mt-auto grid grid-cols-[1fr_1.3fr_1fr] items-end gap-2 px-3">
+        <Arch img="curls" alt="" className="h-24" />
+        <Arch img="balayage" alt="" className="h-36" />
+        <Arch img="bob" alt="" className="h-28" />
       </div>
     </div>
   )

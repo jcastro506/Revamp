@@ -487,23 +487,29 @@ export function drawSalonNew(ctx: CanvasRenderingContext2D, fonts: Fonts) {
   ctx.lineTo(ax + aw, ay + ah)
   ctx.closePath()
   ctx.clip()
-  const g = ctx.createLinearGradient(ax, ay, ax + aw, ay + ah)
-  g.addColorStop(0, "#E9B9A4")
-  g.addColorStop(0.55, "#C47A68")
-  g.addColorStop(1, "#7E4A44")
-  ctx.fillStyle = g
-  ctx.fillRect(ax, ay, aw, ah)
-  ctx.fillStyle = "rgba(255,255,255,0.18)"
-  ctx.beginPath()
-  ctx.ellipse(ax + 330, ay + 300, 150, 210, -0.3, 0, Math.PI * 2)
-  ctx.fill()
-  ctx.strokeStyle = "rgba(255,240,230,0.55)"
-  ctx.lineWidth = 6
-  for (let i = 0; i < 7; i++) {
+  const salonPhoto = photos.salon
+  if (salonPhoto) {
+    const pw = (ah * salonPhoto.width) / salonPhoto.height
+    ctx.drawImage(salonPhoto, ax - (pw - aw) / 2, ay, pw, ah)
+  } else {
+    const g = ctx.createLinearGradient(ax, ay, ax + aw, ay + ah)
+    g.addColorStop(0, "#E9B9A4")
+    g.addColorStop(0.55, "#C47A68")
+    g.addColorStop(1, "#7E4A44")
+    ctx.fillStyle = g
+    ctx.fillRect(ax, ay, aw, ah)
+    ctx.fillStyle = "rgba(255,255,255,0.18)"
     ctx.beginPath()
-    ctx.moveTo(ax + 120 + i * 40, ay + ah)
-    ctx.bezierCurveTo(ax + 60 + i * 50, ay + 420, ax + 260 + i * 30, ay + 260, ax + 220 + i * 36, ay + 120)
-    ctx.stroke()
+    ctx.ellipse(ax + 330, ay + 300, 150, 210, -0.3, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.strokeStyle = "rgba(255,240,230,0.55)"
+    ctx.lineWidth = 6
+    for (let i = 0; i < 7; i++) {
+      ctx.beginPath()
+      ctx.moveTo(ax + 120 + i * 40, ay + ah)
+      ctx.bezierCurveTo(ax + 60 + i * 50, ay + 420, ax + 260 + i * 30, ay + 260, ax + 220 + i * 36, ay + 120)
+      ctx.stroke()
+    }
   }
   ctx.restore()
   ctx.fillStyle = "#fff"
@@ -523,6 +529,7 @@ const photos: Record<string, HTMLImageElement | undefined> = {}
 
 const PHOTO_SOURCES = {
   plumber: "/demos/plumber/hero.jpg",
+  salon: "/demos/salon/balayage.jpg",
   restaurant: "/demos/restaurant/hero.jpg",
 }
 
