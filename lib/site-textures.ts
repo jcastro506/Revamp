@@ -626,7 +626,7 @@ export function drawRestaurantNew(ctx: CanvasRenderingContext2D, fonts: Fonts) {
 }
 
 export const SITE_PAIRS = [
+  { label: "Restaurant", year: 2014, old: drawRestaurantOld, next: drawRestaurantNew },
   { label: "Plumber", year: 2013, old: drawOldSite, next: drawNewSite },
   { label: "Hair salon", year: 2012, old: drawSalonOld, next: drawSalonNew },
-  { label: "Restaurant", year: 2014, old: drawRestaurantOld, next: drawRestaurantNew },
 ] as const
