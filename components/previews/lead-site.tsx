@@ -34,6 +34,10 @@ import { AbcSalonPreview } from "@/components/previews/abc-salon"
 import { DonaldLLoweAndSonsPreview } from "@/components/previews/donald-l-lowe-and-sons"
 import { DtailsPetSalonPreview } from "@/components/previews/dtails-pet-salon"
 import { ElectricAndPlumbingPreview } from "@/components/previews/electric-and-plumbing"
+import { DalesMechanicalStClairPreview } from "@/components/previews/dales-mechanical-st-clair"
+import { KookeCompanyVernalPreview } from "@/components/previews/kooke-company-vernal"
+import { BuendiaBreakfastLunchCafeTucsonPreview } from "@/components/previews/buendia-breakfast-lunch-cafe-tucson"
+import { GetThisPartyStartedVernalPreview } from "@/components/previews/get-this-party-started-vernal"
 import { GreenThumbServicesPreview } from "@/components/previews/green-thumb-services"
 import { HairAndNailDepotPreview } from "@/components/previews/hair-and-nail-depot"
 import { HollawaysBakeryPreview } from "@/components/previews/hollaways-bakery"
@@ -123,6 +127,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "sages-meat-market-oswego-il": SagesMeatMarketPreview,
   "clemair-heating-cooling-new-market-md": ClemAirHeatingCoolingPreview,
   "complete-auto-repair-mesquite-tx": CompleteAutoRepairPreview,
+  "dales-mechanical-st-clair-mi": DalesMechanicalStClairPreview,
+  "kooke-company-vernal-ut": KookeCompanyVernalPreview,
+  "buendia-breakfast-lunch-cafe-tucson-az": BuendiaBreakfastLunchCafeTucsonPreview,
+  "get-this-party-started-vernal-ut": GetThisPartyStartedVernalPreview,
   "green-thumb-services-huntingdon-pa": GreenThumbServicesPreview,
   "just-meats-lake-havasu-city-az": JustMeatsPreview,
   "rob-and-nicoles-barber-shop-901-wyoming-pa": RobAndNicolesBarberShopPreview,
