@@ -111,20 +111,11 @@ export function Hero() {
 function HeroCopy() {
   return (
     <div>
-      <motion.p
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-white/80 backdrop-blur"
-      >
-        <span className="h-1.5 w-1.5 rounded-full bg-white" />
-        Website studio for local businesses
-      </motion.p>
       <motion.h1
         initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
         transition={{ duration: 1.1, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-        className="text-shine mt-6 text-[2.7rem] leading-[0.98] sm:text-6xl [@media(min-aspect-ratio:5/4)]:lg:text-[5rem]"
+        className="text-shine text-[2.7rem] leading-[0.98] sm:text-6xl [@media(min-aspect-ratio:5/4)]:lg:text-[5rem]"
       >
         Your website should look as good as your work.
       </motion.h1>

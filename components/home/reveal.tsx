@@ -44,8 +44,8 @@ export function WordsIn({ text, className }: { text: string; className?: string 
             className="inline-block"
             initial={reduce ? false : { y: "110%" }}
             whileInView={{ y: "0%" }}
-            viewport={{ once: true, margin: "-10% 0px" }}
-            transition={{ duration: 0.9, delay: i * 0.045, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: i * 0.015, ease: [0.16, 1, 0.3, 1] }}
           >
             {word}
             {i < words.length - 1 ? " " : ""}
