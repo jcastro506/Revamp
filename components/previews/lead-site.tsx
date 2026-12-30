@@ -9,6 +9,10 @@ import { BennysPlacePreview } from "@/components/previews/bennys-place"
 import { BotkinsElectricPlumbingPreview } from "@/components/previews/botkins-electric-plumbing"
 import { CarefreeLandscapePreview } from "@/components/previews/carefree-landscape"
 import { CassinelliLandscapingConstructionPreview } from "@/components/previews/cassinelli-landscaping-construction"
+import { CrystalSkinTattooArtStudioPreview } from "@/components/previews/crystal-skin-tattoo-art-studio"
+import { JimsPizzaKendallvillePreview } from "@/components/previews/jims-pizza-kendallville"
+import { MelsDairyDreamMonroevillePreview } from "@/components/previews/mels-dairy-dream-monroeville"
+import { SparksFineJewelryAndGiftsPreview } from "@/components/previews/sparks-fine-jewelry-and-gifts"
 import { CentralBakeryPreview } from "@/components/previews/central-bakery"
 import { ChapalaBakeryPreview } from "@/components/previews/chapala-bakery"
 import { ClemAirHeatingCoolingPreview } from "@/components/previews/clemair-heating-cooling"
@@ -125,6 +129,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "azza-salon-and-day-spa-oswego-il": AzzaSalonAndDaySpaPreview,
   "doodlums-barbecue-fruit-stand-woodbury-ga": DoodlumsBarbecueFruitStandPreview,
   "cassinelli-landscaping-construction-dayton-nv": CassinelliLandscapingConstructionPreview,
+  "jims-pizza-kendallville-in": JimsPizzaKendallvillePreview,
+  "crystal-skin-tattoo-art-studio-vernal-ut": CrystalSkinTattooArtStudioPreview,
+  "mels-dairy-dream-monroeville-al": MelsDairyDreamMonroevillePreview,
+  "sparks-fine-jewelry-and-gifts-benton-ar": SparksFineJewelryAndGiftsPreview,
   "central-bakery-asheboro-nc": CentralBakeryPreview,
   "premier-accounting-tax-newnan-ga": PremierAccountingTaxPreview,
   "coweta-pool-fireplace-newnan-ga": CowetaPoolFireplacePreview,
