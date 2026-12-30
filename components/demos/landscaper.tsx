@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react"
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion"
+import Image from "next/image"
 import { Reveal } from "@/components/home/reveal"
 import dynamic from "next/dynamic"
 import { MadeBy, MobileBar, telHref } from "@/components/demos/shared"
@@ -12,10 +13,11 @@ const GardenScene = dynamic(() => import("@/components/demos/three/garden"), { s
 const PHONE = "(516) 555-0134"
 const SAND = "#EFE8DA"
 const MOSS = "#2F4A2C"
-const SAGE = "#9DB38A"
 const CLAY = "#C4693F"
 const serif = "[font-family:var(--f-fraunces),serif]"
 const sans = "[font-family:var(--f-dm),sans-serif]"
+
+const IMG = "/demos/landscaper"
 
 const SEASONS = {
   Spring: { color: "#B9D49A", items: ["Cleanup & mulch", "New plantings", "Lawn seeding", "Irrigation start-up"] },
@@ -27,33 +29,10 @@ const SEASONS = {
 type Season = keyof typeof SEASONS
 
 const WORK = [
-  ["Stone patio & fire pit", "Oyster Bay", ["#C9B79A", "#7A6A55"]],
-  ["Front garden redesign", "Locust Valley", ["#A8C28C", "#3F5E3A"]],
-  ["Native meadow lawn", "Glen Cove", ["#D8C99A", "#8C8A4E"]],
+  ["Stone patio & fire pit", "Oyster Bay", "patio"],
+  ["Front garden redesign", "Locust Valley", "front"],
+  ["Native meadow lawn", "Glen Cove", "meadow"],
 ] as const
-
-function Hills({ progress }: { progress: ReturnType<typeof useScroll>["scrollYProgress"] }) {
-  const back = useTransform(progress, [0, 1], [0, -40])
-  const mid = useTransform(progress, [0, 1], [0, -90])
-  const front = useTransform(progress, [0, 1], [0, -160])
-  const sun = useTransform(progress, [0, 1], [0, 120])
-  return (
-    <svg viewBox="0 0 1200 520" className="absolute inset-x-0 bottom-0 h-auto w-full" preserveAspectRatio="xMidYMax slice" aria-hidden>
-      <motion.circle cx="900" cy="170" r="70" fill="#F2C97D" style={{ y: sun }} />
-      <motion.path style={{ y: back }} d="M0 300 C180 220 320 260 480 230 S820 180 1000 230 S1150 260 1200 240 V520 H0Z" fill="#C8D3B0" />
-      <motion.path style={{ y: mid }} d="M0 360 C200 300 360 340 560 310 S880 280 1060 320 S1180 340 1200 330 V520 H0Z" fill={SAGE} />
-      <motion.g style={{ y: front }}>
-        <path d="M0 420 C220 370 420 410 620 380 S960 360 1200 400 V520 H0Z" fill={MOSS} />
-        {[120, 260, 430, 780, 960, 1110].map((x, i) => (
-          <g key={x} transform={`translate(${x} ${392 - (i % 2) * 14})`}>
-            <rect x="-3" y="0" width="6" height="26" fill="#22351F" />
-            <circle cx="0" cy="-6" r={18 + (i % 3) * 5} fill="#3E5E37" />
-          </g>
-        ))}
-      </motion.g>
-    </svg>
-  )
-}
 
 const SERVICES = [
   ["Garden design", "Planting plans built around your light, your soil and how you actually use the yard."],
@@ -90,10 +69,11 @@ export function LandscaperDemo() {
   const tel = telHref(PHONE)
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
+  const heroY = useTransform(scrollYProgress, [0, 1], [0, 140])
   const active = SEASONS[season]
   return (
     <div className={`min-h-screen pb-24 md:pb-0 ${sans}`} style={{ background: SAND, color: MOSS, "--font-display": "var(--f-fraunces)" } as React.CSSProperties}>
-      <header className="absolute inset-x-0 top-0 z-40">
+      <header className="absolute inset-x-0 top-0 z-40 bg-gradient-to-b from-black/55 to-transparent text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
           <a href="#" className={`text-2xl ${serif}`}>
             Greenway <em>Landscapes</em>
@@ -105,33 +85,33 @@ export function LandscaperDemo() {
             <a href="#work">Our work</a>
             <a href="#plans">Care plans</a>
           </nav>
-          <a href={tel} className="rounded-full px-5 py-2.5 text-sm font-medium text-white" style={{ background: MOSS }}>
+          <a href={tel} className="rounded-full px-5 py-2.5 text-sm font-medium whitespace-nowrap text-white" style={{ background: CLAY }}>
             Free estimate
           </a>
         </div>
       </header>
 
-      <section ref={ref} className="relative h-[92svh] min-h-[620px] overflow-hidden" style={{ background: "linear-gradient(#E9EFE0, #F4EEDC)" }}>
-        <div className="relative z-10 mx-auto max-w-7xl px-5 pt-32 sm:px-8 md:pt-40">
+      <section ref={ref} className="relative flex h-[92svh] min-h-[620px] items-end overflow-hidden text-white">
+        <motion.div className="absolute inset-0" style={{ y: heroY }}>
+          <Image src={`${IMG}/hero.jpg`} alt="A bluestone patio and fire pit among grasses and hydrangeas at sunset" fill priority sizes="100vw" className="object-cover" />
+        </motion.div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+        <div className="relative mx-auto w-full max-w-7xl px-5 pb-28 sm:px-8 md:pb-20">
           <Reveal>
-            <p className="text-[12px] tracking-[0.3em] uppercase" style={{ color: CLAY }}>
-              Design · Build · Care — North Shore, Long Island
-            </p>
+            <p className="text-[12px] tracking-[0.3em] uppercase text-[#F2C97D]">Design · Build · Care — North Shore, Long Island</p>
           </Reveal>
           <Reveal delay={0.06}>
-            <h1 className={`mt-6 max-w-4xl text-[3.4rem] leading-[0.95] sm:text-8xl lg:text-[7.4rem] ${serif}`}>
+            <h1 className={`mt-5 max-w-4xl text-[3.4rem] leading-[0.95] drop-shadow-lg sm:text-8xl lg:text-[7rem] ${serif}`}>
               Yards worth <em>coming home to.</em>
             </h1>
           </Reveal>
           <Reveal delay={0.12}>
-            <a href={tel} className="mt-9 inline-flex rounded-full px-7 py-4 font-medium text-white" style={{ background: CLAY }}>
+            <a href={tel} className="mt-8 inline-flex rounded-full px-7 py-4 font-medium text-white" style={{ background: CLAY }}>
               Get a free estimate
             </a>
           </Reveal>
         </div>
-        <Hills progress={scrollYProgress} />
       </section>
-
 
       {/* Services */}
       <section id="services" className="mx-auto max-w-7xl scroll-mt-10 px-5 py-20 sm:px-8 md:py-28">
@@ -233,15 +213,11 @@ export function LandscaperDemo() {
           </h2>
         </Reveal>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {WORK.map(([t, place, [a, b]], i) => (
+          {WORK.map(([t, place, img], i) => (
             <Reveal key={t} delay={i * 0.08}>
               <div className="group overflow-hidden rounded-[28px]">
-                <div className="relative h-72 transition duration-700 group-hover:scale-[1.04]" style={{ background: `linear-gradient(160deg, ${a}, ${b})` }}>
-                  <svg viewBox="0 0 300 200" className="absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden>
-                    <path d="M0 140 C80 110 160 150 300 120 V200 H0Z" fill="rgba(0,0,0,0.12)" />
-                    <path d="M0 170 C100 150 200 185 300 160 V200 H0Z" fill="rgba(0,0,0,0.18)" />
-                    <circle cx={60 + i * 70} cy="70" r="26" fill="rgba(255,255,255,0.25)" />
-                  </svg>
+                <div className="relative aspect-[4/5]">
+                  <Image src={`${IMG}/${img}.jpg`} alt={t} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition duration-700 group-hover:scale-[1.05]" />
                 </div>
               </div>
               <p className={`mt-5 text-2xl ${serif}`}>{t}</p>
@@ -259,6 +235,11 @@ export function LandscaperDemo() {
             <h2 className={`text-5xl sm:text-6xl ${serif}`}>
               How we <em>work</em>
             </h2>
+          </Reveal>
+          <Reveal>
+            <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-[32px] md:aspect-[21/9]">
+              <Image src={`${IMG}/crew.jpg`} alt="Two of the crew laying pavers and planting boxwood" fill sizes="(min-width: 1280px) 1216px, 100vw" className="object-cover" />
+            </div>
           </Reveal>
           <ol className="mt-12 grid gap-6 md:grid-cols-4">
             {STEPS.map(([t, d], i) => (
@@ -352,7 +333,7 @@ export function LandscaperDemo() {
           <p className="mt-2">Mon–Sat, 7am–5pm</p>
         </div>
         <p className="flex justify-between text-sm opacity-60 md:col-span-4">
-          <span>© {new Date().getFullYear()} Greenway Landscapes</span>
+          <span>© {new Date().getFullYear()} Greenway Landscapes · Demo site · AI-generated imagery</span>
           <MadeBy />
         </p>
       </footer>
@@ -363,19 +344,15 @@ export function LandscaperDemo() {
 
 export function LandscaperPoster() {
   return (
-    <div className={`relative flex h-full flex-col overflow-hidden ${sans}`} style={{ background: "linear-gradient(#E9EFE0, #F4EEDC)", color: MOSS }}>
-      <p className={`px-4 pt-4 text-[12px] ${serif}`}>
+    <div className={`relative h-full overflow-hidden text-white ${sans}`} style={{ background: MOSS }}>
+      <Image src={`${IMG}/hero.jpg`} alt="" fill sizes="400px" className="object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/45" />
+      <p className={`absolute top-4 left-4 text-[12px] ${serif}`}>
         Greenway <em>Landscapes</em>
       </p>
-      <p className={`mt-3 px-4 text-[32px] leading-[0.95] ${serif}`}>
+      <p className={`absolute inset-x-0 bottom-3 px-4 text-[28px] leading-[0.95] ${serif}`}>
         Yards worth <em>coming home to.</em>
       </p>
-      <svg viewBox="0 0 300 140" className="absolute inset-x-0 bottom-0 w-full" aria-hidden>
-        <circle cx="230" cy="40" r="18" fill="#F2C97D" />
-        <path d="M0 80 C60 60 120 75 170 66 S260 58 300 68 V140 H0Z" fill="#C8D3B0" />
-        <path d="M0 100 C70 84 140 100 210 90 S280 86 300 92 V140 H0Z" fill={SAGE} />
-        <path d="M0 118 C90 104 170 120 300 110 V140 H0Z" fill={MOSS} />
-      </svg>
     </div>
   )
 }

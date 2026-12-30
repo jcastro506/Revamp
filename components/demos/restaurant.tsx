@@ -66,7 +66,7 @@ const SPECIALS = [
 const PHOTOS: Record<string, string> = {
   "Burrata": "burrata",
   "Nonna’s meatballs": "sauce",
-  "Rigatoni alla vodka": "hero-tall",
+  "Rigatoni alla vodka": "vodka",
   "Pappardelle ragù": "ragu",
   "Chicken parm": "parm",
   "Tiramisu": "tiramisu",
