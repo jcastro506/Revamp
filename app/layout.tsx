@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import { getSiteUrl, pageOpenGraph, SITE_NAME } from "@/lib/site";
+import { getSiteUrl, pageOpenGraph, pageTwitter, SITE_NAME } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -38,11 +38,10 @@ export const metadata: Metadata = {
     title,
     description,
   }),
-  twitter: {
-    card: "summary_large_image",
+  twitter: pageTwitter({
     title,
     description,
-  },
+  }),
   robots: {
     index: true,
     follow: true,

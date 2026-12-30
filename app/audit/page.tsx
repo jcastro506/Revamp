@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { AuditForm } from "@/components/audit-form"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
-import { pageOpenGraph, SITE_NAME } from "@/lib/site"
+import { pageOpenGraph, pageTwitter, SITE_NAME } from "@/lib/site"
 
 const title = `Free preview | ${SITE_NAME}`
 const description =
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/audit" },
   openGraph: pageOpenGraph({ title, description, path: "/audit" }),
+  twitter: pageTwitter({ title, description }),
 }
 
 type AuditPageProps = {
