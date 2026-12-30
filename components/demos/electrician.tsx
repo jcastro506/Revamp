@@ -1,37 +1,39 @@
 "use client"
 
-import dynamic from "next/dynamic"
 import { useState } from "react"
+import Image from "next/image"
 import { AnimatePresence, motion } from "framer-motion"
 import { Reveal } from "@/components/home/reveal"
-import { TradeArt } from "@/components/preview/trade-art"
 import { MadeBy, MobileBar, PhoneIcon, telHref } from "@/components/demos/shared"
-import { use3D } from "@/components/demos/three/use-3d"
-
-const CircuitBoard = dynamic(() => import("@/components/demos/three/circuit-board"), { ssr: false })
 
 const PHONE = "(631) 555-0177"
 const LIME = "#C6FF3D"
 const g = "[font-family:var(--f-grotesk),sans-serif]"
 const mono = "[font-family:var(--f-mono),monospace]"
 
+const IMG = "/demos/electrician"
+
 const JOBS = {
   Repair: {
+    img: "repair",
     title: "Something stopped working.",
     body: "Dead outlets, flickering lights, a breaker that won’t stay on. We find the cause, not just the symptom.",
     points: ["Same-day troubleshooting", "Breakers, outlets, switches", "Code fixes for home sales"],
   },
   "Panel upgrade": {
+    img: "panel",
     title: "Your panel can’t keep up.",
     body: "Old 100-amp panels and fuse boxes were never built for heat pumps, induction ranges or EV chargers.",
     points: ["100 to 200-amp upgrades", "Permits and inspection handled", "Done in a day, most homes"],
   },
   "EV charger": {
+    img: "ev",
     title: "Charge at home, overnight.",
     body: "A dedicated Level 2 circuit installed cleanly, with the load calculation done before we start.",
     points: ["Level 2 chargers, any brand", "Load calc included", "Garage or driveway"],
   },
   Generator: {
+    img: "generator",
     title: "Lights on when the grid isn’t.",
     body: "Standby generators that switch on by themselves, sized to what you actually need to keep running.",
     points: ["Whole-home or essentials", "Automatic transfer switch", "Yearly service plans"],
@@ -73,7 +75,7 @@ const FAQ = [
 export function ElectricianDemo() {
   const [job, setJob] = useState<Job>("Panel upgrade")
   const [checked, setChecked] = useState<string[]>([])
-  const can3D = use3D()
+  const [power, setPower] = useState(true)
   const tel = telHref(PHONE)
   const active = JOBS[job]
   const toggle = (s: string) => setChecked((c) => (c.includes(s) ? c.filter((x) => x !== s) : [...c, s]))
@@ -110,9 +112,32 @@ export function ElectricianDemo() {
 
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60" style={{ background: `radial-gradient(50% 50% at 75% 45%, ${LIME}22, transparent 70%)` }} />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 pt-14 pb-16 sm:px-8 md:grid-cols-2 md:pt-24 md:pb-28">
-          <div>
+        <div className="relative h-[42svh] min-h-[300px] md:absolute md:inset-0 md:h-auto">
+          <Image
+            src={`${IMG}/hero.jpg`}
+            alt="A modern home with its windows and path lights glowing at dusk"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[72%_center] transition-[filter] duration-700 md:object-right"
+            style={{ filter: power ? "none" : "brightness(0.13) saturate(0.2)" }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#07080A] via-transparent to-transparent md:bg-gradient-to-r md:from-[#07080A]/90 md:via-[#07080A]/45 md:to-transparent" />
+          <button
+            type="button"
+            role="switch"
+            aria-checked={power}
+            onClick={() => setPower((v) => !v)}
+            className={`absolute right-4 bottom-4 flex items-center gap-3 rounded-full border border-white/20 bg-black/60 py-2 pr-2 pl-4 text-[12px] tracking-[0.14em] uppercase backdrop-blur md:right-8 md:bottom-8 ${mono}`}
+          >
+            Main breaker
+            <span className="flex h-7 w-12 items-center rounded-full p-1 transition-colors" style={{ background: power ? LIME : "#3a3d42" }}>
+              <span className={`h-5 w-5 rounded-full bg-[#07080A] transition-transform ${power ? "translate-x-5" : ""}`} />
+            </span>
+          </button>
+        </div>
+        <div className="pointer-events-none relative mx-auto max-w-7xl px-5 pt-6 pb-14 sm:px-8 md:flex md:min-h-[660px] md:flex-col md:justify-center md:py-24 lg:min-h-[760px]">
+          <div className="pointer-events-auto max-w-xl">
             <Reveal>
               <p className={`text-[12px] tracking-[0.2em] uppercase ${mono}`} style={{ color: LIME }}>
                 Licensed master electricians · Huntington, NY
@@ -126,8 +151,10 @@ export function ElectricianDemo() {
               </h1>
             </Reveal>
             <Reveal delay={0.12}>
-              <p className="mt-7 max-w-md text-lg leading-relaxed text-white/75">
-                Panels, EV chargers, generators and the everyday fixes, by electricians who label everything and clean up after.
+              <p className="mt-7 max-w-md text-lg leading-relaxed text-white/80">
+                {power
+                  ? "Panels, EV chargers, generators and the everyday fixes, by electricians who label everything and clean up after."
+                  : "Lights out? That’s what the 24/7 line is for. Call and a licensed electrician picks up."}
               </p>
             </Reveal>
             <Reveal delay={0.18}>
@@ -135,14 +162,11 @@ export function ElectricianDemo() {
                 <a href={tel} className="inline-flex items-center gap-2.5 rounded-full px-7 py-4 font-bold text-black transition hover:brightness-110" style={{ background: LIME, boxShadow: `0 0 50px -10px ${LIME}` }}>
                   <PhoneIcon /> Get a free estimate
                 </a>
-                <a href="#jobs" className="inline-flex items-center rounded-full border border-white/20 px-7 py-4 font-medium hover:border-white/50">
+                <a href="#jobs" className="inline-flex items-center rounded-full border border-white/25 px-7 py-4 font-medium hover:border-white/60">
                   What’s the job?
                 </a>
               </div>
             </Reveal>
-          </div>
-          <div className="relative mx-auto aspect-square w-full max-w-[560px]">
-            {can3D ? <CircuitBoard /> : <TradeArt kind="electrical" glow={LIME} className="h-full w-full" />}
           </div>
         </div>
       </section>
@@ -193,16 +217,18 @@ export function ElectricianDemo() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="grid gap-8 p-8 sm:p-12 md:grid-cols-[1.2fr_1fr]"
+              className="grid md:grid-cols-2"
             >
-              <div>
+              <div className="relative aspect-square md:aspect-auto md:min-h-[520px]">
+                <Image src={`${IMG}/${active.img}.jpg`} alt={active.title} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+              </div>
+              <div className="self-center p-7 sm:p-12">
                 <h3 className="text-3xl font-bold tracking-[-0.04em] sm:text-5xl">{active.title}</h3>
                 <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">{active.body}</p>
                 <a href={tel} className="mt-8 inline-flex items-center gap-2 font-bold" style={{ color: LIME }}>
-                  Book a {job.toLowerCase()} estimate →
+                  Book a {job === "EV charger" ? "EV charger" : job.toLowerCase()} estimate →
                 </a>
-              </div>
-              <ul className="space-y-3">
+              <ul className="mt-8 space-y-3">
                 {active.points.map((p) => (
                   <li key={p} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/40 px-5 py-4 text-[15px]">
                     <span className="h-2 w-2 rounded-full" style={{ background: LIME, boxShadow: `0 0 10px ${LIME}` }} />
@@ -210,6 +236,7 @@ export function ElectricianDemo() {
                   </li>
                 ))}
               </ul>
+              </div>
             </motion.div>
           </AnimatePresence>
         </div>
@@ -253,6 +280,20 @@ export function ElectricianDemo() {
               )
             })}
           </ul>
+        </div>
+      </section>
+
+      {/* Lighting */}
+      <section className="relative flex min-h-[560px] items-end md:min-h-[720px]">
+        <Image src={`${IMG}/lighting.jpg`} alt="A kitchen lit by under-cabinet strips, pendants and recessed spots" fill sizes="100vw" className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#07080A] via-transparent to-[#07080A]/40" />
+        <div className="relative mx-auto w-full max-w-7xl px-5 pb-12 sm:px-8 md:pb-20">
+          <Reveal>
+            <h2 className="max-w-2xl text-4xl leading-[0.95] font-bold tracking-[-0.045em] sm:text-6xl">
+              Light the room, <span style={{ color: LIME }}>not just the ceiling.</span>
+            </h2>
+            <p className="mt-5 max-w-md text-lg text-white/80">Under-cabinet, pendant and recessed, on dimmers, planned before a single hole is cut.</p>
+          </Reveal>
         </div>
       </section>
 
@@ -385,7 +426,7 @@ export function ElectricianDemo() {
           </div>
         </div>
         <p className={`mx-auto flex max-w-7xl justify-between px-5 pb-8 text-[12px] text-white/50 sm:px-8 ${mono}`}>
-          <span>© {new Date().getFullYear()} Brightline Electric</span>
+          <span>© {new Date().getFullYear()} Brightline Electric · Demo site · AI-generated imagery</span>
           <MadeBy />
         </p>
       </footer>
@@ -396,15 +437,16 @@ export function ElectricianDemo() {
 
 export function ElectricianPoster() {
   return (
-    <div className={`relative flex h-full flex-col overflow-hidden bg-[#07080A] text-white ${g}`}>
-      <div className="flex items-center justify-between px-4 py-3 text-[10px] font-bold">
+    <div className={`relative h-full overflow-hidden bg-[#07080A] text-white ${g}`}>
+      <Image src={`${IMG}/hero.jpg`} alt="" fill sizes="400px" className="object-cover object-[72%_center]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#07080A]/80 via-transparent to-[#07080A]" />
+      <div className="absolute inset-x-0 top-0 flex items-center justify-between px-4 py-3 text-[10px] font-bold">
         <span>⚡ Brightline Electric</span>
         <span className="rounded-full px-2 py-1 text-black" style={{ background: LIME }}>Call</span>
       </div>
-      <p className="px-4 pt-3 text-[34px] leading-[0.9] font-bold tracking-[-0.055em]">
+      <p className="absolute bottom-3 left-4 text-[30px] leading-[0.9] font-bold tracking-[-0.055em]">
         Power, done <span style={{ color: LIME }}>properly.</span>
       </p>
-      <TradeArt kind="electrical" glow={LIME} className="absolute -right-6 -bottom-6 w-[78%]" />
     </div>
   )
 }
