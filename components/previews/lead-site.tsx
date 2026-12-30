@@ -72,6 +72,11 @@ import { StudioBSalonPreview } from "@/components/previews/studio-b-salon"
 import { SymphonyCleanersPreview } from "@/components/previews/symphony-cleaners"
 import { TarletonOakPreview } from "@/components/previews/tarleton-oak"
 import { TastylandPreview } from "@/components/previews/tastyland"
+import { AndysLawnLandscapePreview } from "@/components/previews/andys-lawn-landscape"
+import { EmergencyPestControlPreview } from "@/components/previews/emergency-pest-control"
+import { HometownFurniturePreview } from "@/components/previews/hometown-furniture"
+import { ThompsonMovingStoragePreview } from "@/components/previews/thompson-moving-storage"
+import { WinnsboroSmilesPreview } from "@/components/previews/winnsboro-smiles"
 import { TomsAutoPreview } from "@/components/previews/toms-auto"
 import { TomTaylorElectricPreview } from "@/components/previews/tom-taylor-electric"
 import { TriCountyPlumbingPreview } from "@/components/previews/tri-county-plumbing"
@@ -93,6 +98,11 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "national-bakery-deli-milwaukee-wi": NationalBakeryPreview,
   "potomac-bakery-pittsburgh-pa": PotomacBakeryPreview,
   "lanier-plumbing-austin-tx": LanierPlumbingPreview,
+  "winnsboro-smiles-winnsboro-sc": WinnsboroSmilesPreview,
+  "andys-lawn-landscape-kirksville-mo": AndysLawnLandscapePreview,
+  "hometown-furniture-west-jefferson-nc": HometownFurniturePreview,
+  "emergency-pest-control-hayes-va": EmergencyPestControlPreview,
+  "thompson-moving-storage-orland-park-il": ThompsonMovingStoragePreview,
   "toms-auto-service-apollo-pa": TomsAutoPreview,
   "symphony-cleaners-new-york-ny": SymphonyCleanersPreview,
   "tri-county-plumbing-gresham-or": TriCountyPlumbingPreview,
