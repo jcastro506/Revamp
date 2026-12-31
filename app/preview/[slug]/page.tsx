@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import { BusinessPreviewSite } from "@/components/business-preview"
 import { LeadPreviewSite } from "@/components/previews/lead-site"
 import { isPilotPreviewSlug, PilotPreviewSite } from "@/components/previews/pilot-site"
+import { RyviaCtaBar } from "@/components/previews/ryvia-cta-bar"
 import { getPreview, getPreviewSlugs } from "@/lib/previews"
 import { getLeadPreview } from "@/lib/preview-leads"
 import { pageOpenGraph, SITE_NAME } from "@/lib/site"
@@ -45,12 +46,28 @@ export async function generateMetadata({ params }: PreviewPageProps): Promise<Me
 export default async function PreviewPage({ params }: PreviewPageProps) {
   const { slug } = await params
   const lead = getLeadPreview(slug)
-  if (lead) return <LeadPreviewSite lead={lead} />
+  if (lead) {
+    return (
+      <>
+        <LeadPreviewSite lead={lead} />
+        <RyviaCtaBar slug={lead.slug} businessName={lead.businessName} accent={lead.accent} />
+      </>
+    )
+  }
 
   const preview = getPreview(slug)
   if (!preview) notFound()
 
-  if (isPilotPreviewSlug(preview.slug)) return <PilotPreviewSite preview={preview} />
+  const site = isPilotPreviewSlug(preview.slug) ? (
+    <PilotPreviewSite preview={preview} />
+  ) : (
+    <BusinessPreviewSite preview={preview} />
+  )
 
-  return <BusinessPreviewSite preview={preview} />
+  return (
+    <>
+      {site}
+      <RyviaCtaBar slug={preview.slug} businessName={preview.businessName} accent={preview.accent} />
+    </>
+  )
 }
