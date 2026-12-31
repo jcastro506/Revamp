@@ -59,6 +59,11 @@ import { LanierPlumbingPreview } from "@/components/previews/lanier-plumbing"
 import { LandscapeDesignsPreview } from "@/components/previews/landscape-designs"
 import { LippmanAssociatesPreview } from "@/components/previews/lippman-associates"
 import { MySistersDoughnutShopPreview } from "@/components/previews/my-sisters-doughnut-shop"
+import { CustomYachtServiceIrvingtonPreview } from "@/components/previews/custom-yacht-service-irvington"
+import { ChineseWushuTaichiAcademyMercerIslandPreview } from "@/components/previews/chinese-wushu-taichi-academy-mercer-island"
+import { RapidRooterSparksPreview } from "@/components/previews/rapid-rooter-sparks"
+import { KatieMadeBakeryPortlandPreview } from "@/components/previews/katie-made-bakery-portland"
+import { CGateEntrySystemsSylvaniaPreview } from "@/components/previews/c-gate-entry-systems-sylvania"
 import { NationalBakeryPreview } from "@/components/previews/national-bakery"
 import { NikiBsPizzeriaPreview } from "@/components/previews/niki-bs-pizzeria"
 import { PlumbingSystemsPreview } from "@/components/previews/plumbing-systems"
@@ -124,6 +129,11 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "the-barn-door-middlebury-in": TheBarnDoorPreview,
   "stevenson-contracting-orefield-pa": StevensonContractingPreview,
   "at-allen-cpa-raleigh-nc": AtAllenPreview,
+  "custom-yacht-service-irvington-va": CustomYachtServiceIrvingtonPreview,
+  "chinese-wushu-taichi-academy-mercer-island-wa": ChineseWushuTaichiAcademyMercerIslandPreview,
+  "rapid-rooter-sparks-nv": RapidRooterSparksPreview,
+  "katie-made-bakery-portland-me": KatieMadeBakeryPortlandPreview,
+  "c-gate-entry-systems-ltd-sylvania-oh": CGateEntrySystemsSylvaniaPreview,
   "national-bakery-deli-milwaukee-wi": NationalBakeryPreview,
   "potomac-bakery-pittsburgh-pa": PotomacBakeryPreview,
   "lanier-plumbing-austin-tx": LanierPlumbingPreview,
