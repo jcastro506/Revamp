@@ -6,6 +6,10 @@ import { AzzaSalonAndDaySpaPreview } from "@/components/previews/azza-salon-and-
 import { BanddAutoPreview } from "@/components/previews/bandd-auto"
 import { BergActivewearPreview } from "@/components/previews/berg-activewear"
 import { BennysPlacePreview } from "@/components/previews/bennys-place"
+import { WilsonBaumAgencyPreview } from "@/components/previews/wilson-baum-agency"
+import { MasterCraftConstructionCrcPreview } from "@/components/previews/mastercraft-construction-crc"
+import { HalSiInsuranceServicesPreview } from "@/components/previews/halsi-insurance-services"
+import { TheLooseCaboosePreview } from "@/components/previews/the-loose-caboose"
 import { BotkinsElectricPlumbingPreview } from "@/components/previews/botkins-electric-plumbing"
 import { CarefreeLandscapePreview } from "@/components/previews/carefree-landscape"
 import { CassinelliLandscapingConstructionPreview } from "@/components/previews/cassinelli-landscaping-construction"
@@ -149,6 +153,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "universal-electric-chester-ca": UniversalElectricChesterPreview,
   "lakewood-lawncare-inc-lakewood-oh": LakewoodLawncarePreview,
   "prestige-monument-vault-co-jacksonville-fl": PrestigeMonumentPreview,
+  "wilson-baum-agency-inc-mckeesport-pa": WilsonBaumAgencyPreview,
+  "mastercraft-construction-crc-llc-west-jefferson-nc": MasterCraftConstructionCrcPreview,
+  "halsi-insurance-services-tucson-az": HalSiInsuranceServicesPreview,
+  "the-loose-caboose-missoula-mt": TheLooseCaboosePreview,
   "botkins-electric-plumbing-co-inc-botkins-oh": BotkinsElectricPlumbingPreview,
   "rheinheimer-associates-oakland-ca": RheinheimerAssociatesPreview,
   "lippman-associates-cpas-walnut-creek-ca": LippmanAssociatesPreview,
