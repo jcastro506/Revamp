@@ -78,6 +78,10 @@ import { SagesMeatMarketPreview } from "@/components/previews/sages-meat-market"
 import { SantanaConcretePreview } from "@/components/previews/santana-concrete"
 import { ShySimonsPizzaPreview } from "@/components/previews/shy-simons-pizza"
 import { SignsAndLinesByStretchPreview } from "@/components/previews/signs-and-lines-by-stretch"
+import { DSBuildersPreview } from "@/components/previews/d-s-builders"
+import { TexasIrrigationPipePreview } from "@/components/previews/texas-irrigation-pipe"
+import { HudsonBluntInsurancePreview } from "@/components/previews/hudson-blunt-insurance"
+import { TheBarnDoorPreview } from "@/components/previews/the-barn-door"
 import { StevensonContractingPreview } from "@/components/previews/stevenson-contracting"
 import { PencareTotalOfficePreview } from "@/components/previews/pencare-total-office"
 import { FinnConstructionCabinetryPreview } from "@/components/previews/finn-construction-cabinetry"
@@ -110,6 +114,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "jim-coffey-son-plumbing-heating-jackson-mi": CoffeyPlumbingPreview,
   "jim-the-plumber-cincinnati-oh": JimThePlumberPreview,
   "tom-taylor-electric-syracuse-ny": TomTaylorElectricPreview,
+  "d-s-builders-lagrange-in": DSBuildersPreview,
+  "texas-irrigation-pipe-llc-cat-spring-tx": TexasIrrigationPipePreview,
+  "hudson-blunt-insurance-agency-inc-lively-va": HudsonBluntInsurancePreview,
+  "the-barn-door-middlebury-in": TheBarnDoorPreview,
   "stevenson-contracting-orefield-pa": StevensonContractingPreview,
   "at-allen-cpa-raleigh-nc": AtAllenPreview,
   "national-bakery-deli-milwaukee-wi": NationalBakeryPreview,
