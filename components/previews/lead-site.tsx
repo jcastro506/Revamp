@@ -46,6 +46,10 @@ import { KirchnerChiropracticPreview } from "@/components/previews/kirchner-chir
 import { JungAssociatesCpasPreview } from "@/components/previews/jung-associates-cpas"
 import { JustMeatsPreview } from "@/components/previews/just-meats"
 import { KatyCertifiedAutoRepairPreview } from "@/components/previews/katy-certified-auto-repair"
+import { TheAgencyInsuranceHarlanPreview } from "@/components/previews/the-agency-insurance-harlan"
+import { LittlesHealthFitnessWestJeffersonPreview } from "@/components/previews/littles-health-fitness-west-jefferson"
+import { PawsitivelyLovedLuxuryServicesMaricopaPreview } from "@/components/previews/pawsitively-loved-luxury-services-maricopa"
+import { UniversalElectricChesterPreview } from "@/components/previews/universal-electric-chester"
 import { LakewoodLawncarePreview } from "@/components/previews/lakewood-lawncare"
 import { LanierPlumbingPreview } from "@/components/previews/lanier-plumbing"
 import { LandscapeDesignsPreview } from "@/components/previews/landscape-designs"
@@ -127,6 +131,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "detailed-by-baker-douglassville-pa": DetailedByBakerPreview,
   "plumbing-systems-inc-lexington-ky": PlumbingSystemsPreview,
   "white-river-insurance-agency-batesville-ar": WhiteRiverInsurancePreview,
+  "the-agency-insurance-harlan-ia": TheAgencyInsuranceHarlanPreview,
+  "littles-health-fitness-west-jefferson-nc": LittlesHealthFitnessWestJeffersonPreview,
+  "pawsitively-loved-luxury-services-maricopa-az": PawsitivelyLovedLuxuryServicesMaricopaPreview,
+  "universal-electric-chester-ca": UniversalElectricChesterPreview,
   "lakewood-lawncare-inc-lakewood-oh": LakewoodLawncarePreview,
   "prestige-monument-vault-co-jacksonville-fl": PrestigeMonumentPreview,
   "botkins-electric-plumbing-co-inc-botkins-oh": BotkinsElectricPlumbingPreview,
