@@ -74,6 +74,10 @@ import { TastysDonutsKendallvillePreview } from "@/components/previews/tastys-do
 import { HairvanaSalonMonroevillePreview } from "@/components/previews/hairvana-salon-monroeville"
 import { WilliamsFamilyAutomotiveEurePreview } from "@/components/previews/williams-family-automotive-eure"
 import { RockyaadJamaicanPreview } from "@/components/previews/rockyaad-jamaican"
+import { TheHyattAgencyLlcAugustaPreview } from "@/components/previews/the-hyatt-agency-llc-augusta"
+import { TheAntiqueGarageLarkspurPreview } from "@/components/previews/the-antique-garage-larkspur"
+import { LaVeracruzanaMexicanRestaurantMonroevillePreview } from "@/components/previews/la-veracruzana-mexican-restaurant-monroeville"
+import { MJSmallEngineRepairLlcColdwaterPreview } from "@/components/previews/m-j-small-engine-repair-llc-coldwater"
 import { SagesMeatMarketPreview } from "@/components/previews/sages-meat-market"
 import { SantanaConcretePreview } from "@/components/previews/santana-concrete"
 import { ShySimonsPizzaPreview } from "@/components/previews/shy-simons-pizza"
@@ -168,6 +172,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "williams-family-automotive-llc-eure-nc": WilliamsFamilyAutomotiveEurePreview,
   "rockyaad-jamaican-restaurant-carmichael-ca": RockyaadJamaicanPreview,
   "my-sisters-lil-doughnut-shop-oswego-il": MySistersDoughnutShopPreview,
+  "the-hyatt-agency-llc-augusta-ga": TheHyattAgencyLlcAugustaPreview,
+  "the-antique-garage-larkspur-co": TheAntiqueGarageLarkspurPreview,
+  "la-veracruzana-mexican-restaurant-monroeville-al": LaVeracruzanaMexicanRestaurantMonroevillePreview,
+  "m-j-small-engine-repair-llc-coldwater-mi": MJSmallEngineRepairLlcColdwaterPreview,
   "sages-meat-market-oswego-il": SagesMeatMarketPreview,
   "clemair-heating-cooling-new-market-md": ClemAirHeatingCoolingPreview,
   "complete-auto-repair-mesquite-tx": CompleteAutoRepairPreview,
