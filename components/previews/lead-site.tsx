@@ -69,6 +69,10 @@ import { WascoTitlePreview } from "@/components/previews/wasco-title"
 import { RiverCitySepticAndExcavatingPreview } from "@/components/previews/river-city-septic-and-excavating"
 import { RosiesFarmhouseKitchenPreview } from "@/components/previews/rosies-farmhouse-kitchen"
 import { RobAndNicolesBarberShopPreview } from "@/components/previews/rob-and-nicoles-barber-shop"
+import { ChesapeakeTreeServicesWeemsPreview } from "@/components/previews/chesapeake-tree-services-weems"
+import { TastysDonutsKendallvillePreview } from "@/components/previews/tastys-donuts-kendallville"
+import { HairvanaSalonMonroevillePreview } from "@/components/previews/hairvana-salon-monroeville"
+import { WilliamsFamilyAutomotiveEurePreview } from "@/components/previews/williams-family-automotive-eure"
 import { RockyaadJamaicanPreview } from "@/components/previews/rockyaad-jamaican"
 import { SagesMeatMarketPreview } from "@/components/previews/sages-meat-market"
 import { SantanaConcretePreview } from "@/components/previews/santana-concrete"
@@ -150,6 +154,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "dels-automotive-service-suquamish-wa": DelsAutomotivePreview,
   "cutting-edge-hair-salon-carson-city-nv": CuttingEdgeHairSalonPreview,
   "dave-taylor-appliance-service-gardnerville-nv": DaveTaylorAppliancePreview,
+  "chesapeake-tree-services-weems-va": ChesapeakeTreeServicesWeemsPreview,
+  "tastys-donuts-kendallville-in": TastysDonutsKendallvillePreview,
+  "hairvana-salon-monroeville-al": HairvanaSalonMonroevillePreview,
+  "williams-family-automotive-llc-eure-nc": WilliamsFamilyAutomotiveEurePreview,
   "rockyaad-jamaican-restaurant-carmichael-ca": RockyaadJamaicanPreview,
   "my-sisters-lil-doughnut-shop-oswego-il": MySistersDoughnutShopPreview,
   "sages-meat-market-oswego-il": SagesMeatMarketPreview,
