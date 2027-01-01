@@ -7,6 +7,10 @@ import { BanddAutoPreview } from "@/components/previews/bandd-auto"
 import { BergActivewearPreview } from "@/components/previews/berg-activewear"
 import { BennysPlacePreview } from "@/components/previews/bennys-place"
 import { WilsonBaumAgencyPreview } from "@/components/previews/wilson-baum-agency"
+import { AlumElecStructuresKendallvillePreview } from "@/components/previews/alum-elec-structures-kendallville"
+import { AnniesChocolatesGrandForksPreview } from "@/components/previews/annies-chocolates-grand-forks"
+import { FaeryGroveMonumentPreview } from "@/components/previews/faery-grove-monument"
+import { CivsGamingCitadelVernalPreview } from "@/components/previews/civs-gaming-citadel-vernal"
 import { MasterCraftConstructionCrcPreview } from "@/components/previews/mastercraft-construction-crc"
 import { HalSiInsuranceServicesPreview } from "@/components/previews/halsi-insurance-services"
 import { TheLooseCaboosePreview } from "@/components/previews/the-loose-caboose"
@@ -80,6 +84,10 @@ import { RosiesFarmhouseKitchenPreview } from "@/components/previews/rosies-farm
 import { RobAndNicolesBarberShopPreview } from "@/components/previews/rob-and-nicoles-barber-shop"
 import { ChesapeakeTreeServicesWeemsPreview } from "@/components/previews/chesapeake-tree-services-weems"
 import { TastysDonutsKendallvillePreview } from "@/components/previews/tastys-donuts-kendallville"
+import { DitchleyCiderWorksKilmarnockPreview } from "@/components/previews/ditchley-cider-works-kilmarnock"
+import { CMEquipmentIncWatkinsvillePreview } from "@/components/previews/c-m-equipment-inc-watkinsville"
+import { ModernCommunicationsFentonPreview } from "@/components/previews/modern-communications-fenton"
+import { GreenElephantVegetarianBistroPortlandPreview } from "@/components/previews/green-elephant-vegetarian-bistro-portland"
 import { HairvanaSalonMonroevillePreview } from "@/components/previews/hairvana-salon-monroeville"
 import { WilliamsFamilyAutomotiveEurePreview } from "@/components/previews/williams-family-automotive-eure"
 import { RockyaadJamaicanPreview } from "@/components/previews/rockyaad-jamaican"
@@ -176,6 +184,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "lakewood-lawncare-inc-lakewood-oh": LakewoodLawncarePreview,
   "prestige-monument-vault-co-jacksonville-fl": PrestigeMonumentPreview,
   "wilson-baum-agency-inc-mckeesport-pa": WilsonBaumAgencyPreview,
+  "alum-elec-structures-inc-kendallville-in": AlumElecStructuresKendallvillePreview,
+  "annies-chocolates-grand-forks-nd": AnniesChocolatesGrandForksPreview,
+  "faery-grove-monument-co": FaeryGroveMonumentPreview,
+  "civs-gaming-citadel-vernal-ut": CivsGamingCitadelVernalPreview,
   "mastercraft-construction-crc-llc-west-jefferson-nc": MasterCraftConstructionCrcPreview,
   "halsi-insurance-services-tucson-az": HalSiInsuranceServicesPreview,
   "the-loose-caboose-missoula-mt": TheLooseCaboosePreview,
@@ -194,6 +206,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "dave-taylor-appliance-service-gardnerville-nv": DaveTaylorAppliancePreview,
   "chesapeake-tree-services-weems-va": ChesapeakeTreeServicesWeemsPreview,
   "tastys-donuts-kendallville-in": TastysDonutsKendallvillePreview,
+  "ditchley-cider-works-kilmarnock-va": DitchleyCiderWorksKilmarnockPreview,
+  "c-m-equipment-inc-watkinsville-ga": CMEquipmentIncWatkinsvillePreview,
+  "modern-communications-fenton-mo": ModernCommunicationsFentonPreview,
+  "green-elephant-vegetarian-bistro-portland-me": GreenElephantVegetarianBistroPortlandPreview,
   "hairvana-salon-monroeville-al": HairvanaSalonMonroevillePreview,
   "williams-family-automotive-llc-eure-nc": WilliamsFamilyAutomotiveEurePreview,
   "rockyaad-jamaican-restaurant-carmichael-ca": RockyaadJamaicanPreview,
