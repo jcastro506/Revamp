@@ -112,6 +112,11 @@ import { PencareTotalOfficePreview } from "@/components/previews/pencare-total-o
 import { FinnConstructionCabinetryPreview } from "@/components/previews/finn-construction-cabinetry"
 import { MayberryInsurancePreview } from "@/components/previews/mayberry-insurance"
 import { WestHennepinAutoTirePreview } from "@/components/previews/west-hennepin-auto-tire"
+import { MarkDWoodDdsMsEndodonticsPreview } from "@/components/previews/mark-d-wood-dds-ms-endodontics-lafayette-co"
+import { WilcoxCaulkingCorporationPreview } from "@/components/previews/wilcox-caulking-corporation-lorton-va"
+import { TheChocolateAffairPreview } from "@/components/previews/the-chocolate-affair-highland-il"
+import { SalonPicassoHairStudioPreview } from "@/components/previews/salon-picasso-hair-studio-lafayette-co"
+import { PCSolutionsOfArcadiaPreview } from "@/components/previews/p-c-solutions-of-arcadia-inc-arcadia-fl"
 import { HeyenTaxAccountingPreview } from "@/components/previews/heyen-tax-accounting"
 import { StoneLakesInsurancePreview } from "@/components/previews/stone-lakes-insurance"
 import { StudioBSalonPreview } from "@/components/previews/studio-b-salon"
@@ -198,6 +203,11 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "finn-construction-cabinetry-philomath-or": FinnConstructionCabinetryPreview,
   "mayberry-insurance-vernal-ut": MayberryInsurancePreview,
   "west-hennepin-auto-tire-rockford-mn": WestHennepinAutoTirePreview,
+  "mark-d-wood-dds-ms-endodontics-lafayette-co": MarkDWoodDdsMsEndodonticsPreview,
+  "wilcox-caulking-corporation-lorton-va": WilcoxCaulkingCorporationPreview,
+  "the-chocolate-affair-highland-il": TheChocolateAffairPreview,
+  "salon-picasso-hair-studio-lafayette-co": SalonPicassoHairStudioPreview,
+  "p-c-solutions-of-arcadia-inc-arcadia-fl": PCSolutionsOfArcadiaPreview,
   "heyen-tax-accounting-milford-ne": HeyenTaxAccountingPreview,
   "stone-lakes-insurance-associates-elk-grove-ca": StoneLakesInsurancePreview,
   "santana-concrete-inc-riverside-ca": SantanaConcretePreview,
