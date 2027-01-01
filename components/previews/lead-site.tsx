@@ -57,6 +57,10 @@ import { KatyCertifiedAutoRepairPreview } from "@/components/previews/katy-certi
 import { TheAgencyInsuranceHarlanPreview } from "@/components/previews/the-agency-insurance-harlan"
 import { LittlesHealthFitnessWestJeffersonPreview } from "@/components/previews/littles-health-fitness-west-jefferson"
 import { PawsitivelyLovedLuxuryServicesMaricopaPreview } from "@/components/previews/pawsitively-loved-luxury-services-maricopa"
+import { HappyCampersPlaycareLearningCenterWauchulaPreview } from "@/components/previews/happy-campers-playcare-learning-center-wauchula"
+import { CrystalsPalaceOfHairDesignHerefordPreview } from "@/components/previews/crystals-palace-of-hair-design-hereford"
+import { RustyPitBbqHerefordPreview } from "@/components/previews/rusty-pit-bbq-hereford"
+import { HicksWellServiceHerefordPreview } from "@/components/previews/hicks-well-service-hereford"
 import { UniversalElectricChesterPreview } from "@/components/previews/universal-electric-chester"
 import { LakewoodLawncarePreview } from "@/components/previews/lakewood-lawncare"
 import { LanierPlumbingPreview } from "@/components/previews/lanier-plumbing"
@@ -185,6 +189,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "the-agency-insurance-harlan-ia": TheAgencyInsuranceHarlanPreview,
   "littles-health-fitness-west-jefferson-nc": LittlesHealthFitnessWestJeffersonPreview,
   "pawsitively-loved-luxury-services-maricopa-az": PawsitivelyLovedLuxuryServicesMaricopaPreview,
+  "happy-campers-playcare-learning-center-wauchula-fl": HappyCampersPlaycareLearningCenterWauchulaPreview,
+  "crystals-palace-of-hair-design-hereford-tx": CrystalsPalaceOfHairDesignHerefordPreview,
+  "rusty-pit-bbq-hereford-tx": RustyPitBbqHerefordPreview,
+  "hicks-well-service-hereford-tx": HicksWellServiceHerefordPreview,
   "universal-electric-chester-ca": UniversalElectricChesterPreview,
   "lakewood-lawncare-inc-lakewood-oh": LakewoodLawncarePreview,
   "prestige-monument-vault-co-jacksonville-fl": PrestigeMonumentPreview,
