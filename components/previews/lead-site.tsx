@@ -80,6 +80,10 @@ import { RosiesFarmhouseKitchenPreview } from "@/components/previews/rosies-farm
 import { RobAndNicolesBarberShopPreview } from "@/components/previews/rob-and-nicoles-barber-shop"
 import { ChesapeakeTreeServicesWeemsPreview } from "@/components/previews/chesapeake-tree-services-weems"
 import { TastysDonutsKendallvillePreview } from "@/components/previews/tastys-donuts-kendallville"
+import { DitchleyCiderWorksKilmarnockPreview } from "@/components/previews/ditchley-cider-works-kilmarnock"
+import { CMEquipmentIncWatkinsvillePreview } from "@/components/previews/c-m-equipment-inc-watkinsville"
+import { ModernCommunicationsFentonPreview } from "@/components/previews/modern-communications-fenton"
+import { GreenElephantVegetarianBistroPortlandPreview } from "@/components/previews/green-elephant-vegetarian-bistro-portland"
 import { HairvanaSalonMonroevillePreview } from "@/components/previews/hairvana-salon-monroeville"
 import { WilliamsFamilyAutomotiveEurePreview } from "@/components/previews/williams-family-automotive-eure"
 import { RockyaadJamaicanPreview } from "@/components/previews/rockyaad-jamaican"
@@ -186,6 +190,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "dave-taylor-appliance-service-gardnerville-nv": DaveTaylorAppliancePreview,
   "chesapeake-tree-services-weems-va": ChesapeakeTreeServicesWeemsPreview,
   "tastys-donuts-kendallville-in": TastysDonutsKendallvillePreview,
+  "ditchley-cider-works-kilmarnock-va": DitchleyCiderWorksKilmarnockPreview,
+  "c-m-equipment-inc-watkinsville-ga": CMEquipmentIncWatkinsvillePreview,
+  "modern-communications-fenton-mo": ModernCommunicationsFentonPreview,
+  "green-elephant-vegetarian-bistro-portland-me": GreenElephantVegetarianBistroPortlandPreview,
   "hairvana-salon-monroeville-al": HairvanaSalonMonroevillePreview,
   "williams-family-automotive-llc-eure-nc": WilliamsFamilyAutomotiveEurePreview,
   "rockyaad-jamaican-restaurant-carmichael-ca": RockyaadJamaicanPreview,
