@@ -45,6 +45,10 @@ import { ElectricAndPlumbingPreview } from "@/components/previews/electric-and-p
 import { DalesMechanicalStClairPreview } from "@/components/previews/dales-mechanical-st-clair"
 import { KookeCompanyVernalPreview } from "@/components/previews/kooke-company-vernal"
 import { BuendiaBreakfastLunchCafeTucsonPreview } from "@/components/previews/buendia-breakfast-lunch-cafe-tucson"
+import { OurSunsetPlacePortClintonPreview } from "@/components/previews/our-sunset-place-port-clinton"
+import { RustiqueDesignsHomeCollectivePalmerPreview } from "@/components/previews/rustique-designs-home-collective-palmer"
+import { MisfitConsignmentPalmerPreview } from "@/components/previews/misfit-consignment-palmer"
+import { ExtremeCutzBarbershopWauchulaPreview } from "@/components/previews/extreme-cutz-barbershop-wauchula"
 import { GetThisPartyStartedVernalPreview } from "@/components/previews/get-this-party-started-vernal"
 import { GreenThumbServicesPreview } from "@/components/previews/green-thumb-services"
 import { HairAndNailDepotPreview } from "@/components/previews/hair-and-nail-depot"
@@ -242,6 +246,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "dales-mechanical-st-clair-mi": DalesMechanicalStClairPreview,
   "kooke-company-vernal-ut": KookeCompanyVernalPreview,
   "buendia-breakfast-lunch-cafe-tucson-az": BuendiaBreakfastLunchCafeTucsonPreview,
+  "our-sunset-place-port-clinton-oh": OurSunsetPlacePortClintonPreview,
+  "rustique-designs-home-collective-palmer-ak": RustiqueDesignsHomeCollectivePalmerPreview,
+  "misfit-consignment-palmer-ak": MisfitConsignmentPalmerPreview,
+  "extreme-cutz-barbershop-wauchula-fl": ExtremeCutzBarbershopWauchulaPreview,
   "get-this-party-started-vernal-ut": GetThisPartyStartedVernalPreview,
   "green-thumb-services-huntingdon-pa": GreenThumbServicesPreview,
   "just-meats-lake-havasu-city-az": JustMeatsPreview,
