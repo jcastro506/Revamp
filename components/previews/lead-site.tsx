@@ -102,6 +102,10 @@ import { SignsAndLinesByStretchPreview } from "@/components/previews/signs-and-l
 import { DSBuildersPreview } from "@/components/previews/d-s-builders"
 import { TexasIrrigationPipePreview } from "@/components/previews/texas-irrigation-pipe"
 import { HudsonBluntInsurancePreview } from "@/components/previews/hudson-blunt-insurance"
+import { TrueWestPropertiesWoodlandParkPreview } from "@/components/previews/true-west-properties-woodland-park"
+import { TheLivingWaterBoatCruisesWinterHavenPreview } from "@/components/previews/the-living-water-boat-cruises-winter-haven"
+import { OutWestFarmRanchPhilomathPreview } from "@/components/previews/out-west-farm-ranch-philomath"
+import { TcDanceAcademyKendallvillePreview } from "@/components/previews/tc-dance-academy-kendallville"
 import { TheBarnDoorPreview } from "@/components/previews/the-barn-door"
 import { StevensonContractingPreview } from "@/components/previews/stevenson-contracting"
 import { PencareTotalOfficePreview } from "@/components/previews/pencare-total-office"
@@ -138,6 +142,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "d-s-builders-lagrange-in": DSBuildersPreview,
   "texas-irrigation-pipe-llc-cat-spring-tx": TexasIrrigationPipePreview,
   "hudson-blunt-insurance-agency-inc-lively-va": HudsonBluntInsurancePreview,
+  "true-west-properties-woodland-park-co": TrueWestPropertiesWoodlandParkPreview,
+  "the-living-water-boat-cruises-winter-haven-fl": TheLivingWaterBoatCruisesWinterHavenPreview,
+  "out-west-farm-ranch-philomath-or": OutWestFarmRanchPhilomathPreview,
+  "tc-dance-academy-for-the-performing-arts-kendallville-in": TcDanceAcademyKendallvillePreview,
   "the-barn-door-middlebury-in": TheBarnDoorPreview,
   "stevenson-contracting-orefield-pa": StevensonContractingPreview,
   "at-allen-cpa-raleigh-nc": AtAllenPreview,
