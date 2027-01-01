@@ -61,6 +61,10 @@ import { KatyCertifiedAutoRepairPreview } from "@/components/previews/katy-certi
 import { TheAgencyInsuranceHarlanPreview } from "@/components/previews/the-agency-insurance-harlan"
 import { LittlesHealthFitnessWestJeffersonPreview } from "@/components/previews/littles-health-fitness-west-jefferson"
 import { PawsitivelyLovedLuxuryServicesMaricopaPreview } from "@/components/previews/pawsitively-loved-luxury-services-maricopa"
+import { HappyCampersPlaycareLearningCenterWauchulaPreview } from "@/components/previews/happy-campers-playcare-learning-center-wauchula"
+import { CrystalsPalaceOfHairDesignHerefordPreview } from "@/components/previews/crystals-palace-of-hair-design-hereford"
+import { RustyPitBbqHerefordPreview } from "@/components/previews/rusty-pit-bbq-hereford"
+import { HicksWellServiceHerefordPreview } from "@/components/previews/hicks-well-service-hereford"
 import { UniversalElectricChesterPreview } from "@/components/previews/universal-electric-chester"
 import { LakewoodLawncarePreview } from "@/components/previews/lakewood-lawncare"
 import { LanierPlumbingPreview } from "@/components/previews/lanier-plumbing"
@@ -116,6 +120,11 @@ import { PencareTotalOfficePreview } from "@/components/previews/pencare-total-o
 import { FinnConstructionCabinetryPreview } from "@/components/previews/finn-construction-cabinetry"
 import { MayberryInsurancePreview } from "@/components/previews/mayberry-insurance"
 import { WestHennepinAutoTirePreview } from "@/components/previews/west-hennepin-auto-tire"
+import { MarkDWoodDdsMsEndodonticsPreview } from "@/components/previews/mark-d-wood-dds-ms-endodontics-lafayette-co"
+import { WilcoxCaulkingCorporationPreview } from "@/components/previews/wilcox-caulking-corporation-lorton-va"
+import { TheChocolateAffairPreview } from "@/components/previews/the-chocolate-affair-highland-il"
+import { SalonPicassoHairStudioPreview } from "@/components/previews/salon-picasso-hair-studio-lafayette-co"
+import { PCSolutionsOfArcadiaPreview } from "@/components/previews/p-c-solutions-of-arcadia-inc-arcadia-fl"
 import { HeyenTaxAccountingPreview } from "@/components/previews/heyen-tax-accounting"
 import { StoneLakesInsurancePreview } from "@/components/previews/stone-lakes-insurance"
 import { StudioBSalonPreview } from "@/components/previews/studio-b-salon"
@@ -184,6 +193,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "the-agency-insurance-harlan-ia": TheAgencyInsuranceHarlanPreview,
   "littles-health-fitness-west-jefferson-nc": LittlesHealthFitnessWestJeffersonPreview,
   "pawsitively-loved-luxury-services-maricopa-az": PawsitivelyLovedLuxuryServicesMaricopaPreview,
+  "happy-campers-playcare-learning-center-wauchula-fl": HappyCampersPlaycareLearningCenterWauchulaPreview,
+  "crystals-palace-of-hair-design-hereford-tx": CrystalsPalaceOfHairDesignHerefordPreview,
+  "rusty-pit-bbq-hereford-tx": RustyPitBbqHerefordPreview,
+  "hicks-well-service-hereford-tx": HicksWellServiceHerefordPreview,
   "universal-electric-chester-ca": UniversalElectricChesterPreview,
   "lakewood-lawncare-inc-lakewood-oh": LakewoodLawncarePreview,
   "prestige-monument-vault-co-jacksonville-fl": PrestigeMonumentPreview,
@@ -202,6 +215,11 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "finn-construction-cabinetry-philomath-or": FinnConstructionCabinetryPreview,
   "mayberry-insurance-vernal-ut": MayberryInsurancePreview,
   "west-hennepin-auto-tire-rockford-mn": WestHennepinAutoTirePreview,
+  "mark-d-wood-dds-ms-endodontics-lafayette-co": MarkDWoodDdsMsEndodonticsPreview,
+  "wilcox-caulking-corporation-lorton-va": WilcoxCaulkingCorporationPreview,
+  "the-chocolate-affair-highland-il": TheChocolateAffairPreview,
+  "salon-picasso-hair-studio-lafayette-co": SalonPicassoHairStudioPreview,
+  "p-c-solutions-of-arcadia-inc-arcadia-fl": PCSolutionsOfArcadiaPreview,
   "heyen-tax-accounting-milford-ne": HeyenTaxAccountingPreview,
   "stone-lakes-insurance-associates-elk-grove-ca": StoneLakesInsurancePreview,
   "santana-concrete-inc-riverside-ca": SantanaConcretePreview,
