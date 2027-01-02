@@ -108,6 +108,10 @@ import { SantanaConcretePreview } from "@/components/previews/santana-concrete"
 import { ShySimonsPizzaPreview } from "@/components/previews/shy-simons-pizza"
 import { SignsAndLinesByStretchPreview } from "@/components/previews/signs-and-lines-by-stretch"
 import { DSBuildersPreview } from "@/components/previews/d-s-builders"
+import { VagoInsuranceAgencyStrongsvillePreview } from "@/components/previews/vago-insurance-agency-strongsville"
+import { PearsonChristensenPllpGrandForksPreview } from "@/components/previews/pearson-christensen-pllp-grand-forks"
+import { Salon222EastGrandForksPreview } from "@/components/previews/salon-222-east-grand-forks"
+import { RicksRepairOfCrescoPreview } from "@/components/previews/ricks-repair-of-cresco"
 import { TexasIrrigationPipePreview } from "@/components/previews/texas-irrigation-pipe"
 import { HudsonBluntInsurancePreview } from "@/components/previews/hudson-blunt-insurance"
 import { TrueWestPropertiesWoodlandParkPreview } from "@/components/previews/true-west-properties-woodland-park"
@@ -153,6 +157,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "jim-the-plumber-cincinnati-oh": JimThePlumberPreview,
   "tom-taylor-electric-syracuse-ny": TomTaylorElectricPreview,
   "d-s-builders-lagrange-in": DSBuildersPreview,
+  "vago-insurance-agency-strongsville-oh": VagoInsuranceAgencyStrongsvillePreview,
+  "pearson-christensen-pllp-grand-forks-nd": PearsonChristensenPllpGrandForksPreview,
+  "salon-222-east-grand-forks-mn": Salon222EastGrandForksPreview,
+  "ricks-repair-of-cresco-cresco-ia": RicksRepairOfCrescoPreview,
   "texas-irrigation-pipe-llc-cat-spring-tx": TexasIrrigationPipePreview,
   "hudson-blunt-insurance-agency-inc-lively-va": HudsonBluntInsurancePreview,
   "true-west-properties-woodland-park-co": TrueWestPropertiesWoodlandParkPreview,
