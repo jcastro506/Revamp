@@ -112,6 +112,10 @@ import { SantanaConcretePreview } from "@/components/previews/santana-concrete"
 import { ShySimonsPizzaPreview } from "@/components/previews/shy-simons-pizza"
 import { SignsAndLinesByStretchPreview } from "@/components/previews/signs-and-lines-by-stretch"
 import { DSBuildersPreview } from "@/components/previews/d-s-builders"
+import { VagoInsuranceAgencyStrongsvillePreview } from "@/components/previews/vago-insurance-agency-strongsville"
+import { PearsonChristensenPllpGrandForksPreview } from "@/components/previews/pearson-christensen-pllp-grand-forks"
+import { Salon222EastGrandForksPreview } from "@/components/previews/salon-222-east-grand-forks"
+import { RicksRepairOfCrescoPreview } from "@/components/previews/ricks-repair-of-cresco"
 import { TexasIrrigationPipePreview } from "@/components/previews/texas-irrigation-pipe"
 import { HudsonBluntInsurancePreview } from "@/components/previews/hudson-blunt-insurance"
 import { TrueWestPropertiesWoodlandParkPreview } from "@/components/previews/true-west-properties-woodland-park"
@@ -136,6 +140,10 @@ import { SymphonyCleanersPreview } from "@/components/previews/symphony-cleaners
 import { TarletonOakPreview } from "@/components/previews/tarleton-oak"
 import { TastylandPreview } from "@/components/previews/tastyland"
 import { AndysLawnLandscapePreview } from "@/components/previews/andys-lawn-landscape"
+import { HartungTitleAgencyPortClintonPreview } from "@/components/previews/hartung-title-agency-port-clinton"
+import { ParkerSignsGraphicsIndianolaPreview } from "@/components/previews/parker-signs-graphics-indianola"
+import { DickinsonMcDonaldPaDelandPreview } from "@/components/previews/dickinson-mcdonald-p-a-deland"
+import { GranFarnumPrintingGlenwoodSpringsPreview } from "@/components/previews/gran-farnum-printing-glenwood-springs"
 import { EmergencyPestControlPreview } from "@/components/previews/emergency-pest-control"
 import { HometownFurniturePreview } from "@/components/previews/hometown-furniture"
 import { ThompsonMovingStoragePreview } from "@/components/previews/thompson-moving-storage"
@@ -157,6 +165,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "jim-the-plumber-cincinnati-oh": JimThePlumberPreview,
   "tom-taylor-electric-syracuse-ny": TomTaylorElectricPreview,
   "d-s-builders-lagrange-in": DSBuildersPreview,
+  "vago-insurance-agency-strongsville-oh": VagoInsuranceAgencyStrongsvillePreview,
+  "pearson-christensen-pllp-grand-forks-nd": PearsonChristensenPllpGrandForksPreview,
+  "salon-222-east-grand-forks-mn": Salon222EastGrandForksPreview,
+  "ricks-repair-of-cresco-cresco-ia": RicksRepairOfCrescoPreview,
   "texas-irrigation-pipe-llc-cat-spring-tx": TexasIrrigationPipePreview,
   "hudson-blunt-insurance-agency-inc-lively-va": HudsonBluntInsurancePreview,
   "true-west-properties-woodland-park-co": TrueWestPropertiesWoodlandParkPreview,
@@ -181,6 +193,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "winnsboro-smiles-winnsboro-sc": WinnsboroSmilesPreview,
   "andys-lawn-landscape-kirksville-mo": AndysLawnLandscapePreview,
   "hometown-furniture-west-jefferson-nc": HometownFurniturePreview,
+  "hartung-title-agency-port-clinton-oh": HartungTitleAgencyPortClintonPreview,
+  "parker-signs-graphics-indianola-ia": ParkerSignsGraphicsIndianolaPreview,
+  "dickinson-mcdonald-p-a-deland-fl": DickinsonMcDonaldPaDelandPreview,
+  "gran-farnum-printing-glenwood-springs-co": GranFarnumPrintingGlenwoodSpringsPreview,
   "emergency-pest-control-hayes-va": EmergencyPestControlPreview,
   "thompson-moving-storage-orland-park-il": ThompsonMovingStoragePreview,
   "toms-auto-service-apollo-pa": TomsAutoPreview,
