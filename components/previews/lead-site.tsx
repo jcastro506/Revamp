@@ -135,6 +135,11 @@ import { StevensonContractingPreview } from "@/components/previews/stevenson-con
 import { PencareTotalOfficePreview } from "@/components/previews/pencare-total-office"
 import { FinnConstructionCabinetryPreview } from "@/components/previews/finn-construction-cabinetry"
 import { MayberryInsurancePreview } from "@/components/previews/mayberry-insurance"
+import { McKeachnieLawOfficesPcVernalUtPreview } from "@/components/previews/mckeachnie-law-offices-p-c-vernal-ut"
+import { GislerMahlerLlcBloomingdaleNjPreview } from "@/components/previews/gisler-mahler-llc-bloomingdale-nj"
+import { LizardHeightsGlassLlcMaricopaAzPreview } from "@/components/previews/lizard-heights-glass-llc-maricopa-az"
+import { NilGallagherIncBerkeyOhPreview } from "@/components/previews/nil-gallagher-inc-berkey-oh"
+import { ZieglerJacobInsuranceAgencyHighlandIlPreview } from "@/components/previews/ziegler-jacob-insurance-agency-highland-il"
 import { WestHennepinAutoTirePreview } from "@/components/previews/west-hennepin-auto-tire"
 import { MarkDWoodDdsMsEndodonticsPreview } from "@/components/previews/mark-d-wood-dds-ms-endodontics-lafayette-co"
 import { WilcoxCaulkingCorporationPreview } from "@/components/previews/wilcox-caulking-corporation-lorton-va"
@@ -254,6 +259,11 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "pencare-total-office-north-wilkesboro-nc": PencareTotalOfficePreview,
   "finn-construction-cabinetry-philomath-or": FinnConstructionCabinetryPreview,
   "mayberry-insurance-vernal-ut": MayberryInsurancePreview,
+  "mckeachnie-law-offices-p-c-vernal-ut": McKeachnieLawOfficesPcVernalUtPreview,
+  "gisler-mahler-llc-bloomingdale-nj": GislerMahlerLlcBloomingdaleNjPreview,
+  "lizard-heights-glass-llc-maricopa-az": LizardHeightsGlassLlcMaricopaAzPreview,
+  "nil-gallagher-inc-berkey-oh": NilGallagherIncBerkeyOhPreview,
+  "ziegler-jacob-insurance-agency-highland-il": ZieglerJacobInsuranceAgencyHighlandIlPreview,
   "west-hennepin-auto-tire-rockford-mn": WestHennepinAutoTirePreview,
   "mark-d-wood-dds-ms-endodontics-lafayette-co": MarkDWoodDdsMsEndodonticsPreview,
   "wilcox-caulking-corporation-lorton-va": WilcoxCaulkingCorporationPreview,
