@@ -6,6 +6,10 @@ import { AzzaSalonAndDaySpaPreview } from "@/components/previews/azza-salon-and-
 import { BanddAutoPreview } from "@/components/previews/bandd-auto"
 import { BergActivewearPreview } from "@/components/previews/berg-activewear"
 import { BennysPlacePreview } from "@/components/previews/bennys-place"
+import { OconeeDoorProfessionalsWatkinsvillePreview } from "@/components/previews/oconee-door-professionals-watkinsville"
+import { SchmidtsServicesKendallvillePreview } from "@/components/previews/schmidts-services-kendallville"
+import { SimplyCharmingRockawayBeachPreview } from "@/components/previews/simply-charming-rockaway-beach"
+import { ReviveNutritionWellnessGrandForksPreview } from "@/components/previews/revive-nutrition-wellness-grand-forks"
 import { WilsonBaumAgencyPreview } from "@/components/previews/wilson-baum-agency"
 import { AlumElecStructuresKendallvillePreview } from "@/components/previews/alum-elec-structures-kendallville"
 import { AnniesChocolatesGrandForksPreview } from "@/components/previews/annies-chocolates-grand-forks"
@@ -232,6 +236,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "universal-electric-chester-ca": UniversalElectricChesterPreview,
   "lakewood-lawncare-inc-lakewood-oh": LakewoodLawncarePreview,
   "prestige-monument-vault-co-jacksonville-fl": PrestigeMonumentPreview,
+  "oconee-door-professionals-watkinsville-ga": OconeeDoorProfessionalsWatkinsvillePreview,
+  "schmidts-services-kendallville-in": SchmidtsServicesKendallvillePreview,
+  "simply-charming-rockaway-beach-or": SimplyCharmingRockawayBeachPreview,
+  "revive-nutrition-wellness-grand-forks-nd": ReviveNutritionWellnessGrandForksPreview,
   "wilson-baum-agency-inc-mckeesport-pa": WilsonBaumAgencyPreview,
   "alum-elec-structures-inc-kendallville-in": AlumElecStructuresKendallvillePreview,
   "annies-chocolates-grand-forks-nd": AnniesChocolatesGrandForksPreview,
