@@ -6,6 +6,10 @@ import { AzzaSalonAndDaySpaPreview } from "@/components/previews/azza-salon-and-
 import { BanddAutoPreview } from "@/components/previews/bandd-auto"
 import { BergActivewearPreview } from "@/components/previews/berg-activewear"
 import { BennysPlacePreview } from "@/components/previews/bennys-place"
+import { OconeeDoorProfessionalsWatkinsvillePreview } from "@/components/previews/oconee-door-professionals-watkinsville"
+import { SchmidtsServicesKendallvillePreview } from "@/components/previews/schmidts-services-kendallville"
+import { SimplyCharmingRockawayBeachPreview } from "@/components/previews/simply-charming-rockaway-beach"
+import { ReviveNutritionWellnessGrandForksPreview } from "@/components/previews/revive-nutrition-wellness-grand-forks"
 import { WilsonBaumAgencyPreview } from "@/components/previews/wilson-baum-agency"
 import { AlumElecStructuresKendallvillePreview } from "@/components/previews/alum-elec-structures-kendallville"
 import { AnniesChocolatesGrandForksPreview } from "@/components/previews/annies-chocolates-grand-forks"
@@ -59,6 +63,10 @@ import { JungAssociatesCpasPreview } from "@/components/previews/jung-associates
 import { JustMeatsPreview } from "@/components/previews/just-meats"
 import { KatyCertifiedAutoRepairPreview } from "@/components/previews/katy-certified-auto-repair"
 import { TheAgencyInsuranceHarlanPreview } from "@/components/previews/the-agency-insurance-harlan"
+import { HMMechanicalLlcLafayetteCoPreview } from "@/components/previews/h-m-mechanical-llc-lafayette-co"
+import { GatewayLodgeRifleCoPreview } from "@/components/previews/gateway-lodge-rifle-co"
+import { WaterProIncGloucesterVaPreview } from "@/components/previews/water-pro-inc-gloucester-va"
+import { RJCafeHerefordTxPreview } from "@/components/previews/r-j-cafe-hereford-tx"
 import { LittlesHealthFitnessWestJeffersonPreview } from "@/components/previews/littles-health-fitness-west-jefferson"
 import { PawsitivelyLovedLuxuryServicesMaricopaPreview } from "@/components/previews/pawsitively-loved-luxury-services-maricopa"
 import { HappyCampersPlaycareLearningCenterWauchulaPreview } from "@/components/previews/happy-campers-playcare-learning-center-wauchula"
@@ -220,6 +228,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "plumbing-systems-inc-lexington-ky": PlumbingSystemsPreview,
   "white-river-insurance-agency-batesville-ar": WhiteRiverInsurancePreview,
   "the-agency-insurance-harlan-ia": TheAgencyInsuranceHarlanPreview,
+  "h-m-mechanical-llc-lafayette-co": HMMechanicalLlcLafayetteCoPreview,
+  "gateway-lodge-rifle-co": GatewayLodgeRifleCoPreview,
+  "water-pro-inc-gloucester-va": WaterProIncGloucesterVaPreview,
+  "r-j-cafe-hereford-tx": RJCafeHerefordTxPreview,
   "littles-health-fitness-west-jefferson-nc": LittlesHealthFitnessWestJeffersonPreview,
   "pawsitively-loved-luxury-services-maricopa-az": PawsitivelyLovedLuxuryServicesMaricopaPreview,
   "happy-campers-playcare-learning-center-wauchula-fl": HappyCampersPlaycareLearningCenterWauchulaPreview,
@@ -229,6 +241,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "universal-electric-chester-ca": UniversalElectricChesterPreview,
   "lakewood-lawncare-inc-lakewood-oh": LakewoodLawncarePreview,
   "prestige-monument-vault-co-jacksonville-fl": PrestigeMonumentPreview,
+  "oconee-door-professionals-watkinsville-ga": OconeeDoorProfessionalsWatkinsvillePreview,
+  "schmidts-services-kendallville-in": SchmidtsServicesKendallvillePreview,
+  "simply-charming-rockaway-beach-or": SimplyCharmingRockawayBeachPreview,
+  "revive-nutrition-wellness-grand-forks-nd": ReviveNutritionWellnessGrandForksPreview,
   "wilson-baum-agency-inc-mckeesport-pa": WilsonBaumAgencyPreview,
   "alum-elec-structures-inc-kendallville-in": AlumElecStructuresKendallvillePreview,
   "annies-chocolates-grand-forks-nd": AnniesChocolatesGrandForksPreview,
