@@ -136,6 +136,10 @@ import { SymphonyCleanersPreview } from "@/components/previews/symphony-cleaners
 import { TarletonOakPreview } from "@/components/previews/tarleton-oak"
 import { TastylandPreview } from "@/components/previews/tastyland"
 import { AndysLawnLandscapePreview } from "@/components/previews/andys-lawn-landscape"
+import { HartungTitleAgencyPortClintonPreview } from "@/components/previews/hartung-title-agency-port-clinton"
+import { ParkerSignsGraphicsIndianolaPreview } from "@/components/previews/parker-signs-graphics-indianola"
+import { DickinsonMcDonaldPaDelandPreview } from "@/components/previews/dickinson-mcdonald-p-a-deland"
+import { GranFarnumPrintingGlenwoodSpringsPreview } from "@/components/previews/gran-farnum-printing-glenwood-springs"
 import { EmergencyPestControlPreview } from "@/components/previews/emergency-pest-control"
 import { HometownFurniturePreview } from "@/components/previews/hometown-furniture"
 import { ThompsonMovingStoragePreview } from "@/components/previews/thompson-moving-storage"
@@ -181,6 +185,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "winnsboro-smiles-winnsboro-sc": WinnsboroSmilesPreview,
   "andys-lawn-landscape-kirksville-mo": AndysLawnLandscapePreview,
   "hometown-furniture-west-jefferson-nc": HometownFurniturePreview,
+  "hartung-title-agency-port-clinton-oh": HartungTitleAgencyPortClintonPreview,
+  "parker-signs-graphics-indianola-ia": ParkerSignsGraphicsIndianolaPreview,
+  "dickinson-mcdonald-p-a-deland-fl": DickinsonMcDonaldPaDelandPreview,
+  "gran-farnum-printing-glenwood-springs-co": GranFarnumPrintingGlenwoodSpringsPreview,
   "emergency-pest-control-hayes-va": EmergencyPestControlPreview,
   "thompson-moving-storage-orland-park-il": ThompsonMovingStoragePreview,
   "toms-auto-service-apollo-pa": TomsAutoPreview,
