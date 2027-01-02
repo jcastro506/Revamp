@@ -63,6 +63,10 @@ import { JungAssociatesCpasPreview } from "@/components/previews/jung-associates
 import { JustMeatsPreview } from "@/components/previews/just-meats"
 import { KatyCertifiedAutoRepairPreview } from "@/components/previews/katy-certified-auto-repair"
 import { TheAgencyInsuranceHarlanPreview } from "@/components/previews/the-agency-insurance-harlan"
+import { HMMechanicalLlcLafayetteCoPreview } from "@/components/previews/h-m-mechanical-llc-lafayette-co"
+import { GatewayLodgeRifleCoPreview } from "@/components/previews/gateway-lodge-rifle-co"
+import { WaterProIncGloucesterVaPreview } from "@/components/previews/water-pro-inc-gloucester-va"
+import { RJCafeHerefordTxPreview } from "@/components/previews/r-j-cafe-hereford-tx"
 import { LittlesHealthFitnessWestJeffersonPreview } from "@/components/previews/littles-health-fitness-west-jefferson"
 import { PawsitivelyLovedLuxuryServicesMaricopaPreview } from "@/components/previews/pawsitively-loved-luxury-services-maricopa"
 import { HappyCampersPlaycareLearningCenterWauchulaPreview } from "@/components/previews/happy-campers-playcare-learning-center-wauchula"
@@ -219,6 +223,10 @@ const SITES: Record<string, ComponentType<{ lead: LeadPreview }>> = {
   "plumbing-systems-inc-lexington-ky": PlumbingSystemsPreview,
   "white-river-insurance-agency-batesville-ar": WhiteRiverInsurancePreview,
   "the-agency-insurance-harlan-ia": TheAgencyInsuranceHarlanPreview,
+  "h-m-mechanical-llc-lafayette-co": HMMechanicalLlcLafayetteCoPreview,
+  "gateway-lodge-rifle-co": GatewayLodgeRifleCoPreview,
+  "water-pro-inc-gloucester-va": WaterProIncGloucesterVaPreview,
+  "r-j-cafe-hereford-tx": RJCafeHerefordTxPreview,
   "littles-health-fitness-west-jefferson-nc": LittlesHealthFitnessWestJeffersonPreview,
   "pawsitively-loved-luxury-services-maricopa-az": PawsitivelyLovedLuxuryServicesMaricopaPreview,
   "happy-campers-playcare-learning-center-wauchula-fl": HappyCampersPlaycareLearningCenterWauchulaPreview,
